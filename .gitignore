@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# Photos originales haute résolution : ne pas versionner.
+assets/images-source/*
+!assets/images-source/.gitkeep

@@ -1,0 +1,139 @@
+---
+const socialPlaceholder = '#';
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <section>
+      <h2>Agir</h2>
+      <a href="/faire-un-don/">Faire un don</a>
+      <a href="/comment-aider/?type=benevole#formulaire-soutien">Devenir bénévole</a>
+      <a href="/comment-aider/?type=evenement#formulaire-soutien">Organiser un événement</a>
+      <a href="mailto:info@partagelavie.org?subject=Demande%20de%20partenariat&body=Bonjour%2C%0A%0AJe%20souhaite%20devenir%20partenaire%20de%20votre%20organisation.%20Merci%20de%20me%20fournir%20plus%20d'informations%20sur%20les%20modalit%C3%A9s%20et%20les%20%C3%A9tapes%20%C3%A0%20suivre.%0A%0ACordialement%2C%0A%5BVotre%20Nom%5D">Devenir partenaire</a>
+    </section>
+    <section>
+      <h2>Nos projets</h2>
+      <a href="/projets/wash-project/">WASH Project</a>
+      <a href="/projets/education/">Éducation</a>
+      <a href="/projets/entrepreunariat/">Entrepreunariat</a>
+    </section>
+    <section>
+      <h2>Nous connaître</h2>
+      <a href="/a-propos/">À propos</a>
+      <a href="/a-propos/#notre-histoire">Notre histoire</a>
+      <a href="/a-propos/#equipe">Notre équipe</a>
+      <a href="/blog/">Blog</a>
+    </section>
+    <section>
+      <h2>Contact</h2>
+      <p>Association Partage la Vie<br />CH – 1009 Pully</p>
+      <a href="tel:+85512250570">+855 (0)12.250570</a>
+      <a href="tel:+85512250514">+855 (0)12.250514</a>
+      <a href="mailto:info@partagelavie.org">info@partagelavie.org</a>
+      <!-- TODO: remplacer les quatre liens sociaux et Telegram par les comptes officiels confirmés. -->
+      <div class="socials" aria-label="Réseaux sociaux — liens temporaires">
+        <a href={socialPlaceholder} aria-label="Facebook (lien à venir)">Fb</a>
+        <a href={socialPlaceholder} aria-label="Twitter (lien à venir)">X</a>
+        <a href={socialPlaceholder} aria-label="Instagram (lien à venir)">Ig</a>
+        <a href={socialPlaceholder} aria-label="YouTube (lien à venir)">Yt</a>
+        <a href="https://t.me/+855000000000" aria-label="Telegram (lien temporaire)">Tg</a>
+      </div>
+    </section>
+  </div>
+  <div class="container legal-row">
+    <p>Association reconnue d’utilité publique depuis 2006, régie par les art. 60ss du Code civil suisse.</p>
+    <p>©2025 Partage la Vie</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding: 4rem 0 1.5rem;
+    background: #082f33;
+    color: white;
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 2.8rem;
+  }
+
+  .footer-grid section {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 0.5rem;
+  }
+
+  .footer-grid h2 {
+    margin: 0 0 0.7rem;
+    color: #ffc56f;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .footer-grid a {
+    color: rgb(255 255 255 / 0.83);
+    text-decoration: none;
+  }
+
+  .footer-grid a:hover {
+    color: white;
+    text-decoration: underline;
+  }
+
+  .footer-grid p {
+    margin: 0 0 0.6rem;
+  }
+
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+  }
+
+  .socials a {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    border-radius: 50%;
+    font-size: 0.76rem;
+    font-weight: 900;
+  }
+
+  .legal-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+    color: rgb(255 255 255 / 0.64);
+    font-size: 0.82rem;
+  }
+
+  .legal-row p {
+    margin: 0;
+  }
+
+  @media (min-width: 42rem) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .footer-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .legal-row {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+</style>

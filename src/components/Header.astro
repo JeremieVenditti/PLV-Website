@@ -1,0 +1,222 @@
+---
+const projects = [
+  { label: 'WASH Project', href: '/projets/wash-project/' },
+  { label: 'Eau potable', href: '/projets/wash-project/water/' },
+  { label: 'Assainissement', href: '/projets/wash-project/assainissement/' },
+  { label: 'Hygiène', href: '/projets/wash-project/hygiene/' },
+  { label: 'Agriculture', href: '/projets/wash-project/agriculture/' },
+  { label: 'Éducation', href: '/projets/education/' },
+  { label: 'Roubroum Center', href: '/projets/education/roubroum-center/' },
+  { label: 'Entrepreunariat', href: '/projets/entrepreunariat/' },
+];
+---
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="header-inner">
+    <!-- TODO LAUNCH: remplacer le monogramme typographique par le logo officiel de Partage la Vie. -->
+    <a class="brand" href="/" aria-label="Partage la Vie — Accueil">
+      <span class="brand-mark" aria-hidden="true">PLV</span>
+      <span>Partage la Vie</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
+      <span class="sr-only">Ouvrir le menu</span>
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="main-navigation" class="main-nav" aria-label="Navigation principale">
+      <details>
+        <summary>Nos Projets</summary>
+        <div class="dropdown">
+          {projects.map((item) => <a href={item.href}>{item.label}</a>)}
+        </div>
+      </details>
+      <details>
+        <summary>S’impliquer</summary>
+        <div class="dropdown">
+          <a href="/comment-aider/">Comment aider</a>
+          <a href="/blog/">Blog</a>
+        </div>
+      </details>
+      <a href="/a-propos/">À propos</a>
+      <a class="button header-cta" href="/faire-un-don/">Faire un don</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const nav = document.querySelector<HTMLElement>('.main-nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    nav?.classList.toggle('is-open', !open);
+    document.body.classList.toggle('nav-open', !open);
+  });
+</script>
+
+<style>
+  .site-header {
+    position: absolute;
+    z-index: 50;
+    top: 0;
+    left: 0;
+    width: 100%;
+    border-bottom: 1px solid rgb(255 255 255 / 0.22);
+    color: white;
+  }
+
+  .header-inner {
+    display: flex;
+    width: min(calc(100% - 2rem), var(--container));
+    min-height: 5rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-inline: auto;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 900;
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    display: grid;
+    width: 2.65rem;
+    height: 2.65rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: #211507;
+    font-size: 0.8rem;
+  }
+
+  .nav-toggle {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    place-content: center;
+    gap: 0.32rem;
+    border: 0;
+    background: transparent;
+    color: white;
+  }
+
+  .nav-toggle span:not(.sr-only) {
+    display: block;
+    width: 1.5rem;
+    height: 2px;
+    background: currentColor;
+  }
+
+  .main-nav {
+    position: fixed;
+    inset: 5rem 0 0;
+    display: none;
+    padding: 2rem 1rem;
+    overflow-y: auto;
+    background: var(--color-water);
+    font-weight: 800;
+  }
+
+  .main-nav.is-open {
+    display: block;
+  }
+
+  .main-nav > a,
+  .main-nav summary {
+    display: block;
+    padding: 0.85rem 0;
+    cursor: pointer;
+    list-style: none;
+    text-decoration: none;
+  }
+
+  .main-nav summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .main-nav summary::after {
+    margin-left: 0.5rem;
+    content: "⌄";
+  }
+
+  .dropdown {
+    display: grid;
+    padding: 0 0 1rem 1rem;
+  }
+
+  .dropdown a {
+    padding: 0.45rem 0;
+    color: rgb(255 255 255 / 0.8);
+    font-size: 0.92rem;
+    text-decoration: none;
+  }
+
+  .main-nav .header-cta {
+    margin-top: 1rem;
+    color: #221708;
+  }
+
+  @media (min-width: 62rem) {
+    .nav-toggle {
+      display: none;
+    }
+
+    .main-nav {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: 1.7rem;
+      padding: 0;
+      overflow: visible;
+      background: transparent;
+    }
+
+    .main-nav > a,
+    .main-nav summary {
+      padding: 1rem 0;
+    }
+
+    .main-nav details {
+      position: relative;
+    }
+
+    .dropdown {
+      position: absolute;
+      top: calc(100% - 0.2rem);
+      left: -1rem;
+      display: none;
+      width: 18rem;
+      padding: 0.75rem;
+      border-radius: 0.6rem;
+      background: var(--color-white);
+      box-shadow: var(--shadow-soft);
+    }
+
+    details[open] .dropdown {
+      display: grid;
+    }
+
+    .dropdown a {
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.3rem;
+      color: var(--color-ink);
+    }
+
+    .dropdown a:hover {
+      background: var(--color-sand);
+    }
+
+    .main-nav .header-cta {
+      margin-top: 0;
+      padding-inline: 1.15rem;
+    }
+  }
+</style>

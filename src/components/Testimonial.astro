@@ -1,0 +1,64 @@
+---
+import Photo from './Photo.astro';
+
+interface Props {
+  name: string;
+  role: string;
+  quote: string;
+  image: string;
+  alt: string;
+  reverse?: boolean;
+}
+
+const { name, role, quote, image, alt, reverse = false } = Astro.props;
+---
+
+<article class:list={['testimonial', reverse && 'testimonial--reverse']}>
+  <Photo src={image} alt={alt} ratio="portrait" />
+  <div class="testimonial-copy">
+    <blockquote>« {quote} »</blockquote>
+    <p><strong>{name}</strong><br />{role}</p>
+  </div>
+</article>
+
+<style>
+  .testimonial {
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--color-water);
+    color: white;
+  }
+
+  .testimonial-copy {
+    display: grid;
+    align-content: center;
+    padding: clamp(2rem, 6vw, 5rem);
+  }
+
+  blockquote {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 3.5vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  p {
+    margin: 1rem 0 0;
+    color: rgb(255 255 255 / 0.75);
+  }
+
+  strong {
+    color: white;
+  }
+
+  @media (min-width: 52rem) {
+    .testimonial {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .testimonial--reverse :global(.photo) {
+      order: 2;
+    }
+  }
+</style>

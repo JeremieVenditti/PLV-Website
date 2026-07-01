@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import PhotoCard from '../components/PhotoCard.astro';
+import DonationBanner from '../components/DonationBanner.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import Photo from '../components/Photo.astro';
+
+const articles = await getCollection('blog');
+const article = articles[0];
+---
+
+<BaseLayout
+  title="Partage la vie – Reconnue d'utilité publique depuis 2006"
+  description="Partage la Vie agit au Cambodge pour l’eau potable, l’éducation et l’autonomie des communautés défavorisées."
+  image="/assets/images/hero/accueil-hero.webp"
+>
+  <Hero
+    title="Partage la vie"
+    text="Comment ne pas être comblé par un travail aussi gratifiant que celui d'être au service des plus démunis. Nous sommes tellement heureux et motivés de constater de réels et durables changements dans la vie de tous ces enfants, jeunes et personnes soutenus par nos programmes."
+    image="/assets/images/hero/accueil-hero.webp"
+    imageAlt="Action de Partage la Vie auprès d’une communauté au Cambodge"
+    ctaLabel="Faites une différence"
+    ctaHref="/comment-aider/"
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Nos Projets</h2>
+        <p>Vous découvrirez plus de détails sur nos projets, tel que le centre d'accueil de Sisophon, ou le centre d'accueil pour veuves et femmes rejetées, en surfant sur ce site. Nous vous souhaitons une excellente visite et vous attendons, ici au Cambodge, lors de votre prochain voyage.</p>
+      </div>
+      <div class="cards-grid cards-grid--three">
+        <PhotoCard
+          title="Accès durable à l'eau potable et à la santé."
+          text=""
+          image="/assets/images/wash/acces-eau-potable.webp"
+          alt="Accès à l’eau potable au Cambodge"
+          href="/projets/wash-project/"
+        />
+        <PhotoCard
+          title="Éducation et espoir pour des enfants défavorisés."
+          text=""
+          image="/assets/images/education/enfants-en-classe.webp"
+          alt="Enfants en classe au Cambodge"
+          href="/projets/education/"
+        />
+        <PhotoCard
+          title="Formations et soutien pour l'autonomie des jeunes."
+          text=""
+          image="/assets/images/entrepreunariat/formation-des-jeunes.webp"
+          alt="Formation professionnelle de jeunes au Cambodge"
+          href="/projets/entrepreunariat/"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--water">
+    <div class="container section-heading">
+      <p class="eyebrow">Faites une différence</p>
+      <h2>Pour aussi peu que 1$ par jour !</h2>
+    </div>
+  </section>
+  <DonationBanner />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Actualités</p>
+        <h2>Partage la Vie Blog, News &amp; Articles</h2>
+        <p>Lisez les dernières nouvelles de Partage la vie.</p>
+      </div>
+      {article && (
+        <ArticleCard
+          title={article.data.title}
+          excerpt="Comme beaucoup d'entre vous le savent déjà, une famille suisse a rejoint le centre PLV situé à Siem Reap (environ 314 km au nord-nord-ouest..."
+          category={article.data.category}
+          date={article.data.date}
+          href="/de-nouvelles-perspectives/"
+          image={article.data.image}
+          imageAlt={article.data.imageAlt}
+        />
+      )}
+      <p style="margin-top: 2.5rem"><a class="button button--outline" href="/blog/">Lisez plus d’articles</a></p>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container two-column">
+      <div class="section-heading">
+        <h2>Restez connecté !</h2>
+        <!-- TODO: remplacer les liens ci-dessous par les profils officiels confirmés. -->
+        <p><a href="#" class="text-link">Facebook</a> · <a href="#" class="text-link">Twitter</a> · <a href="#" class="text-link">YouTube</a></p>
+      </div>
+      <Photo src="/assets/images/education/restez-connecte.webp" alt="Vie quotidienne au Cambodge" ratio="wide" />
+    </div>
+  </section>
+</BaseLayout>

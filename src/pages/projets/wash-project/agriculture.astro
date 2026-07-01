@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Hero from '../../../components/Hero.astro';
+import PhotoCard from '../../../components/PhotoCard.astro';
+import Photo from '../../../components/Photo.astro';
+---
+
+<BaseLayout
+  title="Agriculture – Partage la vie"
+  description="Partage la Vie accompagne les familles rurales vers une agriculture durable, diversifiée et autonome."
+  image="/assets/images/hero/agriculture-hero.webp"
+>
+  <Hero title="Agriculture" tagline="Cultiver l'autonomie, récolte après récolte." image="/assets/images/hero/agriculture-hero.webp" imageAlt="Agriculture familiale dans un village cambodgien" ctaLabel="Faire un don" />
+
+  <section class="section">
+    <div class="container two-column">
+      <div>
+        <h2>La situation</h2>
+        <p class="lead">Au Cambodge, une grande partie de la population rurale dépend de l'agriculture de subsistance pour survivre. Cependant, les rendements restent très faibles. Ce manque de développement freine l'autonomie alimentaire et renforce la pauvreté rurale, en particulier chez les familles les plus vulnérables.</p>
+      </div>
+      <div class="text-grid">
+        <article class="text-card"><h3>Techniques agricoles dépassées</h3></article>
+        <article class="text-card"><h3>Manque d'accès à l'eau en saison sèche</h3></article>
+        <article class="text-card"><h3>Faible diversification des cultures</h3></article>
+        <article class="text-card"><h3>Absence de formation sur les bonnes pratiques agricoles</h3></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">Réponse</p><h2>La Solution</h2></div>
+      <div class="cards-grid cards-grid--four">
+        <PhotoCard title="Agriculture durable" text="Introduction de méthodes simples, efficaces et reproductibles, qui respectent les ressources naturelles." image="/assets/images/wash/agriculture-durable.webp" alt="Pratiques d’agriculture durable" />
+        <PhotoCard title="Gestion de l'eau" text="Installation de systèmes d'irrigation de base, collecte d'eau de pluie, et amélioration des pratiques d'arrosage." image="/assets/images/wash/gestion-de-eau.webp" alt="Système simple d’irrigation agricole" />
+        <PhotoCard title="Diversification des cultures" text="Encouragement à cultiver des légumes variés, résistants et nutritifs, pour améliorer la sécurité alimentaire." image="/assets/images/wash/diversification-des-cultures.webp" alt="Cultures maraîchères diversifiées" />
+        <PhotoCard title="Autonomie & formation" text="Transmission de savoir-faire pratiques et valorisation du rôle des femmes dans la production agricole." image="/assets/images/wash/autonomie-et-formation.webp" alt="Formation pratique en agriculture" />
+      </div>
+      <div style="margin-top: 3rem"><Photo src="/assets/images/wash/agricultrice-cambodgienne.webp" alt="Agricultrice cambodgienne portant une caisse en bois" ratio="wide" /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">Interventions</p><h2>Nos actions</h2></div>
+      <div class="text-grid text-grid--four">
+        <article class="text-card"><h3>Jardins potagers familiaux</h3><p>Accompagnement dans la mise en place de petits jardins à proximité des maisons, avec légumes essentiels pour l'alimentation.</p></article>
+        <article class="text-card"><h3>Élevage de base</h3><p>Formation à l'élevage de poules, canards ou cochons pour diversifier les sources de revenus et de protéines.</p></article>
+        <article class="text-card"><h3>Formations pratiques</h3><p>Sessions de terrain pour apprendre à préparer le sol, planter, entretenir et récolter selon les saisons locales.</p></article>
+        <article class="text-card"><h3>Coopération locale</h3><p>Création de petits groupes d'entraide pour partager outils, semences, et expériences.</p></article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

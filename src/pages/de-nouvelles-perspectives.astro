@@ -1,0 +1,22 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+
+const article = await getEntry('blog', 'de-nouvelles-perspectives');
+if (!article) throw new Error('Article introuvable');
+const { Content } = await render(article);
+const formattedDate = new Intl.DateTimeFormat('fr-CH', { dateStyle: 'long' }).format(article.data.date);
+---
+
+<BaseLayout
+  title={`${article.data.title} – Partage la vie`}
+  description={article.data.description}
+  image={article.data.image}
+  article
+>
+  <Hero title={article.data.title} tagline={`${article.data.category} · ${formattedDate}`} image={article.data.image} imageAlt={article.data.imageAlt} compact />
+  <article class="article-body">
+    <Content />
+  </article>
+</BaseLayout>

@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+
+const articles = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout
+  title="Blog – Partage la vie"
+  description="Lisez les nouvelles, récits et opinions publiés par Partage la Vie depuis le Cambodge."
+  image="/assets/images/blog/de-nouvelles-perspectives.webp"
+>
+  <Hero title="Notre blogue" tagline="Lisez les dernières nouvelles de Partage la vie." compact />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading"><h2>Articles à la une</h2></div>
+      <div class="cards-grid cards-grid--three">
+        {articles.map((article) => (
+          <ArticleCard
+            title={article.data.title}
+            excerpt={article.data.description}
+            category={article.data.category}
+            date={article.data.date}
+            href="/de-nouvelles-perspectives/"
+            image={article.data.image}
+            imageAlt={article.data.imageAlt}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container two-column">
+      <div>
+        <h2>Articles récents</h2>
+        <!-- TODO CONTENT: ajouter de nouveaux articles ; cette section est vide après les suppressions décidées. -->
+        <div class="empty-state"><p>Aucun autre article publié pour le moment.</p></div>
+      </div>
+      <div>
+        <h2>Archives</h2>
+        <!-- TODO CONTENT: alimenter les archives lors de la publication de nouveaux articles. -->
+        <div class="empty-state"><p>Les archives sont vides pour le moment.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading"><h2>Cherchez par catégorie</h2></div>
+      <div class="text-grid">
+        <article class="text-card"><h3><a href="/category/humour/">Humour</a></h3></article>
+        <article class="text-card"><h3><a href="/category/opinions/">Opinions</a></h3></article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

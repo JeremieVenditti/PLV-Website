@@ -1,0 +1,130 @@
+---
+interface Stat {
+  value: number;
+  display: string;
+  label: string;
+  placeholder?: boolean;
+}
+
+interface Props {
+  stats: Stat[];
+}
+
+const { stats } = Astro.props;
+---
+
+<div class="stats" style={`--stat-count: ${stats.length}`}>
+  {stats.map((stat) => (
+    <div class="stat">
+      {stat.placeholder && (
+        <Fragment set:html={`<!-- TODO: compteur placeholder à confirmer — ${stat.label}: ${stat.display} -->`} />
+      )}
+      <strong class="stat-value" data-target={stat.value} data-display={stat.display}>0</strong>
+      <span>{stat.label}</span>
+    </div>
+  ))}
+</div>
+
+<script>
+  const values = document.querySelectorAll<HTMLElement>('.stat-value');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = (element: HTMLElement) => {
+    const display = element.dataset.display ?? '0';
+    const target = Number(element.dataset.target ?? 0);
+    if (reduceMotion) {
+      element.textContent = display;
+      return;
+    }
+    const start = performance.now();
+    const duration = 1000;
+    const step = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(target * eased).toLocaleString('fr-CH');
+      element.textContent = progress === 1 ? display : current;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        show(entry.target as HTMLElement);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.35 });
+  values.forEach((value) => observer.observe(value));
+</script>
+
+<style>
+  .stats {
+    display: grid;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-white);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .stat {
+    display: grid;
+    min-height: 12rem;
+    align-content: center;
+    justify-items: start;
+    padding: 1.6rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .stat:last-child {
+    border-bottom: 0;
+  }
+
+  .stat-value {
+    color: var(--color-accent-dark);
+    font-family: var(--font-display);
+    font-size: clamp(3.4rem, 10vw, 6.8rem);
+    font-weight: 900;
+    letter-spacing: -0.07em;
+    line-height: 0.9;
+  }
+
+  .stat span {
+    margin-top: 0.9rem;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 38rem) {
+    .stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat:nth-child(odd) {
+      border-right: 1px solid var(--color-border);
+    }
+
+    .stat:last-child,
+    .stat:nth-last-child(2):nth-child(odd) {
+      border-bottom: 0;
+    }
+  }
+
+  @media (min-width: 70rem) {
+    .stats {
+      grid-template-columns: repeat(var(--stat-count), 1fr);
+    }
+
+    .stat,
+    .stat:nth-child(odd) {
+      border-right: 1px solid var(--color-border);
+      border-bottom: 0;
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+  }
+</style>

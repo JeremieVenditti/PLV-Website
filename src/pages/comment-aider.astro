@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Testimonial from '../components/Testimonial.astro';
+import ContactForm from '../components/ContactForm.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+
+const partnerHref = "mailto:info@partagelavie.org?subject=Demande%20de%20partenariat&body=Bonjour%2C%0A%0AJe%20souhaite%20devenir%20partenaire%20de%20votre%20organisation.%20Merci%20de%20me%20fournir%20plus%20d'informations%20sur%20les%20modalit%C3%A9s%20et%20les%20%C3%A9tapes%20%C3%A0%20suivre.%0A%0ACordialement%2C%0A%5BVotre%20Nom%5D";
+---
+
+<BaseLayout
+  title="Comment Aider – Partage la vie"
+  description="Don, bénévolat, collecte ou partenariat : découvrez comment soutenir les projets de Partage la Vie au Cambodge."
+  image="/assets/images/hero/comment-aider-hero.webp"
+>
+  <Hero title="Comment Aider" tagline="Chaque geste compte, chaque don change une vie." image="/assets/images/hero/comment-aider-hero.webp" imageAlt="Bénévoles engagés avec Partage la Vie" ctaLabel="Faire un don" />
+
+  <section class="section">
+    <div class="narrow">
+      <h2>Chaque geste compte. Chaque aide est précieuse.</h2>
+      <p class="lead">Soutenir l'association Partage la Vie, c'est bien plus qu'un geste solidaire. C'est s'impliquer dans des projets concrets, durables et humains, au service des plus vulnérables au Cambodge. Grâce à la générosité de nos donateurs et à l'engagement de nos bénévoles, nous avons pu transformer des vies, année après année.</p>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Comment aider ?</h2>
+        <p>MERCI – c'est grâce à la générosité de nos donateurs et à la disponibilité de nos bénévoles que nous avons pu réaliser nos projets et que nous pouvons aider les populations défavorisées du Cambodge. MERCI pour votre soutien et votre engagement</p>
+      </div>
+      <div class="action-grid">
+        <article>
+          <span>01</span>
+          <h3>Faire un don</h3>
+          <p>Les dons peuvent être libres ou affectés à un projet spécifique. 100 % des dons sont directement reversés aux actions sur le terrain, grâce à l'autofinancement de nos frais administratifs via la vente d'articles équitables. Tous les dons sont déductibles des impôts.</p>
+          <a class="text-link" href="/faire-un-don/">Faire un don</a>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Devenir bénévole</h3>
+          <p>Vous avez du temps, des compétences ou simplement l'envie de vous engager ? Rejoignez notre réseau de bénévoles ! Que ce soit pour des missions ponctuelles, du soutien logistique ou administratif, ou encore pour l'organisation de notre repas annuel : Vous avez une place à nos côtés.</p>
+          <a class="text-link" href="/comment-aider/?type=benevole#formulaire-soutien">Appliquer</a>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Organiser une collecte ou un événement</h3>
+          <p>Vous pouvez nous aider à lever des fonds ou à faire connaître notre mission en organisant : une vente de pâtisseries ou d'artisanat, un événement sportif ou culturel, une cagnotte en ligne pour un projet spécifique. Chaque initiative, aussi modeste soit-elle, contribue à faire grandir notre impact.</p>
+          <a class="text-link" href="/comment-aider/?type=evenement#formulaire-soutien">Organiser</a>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>Partager notre mission</h3>
+          <p>Le soutien ne passe pas que par l'argent ! Parlez de nous autour de vous, relayez nos actions sur les réseaux sociaux, abonnez-vous à notre newsletter. Ensemble, faisons circuler l'espoir.</p>
+          <!-- TODO: remplacer ce lien temporaire par les profils sociaux officiels confirmés. -->
+          <a class="text-link" href="#reseaux-sociaux">Media Sociaux</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--water">
+    <div class="narrow">
+      <h2>Devenir partenaire</h2>
+      <p class="lead">Nous vous accompagnons dans la mise en place d'un partenariat sur-mesure, porteur de sens et valorisant pour votre image institutionnelle.</p>
+      <a class="button" href={partnerHref}>Devenir partenaire</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading"><h2>Témoignages</h2></div>
+      <div class="testimonials">
+        <Testimonial name="Sokny" role="Siem Reap, Cambodge" quote="En tant que bénévole locale, j'aide à la distribution des produits d'hygiène. Voir que des gens si loin de chez nous se mobilisent, ça me touche. Merci de ne pas nous oublier." image="/assets/images/testimonials/sokny.webp" alt="Portrait de Sokny" />
+        <Testimonial reverse name="Maxime" role="Bordeaux, France" quote="Ce que j'apprécie chez PLV, c'est l'humanité du projet. Pas de bla-bla, du concret. J'ai participé à une mission de rénovation d'un centre pour enfants : j'ai reçu dix fois plus que ce que j'ai donné." image="/assets/images/testimonials/maxime.webp" alt="Portrait de Maxime" />
+        <Testimonial name="Anouk" role="Fribourg, Suisse" quote="Je suis partie une première fois au Cambodge avec Partage la Vie en 2019. L'accueil, les sourires, les échanges… J'en suis revenue transformée. Aujourd'hui, je continue à m'engager depuis la Suisse, et c'est une vraie richesse dans ma vie." image="/assets/images/testimonials/anouk.webp" alt="Portrait d’Anouk" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="narrow">
+      <h2>Questions fréquemment posées</h2>
+      <div class="faq">
+        <details><summary>Les dons sont-ils déductibles des impôts ?</summary><p>Oui, tous les dons faits à Partage la Vie sont fiscalement déductibles en Suisse.</p></details>
+        <details><summary>Puis-je choisir le projet que je soutiens ?</summary><p>Oui, il vous suffit de l'indiquer dans le motif du paiement.</p></details>
+        <details><summary>Le parrainage est-il contraignant ?</summary><p>Non. Il peut être interrompu à tout moment, sans justification.</p></details>
+        <details><summary>Est-ce que je peux aider même à distance ?</summary><p>Absolument ! Nous avons besoin de relais en Suisse et en France pour les événements, la communication ou le soutien logistique.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container"><ContactForm title="Comment souhaitez-vous nous soutenir ?" /></div>
+  </section>
+  <CtaBanner />
+</BaseLayout>
+
+<style>
+  .action-grid {
+    display: grid;
+    gap: 1px;
+    background: var(--color-border);
+    border: 1px solid var(--color-border);
+  }
+
+  .action-grid article {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--color-white);
+  }
+
+  .action-grid span {
+    color: var(--color-accent-dark);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 900;
+  }
+
+  .testimonials {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .faq {
+    margin-top: 2rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .faq details {
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .faq summary {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .faq p {
+    margin: 1rem 0 0;
+  }
+
+  @media (min-width: 48rem) {
+    .action-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

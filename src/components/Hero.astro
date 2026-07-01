@@ -1,0 +1,112 @@
+---
+import Photo from './Photo.astro';
+
+interface Props {
+  title: string;
+  tagline?: string;
+  text?: string;
+  image?: string;
+  imageAlt?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  compact?: boolean;
+}
+
+const {
+  title,
+  tagline,
+  text,
+  image,
+  imageAlt = '',
+  ctaLabel,
+  ctaHref = '/faire-un-don/',
+  compact = false,
+} = Astro.props;
+---
+
+<section class:list={['hero', compact && 'hero--compact', !image && 'hero--plain']}>
+  {image && <Photo src={image} alt={imageAlt} ratio="wide" eager class="hero-photo" />}
+  <div class="hero-scrim"></div>
+  <div class="container hero-content">
+    <p class="eyebrow">Association humanitaire suisse au Cambodge</p>
+    <h1>{title}</h1>
+    {tagline && <p class="hero-tagline">{tagline}</p>}
+    {text && <p class="hero-text">{text}</p>}
+    {ctaLabel && <a class="button" href={ctaHref}>{ctaLabel}</a>}
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    min-height: min(48rem, 82svh);
+    align-items: end;
+    overflow: hidden;
+    background: #3b595b;
+    color: white;
+  }
+
+  .hero--compact {
+    min-height: 34rem;
+  }
+
+  .hero--plain {
+    min-height: 31rem;
+    background:
+      radial-gradient(circle at 80% 10%, rgb(255 255 255 / 0.1), transparent 28%),
+      var(--color-water);
+  }
+
+  :global(.hero-photo) {
+    position: absolute !important;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto !important;
+  }
+
+  .hero-scrim {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(5 27 30 / 0.28), rgb(5 27 30 / 0.84));
+  }
+
+  .hero--plain .hero-scrim {
+    display: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 4;
+    padding-top: 9rem;
+    padding-bottom: clamp(4rem, 10vw, 7rem);
+  }
+
+  h1 {
+    max-width: 57rem;
+    margin-bottom: 1rem;
+    font-size: clamp(3.4rem, 11vw, 8.8rem);
+    letter-spacing: -0.065em;
+  }
+
+  .hero-tagline {
+    max-width: 50rem;
+    margin-bottom: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .hero-text {
+    max-width: 48rem;
+    margin-top: 1.5rem;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+  }
+
+  .button {
+    margin-top: 1.8rem;
+  }
+</style>

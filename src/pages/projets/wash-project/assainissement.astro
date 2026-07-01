@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Hero from '../../../components/Hero.astro';
+import PhotoCard from '../../../components/PhotoCard.astro';
+---
+
+<BaseLayout
+  title="Assainissement – Partage la vie"
+  description="Partage la Vie construit des installations sanitaires sûres et inclusives dans les villages ruraux du Cambodge."
+  image="/assets/images/hero/assainissement-hero.webp"
+>
+  <Hero title="Assainissement" tagline="La dignité commence par des toilettes sûres." image="/assets/images/hero/assainissement-hero.webp" imageAlt="Installation sanitaire sûre dans un village cambodgien" ctaLabel="Faire un don" />
+
+  <section class="section">
+    <div class="narrow">
+      <h2>La situation</h2>
+      <p class="lead">Selon l'UNICEF, le manque d'eau et d'assainissement est l'un des <strong>plus grands problèmes de santé</strong> au Cambodge, particulièrement en zones rurales. <strong>65 % de la population rurale</strong> n'a toujours pas accès à des installations sanitaires améliorées. Cette situation prive de nombreuses personnes de la dignité d'utiliser des latrines ou simplement de se laver les mains avec du savon. Les conséquences sanitaires sont graves : <strong>diarrhée, maladies de peau, infections respiratoires (pneumonie), maladies intestinales</strong> et autres affections liées à l'eau contaminée et aux excréments.</p>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">Réponse</p><h2>La Solution</h2></div>
+      <div class="cards-grid cards-grid--four">
+        <PhotoCard title="Latrines sécurisées" text="Construction de latrines avec espace douche sécurisé, particulièrement apprécié par les femmes et adolescentes pour leur intimité et sécurité." image="/assets/images/wash/latrines-securisees.webp" alt="Latrines avec espace de douche sécurisé" />
+        <PhotoCard title="Accessibilité handicap" text="Aménagement spécifique des latrines et puits pour les personnes en situation de handicap physique, afin d'assurer l'inclusion." image="/assets/images/wash/accessibilite-handicap.webp" alt="Installation sanitaire accessible" />
+        <PhotoCard title="Équité homme-femme" text="Participation égale des femmes et des hommes dans le processus décisionnel et la mise en œuvre du projet, respectant les spécificités culturelles locales." image="/assets/images/wash/equite-homme-femme.webp" alt="Femmes et hommes participant au projet" />
+        <PhotoCard title="Dignité et estime de soi" text="Offrir un lieu protégé pour faire ses besoins et se laver permet aux bénéficiaires de retrouver dignité et estime personnelle, évitant les risques liés aux pratiques en pleine nature." image="/assets/images/wash/dignite-et-estime-de-soi.webp" alt="Installation offrant intimité et dignité" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-column">
+      <div><p class="eyebrow">Interventions</p><h2>Nos actions</h2></div>
+      <!-- TODO CONTENT: texte reconstitué depuis la source, à valider/reformuler par l'association avant publication (squelette 3.4). -->
+      <div class="prose">
+        <p>Depuis 2006, Partage la Vie construit des puits dans des villages reculés et défavorisés du Cambodge, notamment dans la province d'Oddar Meanchey. L'accès à une eau propre change tout : il permet d'améliorer la santé, de prévenir les maladies et de restaurer la dignité.</p>
+        <p>Notre projet d'assainissement s'inscrit dans une démarche complète et respectueuse des populations rurales cambodgiennes. Nous travaillons en étroite collaboration avec les bénéficiaires pour garantir des solutions adaptées à leurs besoins et durables.</p>
+        <p>Les ressources et responsabilités sont réparties équitablement entre femmes et hommes, renforçant ainsi la cohésion sociale et l'autonomie locale.</p>
+        <p>Chaque installation construite améliore immédiatement les conditions de vie et contribue à réduire la transmission des maladies liées à l'insalubrité.</p>
+        <p>Sans puits, les familles dépendent d'eaux stagnantes et contaminées, souvent dangereuses à consommer. En saison sèche, l'eau potable se fait rare.</p>
+        <p>Notre programme va plus loin que les puits : il peut inclure des filtres, des moustiquaires, une formation à l'hygiène, et si possible, la construction de latrines — indispensables pour la sécurité et la santé, notamment des femmes et des enfants.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

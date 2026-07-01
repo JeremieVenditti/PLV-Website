@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Hero from '../../../components/Hero.astro';
+import PhotoCard from '../../../components/PhotoCard.astro';
+import Photo from '../../../components/Photo.astro';
+import Gallery from '../../../components/Gallery.astro';
+import CtaBanner from '../../../components/CtaBanner.astro';
+import { educationGallery } from '../../../data/images';
+---
+
+<BaseLayout
+  title="Éducation – Partage la vie"
+  description="Éducation et espoir pour des enfants défavorisés."
+  image="/assets/images/hero/education-hero.webp"
+>
+  <Hero title="Éducation" tagline="Chaque enfant mérite une salle de classe et un avenir." image="/assets/images/hero/education-hero.webp" imageAlt="Enfants réunis dans une salle de classe au Cambodge" ctaLabel="Faire un don" />
+
+  <section class="section">
+    <div class="narrow">
+      <h2>Enfants en Quête d'Avenir</h2>
+      <p class="lead">Le centre Roubroum, est situé dans le village de Salagonseng, à Siem Reap, nord du Cambodge. Ouvert en 2007 et restructuré début 2014, nous y accueillons actuellement une cinquantaine d'enfants de 5 à 15 ans, mais tous ne sont pas encore parrainés. Les enfants proviennent de familles défavorisées. Des corvées dangereuses peuvent attendre certains des enfants des familles les plus pauvres. Certaines de ces familles n'ont pas d'autre choix que d'envoyer leurs enfants ramasser les déchets dans la rue pour rapporter quelques dollars à la famille.</p>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container cards-grid cards-grid--three">
+      <PhotoCard title="Repas équilibrés et nourrissants" text="Nous offrons des repas équilibrés aux élèves chaque jour, garantissant qu'ils aient l'énergie nécessaire pour apprendre. Ces repas, préparés avec des ingrédients locaux, soutiennent également l'économie locale tout en améliorant la santé et la concentration des enfants." image="/assets/images/education/repas-equilibres.webp" alt="Repas équilibré partagé au centre" />
+      <PhotoCard title="Classes axées sur les compétences" text="Nos programmes incluent des cours pratiques sur des compétences comme la couture, la menuiserie et l'informatique, préparant les jeunes à des opportunités professionnelles. Ces classes sont adaptées aux besoins du marché local pour favoriser l'employabilité." image="/assets/images/education/classes-competences.webp" alt="Cours pratique axé sur les compétences" />
+      <PhotoCard title="Développement Personnel" text="Nous proposons des sessions interactives pour renforcer la confiance en soi et les compétences sociales des élèves. Ces ateliers, animés par des mentors locaux, aident les jeunes à surmonter les obstacles personnels et à devenir des leaders dans leurs communautés." image="/assets/images/education/developpement-personnel.webp" alt="Atelier de développement personnel" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-column">
+      <div><h2>Une solution holistique</h2></div>
+      <div class="prose">
+        <p>L'équipe du Centre est constituée principalement de collaboratrices cambodgiennes, encadrées, formées et aidées par des volontaires de différentes nationalités.</p>
+        <p>Le Centre dispense des cours de cambodgien (lecture et écriture), de mathématique, des cours de langue, notamment d'anglais, de rattrapage scolaire, d'aide aux devoirs et de sport. Des ateliers périodiques sont aussi organisés en fonction des ressources à disposition, tels que l'initiation au dessin et à la peinture, ou atelier photo.</p>
+        <p>Nous désirons étoffer nos cours et ateliers, en proposant de nouvelles classes d'informatique, de science, de musique et de chant, d'histoire et de géographie, etc … selon les ressources à disposition.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container two-column">
+      <Photo src="/assets/images/education/centre-scolaire-roubroum.webp" alt="Centre scolaire et parascolaire Roubroum" ratio="landscape" />
+      <div>
+        <h2>Centre scolaire &amp; parascolaire Roubroum</h2>
+        <p>Notre priorité est de donner de la stabilité à tous ces enfants, d'intégrer des valeurs saines, tel que le respect des autres, et de développer leur confiance en eux et en leur avenir. Nous désirons en faire des acteurs à part entière de leur développement, et leur permettre un avenir durable sans assistanat.</p>
+        <a class="button" href="/projets/education/roubroum-center/">En savoir plus</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-column">
+      <div>
+        <h2>Centre Sensok</h2>
+        <p>Situé à Siem Reap, au nord du Cambodge, le Centre Sensok est un havre d'espoir dédié à l'accompagnement des enfants et des familles vulnérables. Fondé dans un esprit de solidarité, ce centre s'engage à offrir un soutien éducatif, social et humanitaire aux communautés locales, souvent marquées par des défis économiques et sociaux. Bien que les détails historiques restent limités, le Centre Sensok incarne une mission d'inclusion et de développement durable, travaillant en étroite collaboration avec les habitants pour bâtir un avenir meilleur. Ce lieu d'accueil et de transformation continue d'inspirer par son dévouement envers les plus démunis.</p>
+      </div>
+      <Photo src="/assets/images/education/centre-sensok.webp" alt="Centre Sensok à Siem Reap" ratio="landscape" />
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-heading"><h2>Sur le terrain</h2></div>
+      <Gallery images={educationGallery} />
+    </div>
+  </section>
+  <CtaBanner />
+</BaseLayout>

@@ -1,0 +1,119 @@
+---
+interface Tab {
+  label: string;
+  text: string;
+  href: string;
+  source?: { label: string; href?: string };
+}
+
+interface Props {
+  tabs: Tab[];
+  label: string;
+}
+
+const { tabs, label } = Astro.props;
+const id = `tabs-${Math.random().toString(36).slice(2)}`;
+---
+
+<div class="tabs" data-tabs>
+  <div class="tab-list" role="tablist" aria-label={label}>
+    {tabs.map((tab, index) => (
+      <button
+        id={`${id}-tab-${index}`}
+        role="tab"
+        type="button"
+        aria-selected={index === 0 ? 'true' : 'false'}
+        aria-controls={`${id}-panel-${index}`}
+        tabindex={index === 0 ? '0' : '-1'}
+      >
+        {tab.label}
+      </button>
+    ))}
+  </div>
+  {tabs.map((tab, index) => (
+    <section
+      id={`${id}-panel-${index}`}
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby={`${id}-tab-${index}`}
+      hidden={index !== 0}
+    >
+      <h3>{tab.label}</h3>
+      <p>{tab.text}</p>
+      {tab.source && <p>{tab.source.href ? <a href={tab.source.href}>{tab.source.label}</a> : tab.source.label}</p>}
+      <a class="text-link" href={tab.href}>En savoir plus</a>
+    </section>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((tabs) => {
+    const buttons = [...tabs.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...tabs.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const activate = (index: number) => {
+      buttons.forEach((button, current) => {
+        const selected = current === index;
+        button.setAttribute('aria-selected', String(selected));
+        button.tabIndex = selected ? 0 : -1;
+        panels[current].hidden = !selected;
+      });
+      buttons[index].focus();
+    };
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => activate(index));
+      button.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        let next = index;
+        if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
+        if (event.key === 'ArrowLeft') next = (index - 1 + buttons.length) % buttons.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = buttons.length - 1;
+        activate(next);
+      });
+    });
+  });
+</script>
+
+<style>
+  .tabs {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-white);
+  }
+
+  .tab-list {
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .tab-list button {
+    flex: 1 0 auto;
+    padding: 1rem;
+    border: 0;
+    border-bottom: 4px solid transparent;
+    background: transparent;
+    color: var(--color-muted);
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .tab-list button[aria-selected="true"] {
+    border-color: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  .tab-panel {
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+  }
+
+  .tab-panel[hidden] {
+    display: none;
+  }
+
+  .tab-panel p {
+    max-width: 60rem;
+  }
+</style>

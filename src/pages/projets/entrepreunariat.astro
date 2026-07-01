@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Photo from '../../components/Photo.astro';
+import Testimonial from '../../components/Testimonial.astro';
+import Gallery from '../../components/Gallery.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { entrepreunariatGallery } from '../../data/images';
+---
+
+<BaseLayout
+  title="Entrepreunariat – Partage la vie"
+  description="Formations et soutien pour l'autonomie des jeunes."
+  image="/assets/images/hero/entrepreunariat-hero.webp"
+>
+  <Hero title="Entrepreunariat" tagline="Former des mains, bâtir des avenirs." image="/assets/images/hero/entrepreunariat-hero.webp" imageAlt="Formation professionnelle au Cambodge" ctaLabel="Faire un don" />
+
+  <section class="section">
+    <div class="container two-column">
+      <div>
+        <h2>Développement entrepreneurial — La situation</h2>
+        <p class="lead">L'esprit d'entreprise est un moteur essentiel pour améliorer durablement les conditions de vie. Partage la Vie accompagne la création de projets entrepreneuriaux porteurs de sens, qui placent l'humain et la responsabilité sociétale au cœur de leur stratégie.</p>
+      </div>
+      <Photo src="/assets/images/entrepreunariat/atelier-et-formation.webp" alt="Atelier et formation entrepreneuriale" ratio="landscape" />
+    </div>
+    <div class="container text-grid text-grid--three" style="margin-top: 4rem">
+      <article class="text-card"><h3>Accompagnement à la création et à la rentabilité</h3><p>Nous accompagnons les futurs entrepreneurs depuis l'élaboration du modèle économique jusqu'à l'atteinte du seuil de rentabilité. Nous aidons à définir une stratégie claire, à rechercher des financements et à structurer les domaines clés : marketing, vente, finances, communication.</p></article>
+      <article class="text-card"><h3>Mise en place de la gouvernance</h3><p>Nous collaborons avec les responsables pour construire une gouvernance saine et participative, avec des processus opérationnels efficaces et durables. L'objectif : positionner chaque entreprise dans une optique à long terme.</p></article>
+      <article class="text-card"><h3>Renforcement des porteurs de projet</h3><p>Grâce à des formations et un accompagnement terrain, les responsables d'entreprise acquièrent les compétences nécessaires pour gérer leur activité de manière autonome et responsable, dans une logique de développement durable.</p></article>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container two-column">
+      <div>
+        <h2>Le social business</h2>
+        <h3>C'est quoi exactement...</h3>
+      </div>
+      <ol class="numbered-list">
+        <li><h3>Création d'entreprises à finalité sociale</h3><p>Nous développons des projets qui replacent l'humain au centre de l'économie. Le social business permet à des femmes et des hommes de retrouver leur dignité par le travail, en visant un équilibre entre rentabilité et mission sociale.</p></li>
+        <li><h3>Appui à la formation et à l'emploi durable</h3><p>Ces entreprises sociales intègrent dans leur fonctionnement une démarche de formation professionnelle continue : stages, apprentissages, perfectionnement. Un levier d'intégration pour les plus vulnérables, en particulier les jeunes femmes.</p></li>
+        <li><h3>Autonomisation par l'impact économique</h3><p>Le social business permet de créer de la richesse locale, de former des leaders, de responsabiliser les acteurs économiques vis-à-vis de l'environnement, des clients, des fournisseurs et des pouvoirs publics. C'est une transformation personnelle, économique et sociale.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="two-column">
+        <Photo src="/assets/images/entrepreunariat/commerce-familial.webp" alt="Petite entreprise familiale au Cambodge" ratio="landscape" />
+        <div>
+          <h2>Entreprise familiale</h2>
+          <p class="lead">Les petites entreprises familiales sont souvent la première opportunité d'autonomie économique dans les zones rurales. Elles sont un maillon essentiel pour lutter contre la pauvreté et l'exclusion.</p>
+        </div>
+      </div>
+      <div class="text-grid text-grid--three" style="margin-top: 4rem">
+        <article class="text-card"><h3>Soutien aux activités génératrices de revenus</h3><p>Les formations proposées tiennent compte des réalités familiales : faible niveau de scolarité, nécessité de contribuer rapidement au revenu. Elles sont courtes, pratiques et directement applicables.</p></article>
+        <!-- TODO CONTENT: paragraphe proposé dans le squelette, à valider par l'association avant publication. -->
+        <article class="text-card"><h3>Formation adaptée au contexte familial</h3><p>Contrairement aux formations classiques, nos sessions tiennent compte des contraintes du quotidien familial : disponibilité limitée, priorité donnée aux tâches immédiates, faible marge financière. Elles sont donc courtes, concrètes, et directement applicables au sein du foyer.</p></article>
+        <article class="text-card"><h3>Intégration des femmes dans l'économie locale</h3><p>Nous encourageons fortement la participation des femmes dans les projets familiaux, en les soutenant dans leur rôle économique à travers des formations spécifiques et l'accès à des marchés.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--water">
+    <div class="container two-column">
+      <div><h2>Projets &amp; initiatives</h2></div>
+      <ol class="numbered-list">
+        <li><h3>Vue d'ensemble du secteur</h3><p>Nous recensons les structures existantes, rencontrons les responsables et identifions les manques en matière de formation. L'objectif est de créer des synergies et d'orienter les futurs projets selon les besoins réels.</p></li>
+        <li><h3>Études de faisabilité d'entreprises sociales</h3><p>Plusieurs pistes sont à l'étude pour lancer des social businesses innovants, adaptés aux réalités culturelles et économiques locales. Ce travail prend en compte les défis spécifiques liés à la gouvernance et au management des équipes locales.</p></li>
+        <li><h3>Ateliers sur la gouvernance</h3><p>Des espaces de dialogue et de formation sont mis en place pour transmettre les principes du social business et encourager les initiatives locales, en formant une nouvelle génération de responsables engagés.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading"><h2>Témoignages</h2></div>
+      <div class="testimonials">
+        <Testimonial name="Sokha, 32 ans" role="Phnom Srok" quote="Avant de rejoindre l'atelier de soie, je travaillais uniquement dans les rizières, selon les saisons. Je n'avais aucun revenu pendant plusieurs mois de l'année. Grâce à la formation au tissage, j'ai appris un métier. Aujourd'hui, je peux vendre mes tissus et scolariser mes deux filles. Je suis fière de montrer qu'une femme peut aussi soutenir sa famille." image="/assets/images/testimonials/sokha.webp" alt="Portrait de Sokha" />
+        <Testimonial reverse name="Chenda, 19 ans" role="Serei Saophoan" quote="J'ai dû quitter l'école à 14 ans pour aider ma mère au marché. Je pensais que je ne trouverais jamais de travail stable. Partage la Vie m'a permis de suivre une formation en restauration. Maintenant je travaille dans un petit hôtel local et j'économise pour ouvrir mon propre stand de street food. Je me sens capable, utile, et respectée." image="/assets/images/testimonials/chenda.webp" alt="Portrait de Chenda" />
+        <Testimonial name="Chantou, 41 ans" role="Preah Vihear" quote="Avec l'aide de PLV, j'ai pu structurer mon petit élevage de poules en vraie entreprise familiale. On m'a montré comment gérer mes dépenses, calculer mes marges, et même vendre mes produits au marché de la ville. Ma femme s'occupe des commandes, et mes enfants n'ont plus besoin de travailler. Ils vont à l'école tous les jours." image="/assets/images/testimonials/chantou.webp" alt="Portrait de Chantou" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-heading"><h2>Sur le terrain</h2></div>
+      <Gallery images={entrepreunariatGallery} />
+    </div>
+  </section>
+  <CtaBanner />
+</BaseLayout>
+
+<style>
+  .testimonials {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .section--water .numbered-list li::before {
+    color: #ffc56f;
+  }
+</style>

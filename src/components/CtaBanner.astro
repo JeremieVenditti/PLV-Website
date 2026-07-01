@@ -1,0 +1,27 @@
+---
+interface Props {
+  punctuation?: boolean;
+}
+const { punctuation = true } = Astro.props;
+---
+
+<aside class="cta-banner">
+  <div class="container">
+    <p class="eyebrow">Pour aussi peu que 1$ par jour!</p>
+    <h2>Faites Une différence{punctuation ? '.' : ''}</h2>
+    <a class="button" href="/faire-un-don/">Faire un don</a>
+  </div>
+</aside>
+
+<style>
+  .cta-banner {
+    padding-block: var(--section-space);
+    background: var(--color-water-light);
+    text-align: center;
+  }
+
+  h2 {
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+
+const articles = (await getCollection('blog')).filter((article) => article.data.category === 'Opinions');
+---
+
+<BaseLayout title="Opinions – Partage la vie" description="Retrouvez les articles d’opinion publiés par Partage la Vie.">
+  <Hero title="Opinions" compact />
+  <section class="section">
+    <div class="container cards-grid cards-grid--three">
+      {articles.map((article) => (
+        <ArticleCard
+          title={article.data.title}
+          excerpt={article.data.description}
+          category={article.data.category}
+          date={article.data.date}
+          href="/de-nouvelles-perspectives/"
+          image={article.data.image}
+          imageAlt={article.data.imageAlt}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+---
+
+<BaseLayout title="Humour – Partage la vie" description="Catégorie Humour du blogue de Partage la Vie, actuellement sans article publié.">
+  <Hero title="Humour" compact />
+  <section class="section">
+    <div class="narrow">
+      <!-- TODO CONTENT: catégorie vide après suppression des deux articles ; republier un article ou retirer cette catégorie avant lancement. -->
+      <div class="empty-state"><p>Aucun article publié dans cette catégorie pour le moment.</p></div>
+    </div>
+  </section>
+</BaseLayout>

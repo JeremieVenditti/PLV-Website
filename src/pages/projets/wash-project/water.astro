@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Hero from '../../../components/Hero.astro';
+import Stats from '../../../components/Stats.astro';
+import PhotoCard from '../../../components/PhotoCard.astro';
+import Photo from '../../../components/Photo.astro';
+
+const stats = [
+  { value: 60, display: '60 s', label: "Un enfant meurt de maladies évitables liées à l'eau insalubre." },
+  { value: 2.6, display: '2.6 M', label: "On estime qu'environ 2,6 millions de personnes meurent chaque année de maladies liées à l'eau insalubre." },
+  { value: 43, display: '43 %', label: 'De ces décès concernent des enfants de moins de 5 ans.' },
+  { value: 16000, display: '16 000', label: "L'accès à l'eau potable et à des installations sanitaires de base pourrait sauver environ 16 000 vies chaque semaine dans le monde." },
+];
+---
+
+<BaseLayout
+  title="Eau potable – Partage la vie"
+  description="Le projet WASH de Partage la Vie apporte une eau potable durable aux villages ruraux du Cambodge."
+  image="/assets/images/hero/eau-potable-hero.webp"
+>
+  <Hero title="Eau potable" tagline="Une source propre change tout." image="/assets/images/hero/eau-potable-hero.webp" imageAlt="Famille accédant à une source d’eau potable" ctaLabel="Faire un don" />
+
+  <section class="section">
+    <div class="narrow">
+      <h2>La situation</h2>
+      <p class="lead">Avoir accès à de l'eau potable est vital. Bien qu'elle ne soit pas la seule chose nécessaire pour sortir de l'extrême pauvreté, c'est la première étape – et l'objectif principal de notre projet WASH – Urgence Eau Potable. Mais au Cambodge, dans les zones rurales où nous intervenons, la crise est bien réelle. Les villages ne sont pas connectés au réseau public, et les sources d'eau disponibles (étangs, rivières…) sont souvent contaminées et dangereuses.</p>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container"><Stats stats={stats} /></div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">Impact</p><h2>Nos Réalisations</h2></div>
+      <div class="cards-grid cards-grid--four">
+        <PhotoCard title="Santé publique" text="L'eau potable réduit drastiquement les infections, la déshydratation et la malnutrition, notamment chez les enfants." image="/assets/images/wash/sante-publique.webp" alt="Enfant bénéficiant d’eau potable" />
+        <PhotoCard title="Croissance économique" text="Chaque franc investi dans l'eau potable génère un retour de 4 à 12 fois pour les bénéficiaires : moins de dépenses de santé, plus de productivité, et développement agricole local." image="/assets/images/wash/croissance-economique.webp" alt="Activité économique rendue possible par l’accès à l’eau" />
+        <PhotoCard title="Autonomisation des femmes" text="Moins de temps passé à chercher de l'eau = plus de temps pour l'école, un travail ou une activité génératrice de revenus." image="/assets/images/wash/autonomisation-des-femmes.webp" alt="Femme participant à une activité locale" />
+        <PhotoCard title="Sécurité et dignité" text="Moins d'exposition aux dangers (agressions, trafic humain…) pour les femmes et jeunes filles qui devaient marcher des heures pour accéder à une source d'eau." image="/assets/images/wash/securite-et-dignite.webp" alt="Femmes et jeunes filles près d’un point d’eau sûr" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <Photo src="/assets/images/wash/eau-potable-sur-le-terrain.webp" alt="Projet d’eau potable sur le terrain" ratio="wide" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-column">
+      <div><p class="eyebrow">Interventions</p><h2>Nos actions</h2></div>
+      <div class="prose">
+        <p>Notre programme WASH – Urgence Eau Potable est pleinement aligné avec la vision du gouvernement cambodgien et les objectifs de développement durable (ODD n°6) à horizon 2030.</p>
+        <p>Nous intervenons dans les villages reculés et non desservis, où les besoins sont les plus urgents. Nos équipes sur le terrain, en collaboration avec les communautés locales, identifient les meilleures solutions pour installer, entretenir et pérenniser des systèmes d'accès à l'eau potable.</p>
+        <p>Chaque projet lancé est un pas vers un avenir plus sain, plus digne et plus autonome pour des centaines de familles.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

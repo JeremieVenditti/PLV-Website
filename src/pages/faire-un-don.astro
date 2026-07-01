@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout
+  title="Faire un Don – Partage la vie"
+  description="Soutenez directement les actions de Partage la Vie au Cambodge avec un don ou une intention de soutien."
+>
+  <Hero
+    title="Faire un Don"
+    text="MERCI – c'est grâce à la générosité de nos donateurs et à la disponibilité de nos bénévoles que nous avons pu réaliser nos projets et que nous pouvons aider les populations défavorisées du Cambodge. MERCI pour votre soutien et votre engagement !"
+    compact
+  />
+
+  <section class="section section--sand">
+    <div class="container donation-layout">
+      <aside class="twint-stub">
+        <!-- TODO LAUNCH — TWINT: fournir le QR code ou lien marchand, confirmer les montants suggérés et décider si un reçu automatique par e-mail est requis. -->
+        <p class="eyebrow">Paiement Twint</p>
+        <h2>Twint</h2>
+        <div class="qr-placeholder" aria-label="Emplacement réservé au QR code Twint">
+          <span>QR code<br />à venir</span>
+        </div>
+        <p>L’intégration sera activée après réception des identifiants marchands de l’association.</p>
+      </aside>
+      <ContactForm title="Formulaire de don et de contact" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .donation-layout {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .twint-stub {
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border-radius: var(--radius);
+    background: var(--color-water);
+    color: white;
+  }
+
+  .qr-placeholder {
+    display: grid;
+    width: min(100%, 17rem);
+    aspect-ratio: 1;
+    place-items: center;
+    margin-block: 2rem;
+    border: 0.8rem solid white;
+    background:
+      repeating-linear-gradient(45deg, #d0d4d1 0 10px, #f1f1ee 10px 20px);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-align: center;
+  }
+
+  @media (min-width: 64rem) {
+    .donation-layout {
+      grid-template-columns: 0.65fr 1.35fr;
+    }
+  }
+</style>

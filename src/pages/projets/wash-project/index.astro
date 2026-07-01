@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Hero from '../../../components/Hero.astro';
+import Stats from '../../../components/Stats.astro';
+import Tabs from '../../../components/Tabs.astro';
+import PhotoCard from '../../../components/PhotoCard.astro';
+import Photo from '../../../components/Photo.astro';
+import Gallery from '../../../components/Gallery.astro';
+import DonationBanner from '../../../components/DonationBanner.astro';
+import { washGallery } from '../../../data/images';
+
+const stats = [
+  { value: 1000, display: '1 000 +', label: 'Puits creusés par an' },
+  { value: 10000, display: '10 000 +', label: "Bénéficiaires ayant accès à l'hygiène" },
+  { value: 100, display: '100 +', label: 'Toilettes construites' },
+  { value: 20, display: '20 +', label: "Points d'eau potable", placeholder: true },
+];
+
+const tabs = [
+  {
+    label: 'Eau potable',
+    text: "Bien qu'elle ne soit pas le seul besoin des familles rurales pour sortir de l'extrême pauvreté, l'accès à l'eau potable est la priorité du projet WASH. Les sources proches sont souvent contaminées, provoquant maladies et parfois décès, la diarrhée étant le symptôme le plus fréquent.",
+    href: '/projets/wash-project/water/',
+  },
+  {
+    label: 'Assainissement',
+    text: "Selon l'UNICEF, le manque d'eau et d'assainissement reste un problème majeur pour la santé au Cambodge, surtout en zones rurales. Beaucoup n'ont pas accès à des latrines ni à la possibilité de se laver les mains au savon, entraînant diarrhée, maladies de la peau, infections respiratoires comme la pneumonie, troubles intestinaux et autres maladies liées à l'eau et aux excréments.",
+    href: '/projets/wash-project/assainissement/',
+    source: { label: 'Source : UNICEF (PDF à relier)' },
+  },
+  {
+    label: 'Hygiène',
+    text: "Selon une étude dans les hôpitaux publics du Cambodge, le manque de pratique d'une bonne hygiène provient surtout d'un déficit de connaissances. Notre programme d'hygiène et d'assainissement fournit aux bénéficiaires les outils pour corriger ces habitudes, car se laver les mains au savon après les WC ou avant de manger réduit fortement la propagation de germes transmis par le contact direct ou via des surfaces contaminées.",
+    href: '/projets/wash-project/hygiene/',
+  },
+  {
+    label: 'Agriculture',
+    text: "Nous collaborons avec les organisations locales en privilégiant le conseil plutôt que l'imposition, car nous croyons à l'apprentissage mutuel. Nous formons nos partenaires et partageons nos compétences, en plaçant toujours l'humain au centre de nos actions, et nous nous efforçons d'offrir la meilleure qualité de service possible, guidés par nos valeurs de solidarité, intégrité, dignité et compassion.",
+    href: '/projets/wash-project/agriculture/',
+  },
+];
+---
+
+<BaseLayout
+  title="WASH Project – Partage la vie"
+  description="Accès durable à l'eau potable et à la santé."
+  image="/assets/images/hero/wash-project-hero.webp"
+>
+  <Hero
+    title="WASH Project"
+    tagline="De l'eau potable pour chaque famille, chaque village."
+    image="/assets/images/hero/wash-project-hero.webp"
+    imageAlt="Accès à l’eau potable dans un village cambodgien"
+    ctaLabel="Faire un don"
+  />
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Impact</p>
+        <h2>Objectifs 2025-2026</h2>
+      </div>
+      <Stats stats={stats} />
+    </div>
+  </section>
+
+  <div class="keyword-strip container" aria-label="Pourquoi l’eau est importante">
+    <span>Santé</span><span>Éducation</span><span>Femmes</span><span>Autonomie économique</span>
+  </div>
+
+  <section class="section">
+    <div class="container two-column">
+      <div>
+        <p class="eyebrow">Pourquoi l’eau est si importante</p>
+        <h2>L'eau potable est essentielle à la survie de chacun</h2>
+      </div>
+      <div class="prose">
+        <p><strong>Les maladies causées par l'eau non potable tuent chaque année plus de personnes que toutes les formes de violence, y compris la guerre.</strong> Toutes les 60 secondes, un enfant meurt de maladies d'origine hydrique évitables. 43% de ces décès sont des enfants de moins de cinq ans. Nous abordons la crise de l'eau et de l'assainissement au Cambodge avec les bénéficiaires. Nous recherchons les meilleures solutions durables afin d'éliminer les maladies hydriques dues aux eaux insalubres et au manque d'hygiène. L'accès à l'eau potable et à des installations sanitaires de base peut sauver environ 16 000 vies chaque semaine dans le monde.</p>
+        <p><strong>Le retour sur investissement de chaque franc investi dans l'eau potable est de 4 à 12 en rendement économique pour les bénéficiaires.</strong> L'accès à l'eau potable est l'outil le plus puissant pour stimuler la croissance économique que l'humanité ait jamais connue. Baisse des dépenses de santé, implication accrue au travail, développement durable dans l'agriculture familiale, etc. Ce ne sont là que quelques exemples et la liste des avantages est longue.</p>
+        <p><a href="https://www.who.int/fr">*Source : Organisation Mondiale de la Santé</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <Tabs tabs={tabs} label="Domaines du projet WASH" />
+    </div>
+  </section>
+
+  <section class="section section--water">
+    <div class="container two-column">
+      <div>
+        <p class="eyebrow">Parrainage</p>
+        <h2>Soutenez un Spot WASH</h2>
+        <p class="lead">Faites un don de 1'500 $ pour parrainer un "Spot WASH" et transformez la vie de 5 familles !</p>
+      </div>
+      <div>
+        <p><strong>Votre contribution inclut :</strong></p>
+        <ul>
+          <li>1 puits avec pompe manuelle et électrique,</li>
+          <li>5 filtres à eau,</li>
+          <li>5 toilettes avec douche sécurisée,</li>
+          <li>Sensibilisation à l'hygiène et kits pour chaque famille,</li>
+          <li>Suivi personnalisé par notre équipe locale.</li>
+        </ul>
+        <p>100 % de votre don ira directement au projet, doublé par nos partenaires ! Le cycle de projet dure un an : travaux débutent en 6-9 mois, finition et formation en 12 mois, suivi et rapport final en 12-15 mois. Faites la différence dès aujourd'hui !</p>
+      </div>
+    </div>
+  </section>
+  <DonationBanner />
+
+  <section class="section">
+    <div class="container two-column">
+      <div>
+        <p class="eyebrow">ODD no 6</p>
+        <h2>Notre approche</h2>
+      </div>
+      <p class="lead">Notre projet WASH, urgence eau potable s'intègre totalement dans la vision du gouvernement cambodgien, afin d'atteindre les objectifs de l'ODD no 6 pour 2030. Les villages éloignés et ruraux où nous travaillons ne sont pas déservis par le service public en eau potable.</p>
+    </div>
+    <!-- TODO CONTENT: remplacer le libellé PDF UNICEF par son URL exacte, absente du squelette. -->
+    <div class="container cards-grid cards-grid--three" style="margin-top: 3rem">
+      {[1, 2, 3, 4, 5, 6].map((number) => (
+        <Photo src={`/assets/images/wash/odd-${number}.webp`} alt={`Logo Objectif de développement durable ${number}`} ratio="square" />
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">Solutions concrètes</p><h2>Nos Réalisations</h2></div>
+      <div class="cards-grid cards-grid--three">
+        <PhotoCard title="Forage manuel jusqu'a 30 mètres" text="Idéal pour une famille, lorsque de l'eau est disponible près de la surface." image="/assets/images/wash/forage-manuel.webp" alt="Forage manuel d’un puits" />
+        <PhotoCard title="Forage hydraulique jusqu'a 150 mètres" text="Pour 5 familles en moyenne. Lorsque l'eau se trouve plus loin sous la surface." image="/assets/images/wash/forage-hydraulique.webp" alt="Forage hydraulique profond" />
+        <PhotoCard title="Récupération de l'eau de pluie" text="De grands réservoirs collectent et stockent l'eau de pluie qui coule des toits. Il s'agit d'une solution courante." image="/assets/images/wash/recuperation-eau-de-pluie.webp" alt="Réservoir de récupération d’eau de pluie" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">En images</p><h2>Sur le terrain</h2></div>
+      <Gallery images={washGallery} />
+    </div>
+  </section>
+</BaseLayout>

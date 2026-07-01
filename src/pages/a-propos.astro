@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import PhotoCard from '../components/PhotoCard.astro';
+import Photo from '../components/Photo.astro';
+import Testimonial from '../components/Testimonial.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+
+const mission = [
+  ['Développement durable', 'Nous accompagnons les communautés dans des projets à long terme, durables et respectueux de leur contexte.'],
+  ['Autonomie des bénéficiaires', 'Nos actions visent à rendre chaque personne actrice de son avenir, et non dépendante d’une aide extérieure.'],
+  ['Éducation et formation', 'Nous croyons que la scolarisation et l’apprentissage sont les fondations d’un changement réel et profond.'],
+  ['Dignité pour tous', 'Chaque individu a droit à une vie digne, à des opportunités justes et à une place dans la société.'],
+];
+
+const values = [
+  ['Humanité d’abord', 'L’humain est toujours au centre, sans distinction de race, religion, sexe ou origine.'],
+  ['Partage équitable', 'Partage de savoirs, de ressources, d’opportunités : chacun a quelque chose à donner et à recevoir.'],
+  ['Respect mutuel', 'Nous valorisons les traditions et les croyances locales, dans une logique de dialogue et de collaboration.'],
+  ['Espérance active', 'Notre engagement est inspiré d’une foi vivante et d’un désir concret d’agir avec amour et justice.'],
+];
+
+const team = [
+  { name: 'Sarah Venditti', role: 'Fondatrice', bio: 'Partie vivre au Cambodge dès 1997, elle fonde Partage la Vie en 2006 avec son mari David et s’installe définitivement dans le pays en 2013 pour se consacrer aux projets de l’association.', image: '/assets/images/team/sarah-venditti.webp' },
+  { name: 'Béatrice Hirt', role: 'Secrétaire générale', bio: 'Membre de l’équipe suisse historique de l’association, elle assure la coordination administrative et le suivi des dossiers de Partage la Vie.', image: '/assets/images/team/beatrice-hirt.webp' },
+  { name: 'Laurent Lavigne', role: 'Trésorier', bio: 'Responsable de la gestion financière et de la transparence des comptes de l’association depuis sa création.', image: '/assets/images/team/laurent-lavigne.webp' },
+  { name: 'Damaris Waroux', role: 'Vente équitable', bio: 'Aux côtés d’Annette Hirtzel, elle anime les activités de vente équitable qui contribuent à l’autofinancement des frais administratifs de l’association.', image: '/assets/images/team/damaris-waroux.webp' },
+];
+---
+
+<BaseLayout
+  title="À propos – Partage la vie"
+  description="Découvrez la mission, les valeurs, l’histoire et l’équipe de Partage la Vie, association suisse active au Cambodge depuis 2006."
+  image="/assets/images/hero/a-propos-hero.webp"
+>
+  <Hero title="À propos" tagline="Depuis 2006, l'humain au centre de chaque action." image="/assets/images/hero/a-propos-hero.webp" imageAlt="Équipe et bénéficiaires de Partage la Vie au Cambodge" ctaLabel="Faire un don" />
+
+  <section class="section">
+    <div class="narrow">
+      <h2>À notre sujet</h2>
+      <p class="lead">Partage la Vie est une organisation humanitaire à but non lucratif. Fondée en 2006 et reconnue d'utilité publique en Suisse. Régie par ses statuts et les articles 60ss du Code civil suisse, elle agit avec transparence et rigueur : ses comptes sont déposés chaque année auprès de l'administration cantonale des impôts. Nos activités s'articulent autour d'un seul objectif : mettre l'humain au centre, en créant des ponts entre générosité et besoin, savoir et apprentissage, confort et vulnérabilité.</p>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Mission &amp; Vision</h2>
+        <p>Notre mission est de contribuer au développement de communautés défavorisées en Asie, en particulier au Cambodge, par des projets éducatifs, économiques et sociaux. Nous croyons à un développement durable, inclusif et équitable, où chaque bénéficiaire devient acteur de son avenir.</p>
+      </div>
+      <div class="text-grid text-grid--four">
+        {mission.map(([title, text]) => <article class="text-card"><h3>{title}</h3><p>{text}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Nos valeurs</h2>
+        <p>À Partage la Vie, nous plaçons l'humain au cœur de chaque action, quelle que soit son origine, sa religion, son sexe ou sa culture. Nous croyons en la richesse de l'échange : chacun a quelque chose à donner et à recevoir. La pauvreté matérielle n'efface ni la générosité de cœur, ni la volonté d'apprendre, ni la force de résilience de ceux que nous accompagnons.</p>
+      </div>
+      <div class="text-grid text-grid--four">
+        {values.map(([title, text]) => <article class="text-card"><h3>{title}</h3><p>{text}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="notre-histoire" class="section section--water">
+    <div class="container two-column">
+      <div>
+        <h2>Notre histoire</h2>
+        <Photo src="/assets/images/team/archives-1997-2006.webp" alt="Archives des débuts de Partage la Vie entre 1997 et 2006" ratio="landscape" />
+      </div>
+      <div class="prose">
+        <p>Tout commence en 1997, quand Sarah Venditti Maye, jeune valaisanne, part vivre 18 mois au Cambodge. Là-bas, elle travaille dans un orphelinat de l'ASPECA, dans la région de Takeo. Elle partage le quotidien d'enfants qui vivent sans électricité, sans eau courante, sans perspective. Elle enseigne le français, vit les contrastes extrêmes entre la richesse de son monde et la précarité du leur. Le pays est en pleine crise politique, les chars envahissent Phnom Penh, les rafales de Kalachnikov résonnent dans la nuit.</p>
+        <p>Cette expérience la bouleverse. À son retour, elle se fait une promesse :</p>
+        <blockquote>Un jour je reviendrai pour aider ces enfants.</blockquote>
+        <p>En 2002, elle retourne au Cambodge avec son mari David Venditti, et tous deux s'engagent corps et âme dans des projets humanitaires. L'association est officiellement fondée en 2006.</p>
+        <p>Peu à peu, une équipe suisse se constitue :</p>
+        <ul>
+          <li>Laurent Lavigne (trésorier)</li>
+          <li>Béatrice Hirt (secrétaire générale)</li>
+          <li>Damaris Waroux et Annette Hirtzel (vente équitable)</li>
+          <li>Vérène Friderici (coordination)</li>
+          <li>et de nombreux bénévoles en Suisse et au Cambodge rejoignent l'aventure.</li>
+        </ul>
+        <p>En 2013, la famille Venditti quitte définitivement la Suisse avec leur fils de 11 ans pour s'installer au Cambodge. David quitte son poste de directeur d'agence pour se consacrer à temps plein au développement des projets de Partage la Vie.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="equipe" class="section">
+    <div class="container">
+      <div class="section-heading"><h2>Rencontrez l'équipe PLV</h2></div>
+      <!-- TODO CONTENT: ces quatre bios courtes sont des placeholders à remplacer par les biographies complètes validées. -->
+      <div class="cards-grid cards-grid--four">
+        {team.map((person) => (
+          <article>
+            <Photo src={person.image} alt={`Portrait de ${person.name}`} ratio="portrait" />
+            <div style="padding-top: 1.2rem">
+              <h3>{person.name}</h3>
+              <p class="article-meta">{person.role}</p>
+              <p>{person.bio}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-heading"><h2>Impact &amp; résultats</h2></div>
+      <div class="cards-grid cards-grid--four">
+        <PhotoCard title="Insertion des femmes" text="Nos projets ont permis à de nombreuses femmes rurales d'acquérir un revenu stable et de valoriser leur savoir-faire." image="/assets/images/entrepreunariat/insertion-des-femmes.webp" alt="Femme exerçant une activité génératrice de revenus" />
+        <PhotoCard title="Accès à la formation" text="Nous avons ouvert des portes vers des formations professionnelles pour des jeunes sans diplômes." image="/assets/images/entrepreunariat/acces-a-la-formation.webp" alt="Jeunes en formation professionnelle" />
+        <PhotoCard title="Développement économique local" text="Des familles entières ont pu structurer de petites entreprises durables, avec un véritable impact communautaire." image="/assets/images/entrepreunariat/developpement-economique-local.webp" alt="Petite entreprise locale" />
+        <PhotoCard title="Mobilisation internationale" text="Des volontaires venus de plusieurs pays s'engagent chaque année, apportant soutien, compétences et échanges humains riches." image="/assets/images/team/mobilisation-internationale.webp" alt="Volontaires internationaux avec l’équipe locale" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading"><h2>Un mot de nos partenaires et donateurs</h2></div>
+      <div class="testimonials">
+        <Testimonial name="Céline D." role="Donatrice mensuelle depuis 2017" quote="Je ne peux pas changer le monde seule, mais en soutenant Partage la Vie, j'ai l'impression d'y contribuer à ma manière. J'aime leur proximité, leur sincérité et leur capacité à créer du lien entre les mondes. Mon don devient action, et c'est tout ce qui compte." image="/assets/images/testimonials/celine-d.webp" alt="Portrait de Céline D." />
+        <Testimonial reverse name="Maria" role="Représentante d'une congrégation en mission" quote="Nous avons trouvé en Partage la Vie un partenaire de cœur et de confiance. Leur engagement sur le terrain, leur respect des valeurs locales et leur sérieux font toute la différence. Ensemble, nous portons l'espérance là où elle semble absente." image="/assets/images/testimonials/maria.webp" alt="Portrait de Maria" />
+        <Testimonial name="Jean-Luc R." role="Responsable RSE, entreprise éthique suisse" quote="Soutenir Partage la Vie, c'est bien plus qu'un partenariat : c'est faire partie d'une aventure humaine authentique. Nous savons exactement où va notre soutien, et surtout, nous voyons des vies changer concrètement. C'est inspirant pour toute notre équipe." image="/assets/images/testimonials/jean-luc-r.webp" alt="Portrait de Jean-Luc R." />
+      </div>
+    </div>
+  </section>
+  <CtaBanner punctuation={false} />
+</BaseLayout>
+
+<style>
+  .testimonials {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .section--water blockquote {
+    color: white;
+  }
+</style>
