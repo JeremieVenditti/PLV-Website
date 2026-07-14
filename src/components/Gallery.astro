@@ -8,16 +8,62 @@ interface Image {
 
 interface Props {
   images: Image[];
+  variant?: 'grid' | 'carousel';
 }
 
-const { images } = Astro.props;
+const { images, variant = 'grid' } = Astro.props;
+const isCarousel = variant === 'carousel';
 ---
 
-<div class="gallery">
-  {images.map((image, index) => (
-    <Photo src={image.src} alt={image.alt} ratio={index % 3 === 0 ? 'portrait' : 'landscape'} />
-  ))}
-</div>
+{isCarousel ? (
+  <div class="gallery-carousel" data-gallery-carousel>
+    <button class="gallery-carousel__arrow gallery-carousel__arrow--prev" type="button" aria-label="Image précédente" data-gallery-prev>
+      <span aria-hidden="true">‹</span>
+    </button>
+
+    <div class="gallery-carousel__viewport" tabindex="0" aria-label="Galerie d'images" data-gallery-viewport>
+      <div class="gallery-carousel__track">
+        {images.map((image, index) => (
+          <div class="gallery-carousel__slide">
+            <Photo src={image.src} alt={image.alt} ratio="wide" eager={index === 0} class="gallery-carousel__photo" />
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <button class="gallery-carousel__arrow gallery-carousel__arrow--next" type="button" aria-label="Image suivante" data-gallery-next>
+      <span aria-hidden="true">›</span>
+    </button>
+  </div>
+) : (
+  <div class="gallery">
+    {images.map((image, index) => (
+      <Photo src={image.src} alt={image.alt} ratio={index % 3 === 0 ? 'portrait' : 'landscape'} />
+    ))}
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery-carousel]').forEach((gallery) => {
+    const viewport = gallery.querySelector<HTMLElement>('[data-gallery-viewport]');
+    const previous = gallery.querySelector<HTMLButtonElement>('[data-gallery-prev]');
+    const next = gallery.querySelector<HTMLButtonElement>('[data-gallery-next]');
+
+    if (!viewport || !previous || !next || gallery.dataset.ready === 'true') return;
+
+    gallery.dataset.ready = 'true';
+
+    const scrollBySlide = (direction: number) => {
+      viewport.scrollBy({
+        left: direction * viewport.clientWidth,
+        behavior: 'smooth',
+      });
+    };
+
+    previous.addEventListener('click', () => scrollBySlide(-1));
+    next.addEventListener('click', () => scrollBySlide(1));
+  });
+</script>
 
 <style>
   .gallery {
@@ -29,6 +75,97 @@ const { images } = Astro.props;
   @media (min-width: 50rem) {
     .gallery {
       grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .gallery-carousel {
+    position: relative;
+    display: grid;
+    align-items: center;
+  }
+
+  .gallery-carousel__viewport {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .gallery-carousel__viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery-carousel__track {
+    display: flex;
+  }
+
+  .gallery-carousel__slide {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+  }
+
+  :global(.gallery-carousel__photo) {
+    min-height: min(68vh, 36rem);
+    border-radius: var(--radius-small);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .gallery-carousel__arrow {
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 0.72);
+    border-radius: 999rem;
+    background: rgb(21 50 53 / 0.72);
+    color: var(--color-white);
+    box-shadow: 0 0.75rem 1.75rem rgb(21 50 53 / 0.22);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background 180ms ease, transform 180ms ease;
+  }
+
+  .gallery-carousel__arrow:hover {
+    background: var(--color-water);
+    transform: translateY(-50%) scale(1.04);
+  }
+
+  .gallery-carousel__arrow span {
+    display: block;
+    margin-top: -0.12rem;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .gallery-carousel__arrow--prev {
+    left: 0.8rem;
+  }
+
+  .gallery-carousel__arrow--next {
+    right: 0.8rem;
+  }
+
+  @media (max-width: 42rem) {
+    :global(.gallery-carousel__photo) {
+      min-height: 18rem;
+    }
+
+    .gallery-carousel__arrow {
+      width: 2.35rem;
+      height: 2.35rem;
+    }
+
+    .gallery-carousel__arrow--prev {
+      left: 0.5rem;
+    }
+
+    .gallery-carousel__arrow--next {
+      right: 0.5rem;
     }
   }
 </style>

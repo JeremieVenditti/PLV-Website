@@ -11,6 +11,12 @@ interface Props {
 }
 
 const { stats } = Astro.props;
+
+const getValueLength = (display: string) => {
+  const compactLength = display.replace(/\s+/g, '').length;
+  const separatorLength = display.length - compactLength;
+  return compactLength + separatorLength * 0.45;
+};
 ---
 
 <div class="stats" style={`--stat-count: ${stats.length}`}>
@@ -19,7 +25,14 @@ const { stats } = Astro.props;
       {stat.placeholder && (
         <Fragment set:html={`<!-- TODO: compteur placeholder à confirmer — ${stat.label}: ${stat.display} -->`} />
       )}
-      <strong class="stat-value" data-target={stat.value} data-display={stat.display}>0</strong>
+      <strong
+        class="stat-value"
+        data-target={stat.value}
+        data-display={stat.display}
+        style={`--stat-value-length: ${getValueLength(stat.display)}`}
+      >
+        0
+      </strong>
       <span>{stat.label}</span>
     </div>
   ))}
@@ -67,7 +80,9 @@ const { stats } = Astro.props;
   }
 
   .stat {
+    container-type: inline-size;
     display: grid;
+    min-width: 0;
     min-height: 12rem;
     align-content: center;
     justify-items: start;
@@ -80,12 +95,22 @@ const { stats } = Astro.props;
   }
 
   .stat-value {
+    display: block;
+    max-width: 100%;
+    min-width: 0;
     color: var(--color-accent-dark);
     font-family: var(--font-display);
-    font-size: clamp(3.4rem, 10vw, 6.8rem);
+    font-size: clamp(2.65rem, 8vw, 6.25rem);
+    font-size: clamp(
+      2.25rem,
+      calc(100cqw / var(--stat-value-length) * 1.45),
+      6.25rem
+    );
     font-weight: 900;
-    letter-spacing: -0.07em;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
     line-height: 0.9;
+    white-space: nowrap;
   }
 
   .stat span {
