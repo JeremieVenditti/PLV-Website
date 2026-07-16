@@ -45,5 +45,26 @@ const socialImage = new URL(image, Astro.site);
       <slot />
     </main>
     <Footer />
+    <script>
+      const revealElements = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduceMotion) {
+        revealElements.forEach((element) => element.classList.add('is-revealed'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+        revealElements.forEach((element) => observer.observe(element));
+      }
+    </script>
   </body>
 </html>

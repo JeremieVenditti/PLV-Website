@@ -14,7 +14,7 @@ const { name, role, quote, image, alt, reverse = false } = Astro.props;
 ---
 
 <article class:list={['testimonial', reverse && 'testimonial--reverse']}>
-  <Photo src={image} alt={alt} ratio="portrait" />
+  <Photo src={image} alt={alt} ratio="portrait" radius="none" />
   <div class="testimonial-copy">
     <blockquote>« {quote} »</blockquote>
     <p><strong>{name}</strong><br />{role}</p>
@@ -25,7 +25,7 @@ const { name, role, quote, image, alt, reverse = false } = Astro.props;
   .testimonial {
     display: grid;
     overflow: hidden;
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     background: var(--color-water);
     color: white;
   }
@@ -39,7 +39,7 @@ const { name, role, quote, image, alt, reverse = false } = Astro.props;
   blockquote {
     font-family: var(--font-display);
     font-size: clamp(1.45rem, 3.5vw, 2.6rem);
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.25;
   }
 

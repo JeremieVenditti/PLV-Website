@@ -5,6 +5,7 @@ interface Props {
   ratio?: 'landscape' | 'portrait' | 'square' | 'wide';
   eager?: boolean;
   class?: string;
+  radius?: 'md' | 'none';
 }
 
 const {
@@ -13,11 +14,12 @@ const {
   ratio = 'landscape',
   eager = false,
   class: className = '',
+  radius = 'md',
 } = Astro.props;
 ---
 
 <Fragment set:html={`<!-- IMAGE NEEDED: ${src}, voir WEBSITE SKELETON.md sections 5bis et 8 -->`} />
-<figure class:list={['photo', `photo--${ratio}`, className]}>
+<figure class:list={['photo', `photo--${ratio}`, `photo--radius-${radius}`, className]}>
   <div class="photo-fallback" aria-hidden="true">
     <span>Photo à venir</span>
     <small>{src.replace('/assets/images/', '')}</small>
@@ -37,6 +39,10 @@ const {
     margin: 0;
     overflow: hidden;
     background: var(--color-placeholder);
+  }
+
+  .photo--radius-md {
+    border-radius: var(--radius-md);
   }
 
   .photo--landscape {
@@ -81,7 +87,7 @@ const {
   .photo-fallback span {
     font-family: var(--font-display);
     font-size: clamp(1rem, 3vw, 1.4rem);
-    font-weight: 900;
+    font-weight: 600;
   }
 
   .photo-fallback small {

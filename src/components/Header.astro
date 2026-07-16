@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 const washProjects = [
   { label: 'Eau potable', href: '/projets/wash-project/water/' },
   { label: 'Assainissement', href: '/projets/wash-project/assainissement/' },
@@ -18,18 +20,22 @@ const washProjects = [
 
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
       <span class="sr-only">Ouvrir le menu</span>
-      <span></span><span></span><span></span>
+      <svg class="nav-toggle-icon" width="22" height="22" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <line class="nav-toggle-line nav-toggle-line--top" x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        <line class="nav-toggle-line nav-toggle-line--mid" x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        <line class="nav-toggle-line nav-toggle-line--bottom" x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
     </button>
 
     <nav id="main-navigation" class="main-nav" aria-label="Navigation principale">
       <details>
-        <summary>Nos Projets</summary>
+        <summary>Nos Projets <Icon name="chevron-down" class="summary-chevron" /></summary>
         <div class="dropdown">
           <div class="project-parent">
             <div class="project-parent-row">
               <a href="/projets/wash-project/">WASH Project</a>
               <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Afficher les sous-pages WASH">
-                <span aria-hidden="true">›</span>
+                <Icon name="chevron-right" />
               </button>
             </div>
             <div class="project-submenu">
@@ -41,7 +47,7 @@ const washProjects = [
         </div>
       </details>
       <details>
-        <summary>S’impliquer</summary>
+        <summary>S’impliquer <Icon name="chevron-down" class="summary-chevron" /></summary>
         <div class="dropdown">
           <a href="/comment-aider/">Comment aider</a>
           <a href="/blog/">Blog</a>
@@ -110,7 +116,7 @@ const washProjects = [
     gap: 0.65rem;
     font-family: var(--font-display);
     font-size: 1.05rem;
-    font-weight: 900;
+    font-weight: 600;
     text-decoration: none;
   }
 
@@ -130,17 +136,26 @@ const washProjects = [
     width: 3rem;
     height: 3rem;
     place-content: center;
-    gap: 0.32rem;
     border: 0;
     background: transparent;
     color: white;
   }
 
-  .nav-toggle span:not(.sr-only) {
-    display: block;
-    width: 1.5rem;
-    height: 2px;
-    background: currentColor;
+  .nav-toggle-line {
+    transform-origin: center;
+    transition: transform 220ms ease, opacity 220ms ease;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-line--top {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-line--mid {
+    opacity: 0;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-line--bottom {
+    transform: translateY(-4px) rotate(-45deg);
   }
 
   .main-nav {
@@ -150,7 +165,7 @@ const washProjects = [
     padding: 2rem 1rem;
     overflow-y: auto;
     background: var(--color-water);
-    font-weight: 800;
+    font-weight: 600;
   }
 
   .main-nav.is-open {
@@ -166,13 +181,22 @@ const washProjects = [
     text-decoration: none;
   }
 
+  .main-nav summary {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
   .main-nav summary::-webkit-details-marker {
     display: none;
   }
 
-  .main-nav summary::after {
-    margin-left: 0.5rem;
-    content: "⌄";
+  .summary-chevron {
+    transition: transform 180ms ease;
+  }
+
+  .main-nav details[open] .summary-chevron {
+    transform: rotate(180deg);
   }
 
   .dropdown {
@@ -208,11 +232,11 @@ const washProjects = [
     font-size: 1.4rem;
   }
 
-  .submenu-toggle span {
+  .submenu-toggle svg {
     transition: transform 180ms ease;
   }
 
-  .project-parent.is-open .submenu-toggle span {
+  .project-parent.is-open .submenu-toggle svg {
     transform: rotate(90deg);
   }
 
@@ -261,9 +285,9 @@ const washProjects = [
       display: none;
       width: 16rem;
       padding: 0.75rem;
-      border-radius: 0.6rem;
+      border-radius: var(--radius-md);
       background: var(--color-white);
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-md);
       transition: width 180ms ease;
     }
 
@@ -273,7 +297,7 @@ const washProjects = [
 
     .dropdown a {
       padding: 0.55rem 0.7rem;
-      border-radius: 0.3rem;
+      border-radius: var(--radius-sm);
       color: var(--color-ink);
     }
 
@@ -312,7 +336,7 @@ const washProjects = [
     }
 
     .project-parent-row {
-      border-radius: 0.3rem;
+      border-radius: var(--radius-sm);
       background: var(--color-sand);
     }
 

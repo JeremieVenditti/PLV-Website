@@ -74,9 +74,9 @@ const getValueLength = (display: string) => {
   .stats {
     display: grid;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     background: var(--color-white);
-    box-shadow: var(--shadow-soft);
+    box-shadow: var(--shadow-md);
   }
 
   .stat {
@@ -106,7 +106,7 @@ const getValueLength = (display: string) => {
       calc(100cqw / var(--stat-value-length) * 1.45),
       6.25rem
     );
-    font-weight: 900;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0;
     line-height: 0.9;
@@ -116,7 +116,7 @@ const getValueLength = (display: string) => {
   .stat span {
     margin-top: 0.9rem;
     font-size: 0.78rem;
-    font-weight: 900;
+    font-weight: 600;
     letter-spacing: 0.1em;
     line-height: 1.35;
     text-transform: uppercase;

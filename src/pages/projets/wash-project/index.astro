@@ -102,6 +102,7 @@ const tabs = [
           alt="Personne se lavant les mains à une pompe à eau"
           ratio="wide"
           eager
+          radius="none"
           class="spotwash-photo"
         />
 
@@ -207,7 +208,7 @@ const tabs = [
     color: #ffe0a7;
     font-family: var(--font-display);
     font-size: clamp(1.65rem, 4vw, 3.2rem);
-    font-weight: 900;
+    font-weight: 600;
     letter-spacing: 0;
     line-height: 0.95;
   }
@@ -242,17 +243,17 @@ const tabs = [
     gap: clamp(1rem, 2.5vw, 1.35rem);
     padding: clamp(1rem, 3vw, 1.35rem);
     border: 1px solid rgb(255 255 255 / 0.18);
-    border-radius: var(--radius-small);
+    border-radius: var(--radius-sm);
     background: rgb(255 253 248 / 0.96);
     color: var(--color-ink);
-    box-shadow: 0 24px 80px rgb(0 0 0 / 0.22);
+    box-shadow: var(--shadow-lg);
   }
 
   :global(.spotwash-photo) {
     width: 100%;
     min-height: clamp(15rem, 34vw, 22rem);
-    border-radius: var(--radius-small);
-    box-shadow: 0 12px 34px rgb(21 50 53 / 0.12);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
   }
 
   :global(.spotwash-photo img) {
@@ -262,7 +263,7 @@ const tabs = [
   .spotwash-details {
     padding: clamp(1.1rem, 3vw, 1.5rem);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-small);
+    border-radius: var(--radius-sm);
     background: var(--color-white);
   }
 
@@ -294,7 +295,7 @@ const tabs = [
     color: var(--color-accent-dark);
     font-family: var(--font-display);
     font-size: 0.78rem;
-    font-weight: 900;
+    font-weight: 600;
     letter-spacing: 0.08em;
     line-height: 1.45;
   }
@@ -311,7 +312,7 @@ const tabs = [
   .spotwash-cycle-note strong {
     color: var(--color-water);
     font-family: var(--font-display);
-    font-weight: 900;
+    font-weight: 600;
   }
 
   @media (max-width: 47.98rem) {

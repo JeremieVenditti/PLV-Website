@@ -25,7 +25,7 @@ const {
 ---
 
 <section class:list={['hero', compact && 'hero--compact', !image && 'hero--plain']}>
-  {image && <Photo src={image} alt={imageAlt} ratio="wide" eager class="hero-photo" />}
+  {image && <Photo src={image} alt={imageAlt} ratio="wide" eager radius="none" class="hero-photo" />}
   <div class="hero-scrim"></div>
   <div class="container hero-content">
     <p class="eyebrow">Association humanitaire suisse au Cambodge</p>
@@ -96,7 +96,7 @@ const {
     margin-bottom: 0;
     font-family: var(--font-display);
     font-size: clamp(1.35rem, 3.5vw, 2.5rem);
-    font-weight: 800;
+    font-weight: 500;
     line-height: 1.2;
   }
 

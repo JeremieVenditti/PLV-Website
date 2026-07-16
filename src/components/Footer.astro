@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 const socialPlaceholder = '#';
 ---
 
@@ -32,11 +34,11 @@ const socialPlaceholder = '#';
       <a href="mailto:info@partagelavie.org">info@partagelavie.org</a>
       <!-- TODO: remplacer les quatre liens sociaux et Telegram par les comptes officiels confirmés. -->
       <div class="socials" aria-label="Réseaux sociaux — liens temporaires">
-        <a href={socialPlaceholder} aria-label="Facebook (lien à venir)">Fb</a>
-        <a href={socialPlaceholder} aria-label="Twitter (lien à venir)">X</a>
-        <a href={socialPlaceholder} aria-label="Instagram (lien à venir)">Ig</a>
-        <a href={socialPlaceholder} aria-label="YouTube (lien à venir)">Yt</a>
-        <a href="https://t.me/+855000000000" aria-label="Telegram (lien temporaire)">Tg</a>
+        <a href={socialPlaceholder} aria-label="Facebook (lien à venir)"><Icon name="facebook" size="1.1rem" /></a>
+        <a href={socialPlaceholder} aria-label="Twitter (lien à venir)"><Icon name="x" size="1.1rem" /></a>
+        <a href={socialPlaceholder} aria-label="Instagram (lien à venir)"><Icon name="instagram" size="1.1rem" /></a>
+        <a href={socialPlaceholder} aria-label="YouTube (lien à venir)"><Icon name="youtube" size="1.1rem" /></a>
+        <a href="https://t.me/+855000000000" aria-label="Telegram (lien temporaire)"><Icon name="telegram" size="1.1rem" /></a>
       </div>
     </section>
   </div>
@@ -101,8 +103,12 @@ const socialPlaceholder = '#';
     place-items: center;
     border: 1px solid rgb(255 255 255 / 0.35);
     border-radius: 50%;
-    font-size: 0.76rem;
-    font-weight: 900;
+    transition: border-color 180ms ease, background 180ms ease;
+  }
+
+  .socials a:hover {
+    border-color: rgb(255 255 255 / 0.7);
+    background: rgb(255 255 255 / 0.08);
   }
 
   .legal-row {

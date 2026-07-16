@@ -16,7 +16,9 @@ const { punctuation = true } = Astro.props;
 <style>
   .cta-banner {
     padding-block: var(--section-space);
-    background: var(--color-water-light);
+    background:
+      radial-gradient(circle at 80% 0%, rgb(255 255 255 / 0.55), transparent 45%),
+      var(--color-water-light);
     text-align: center;
   }
 

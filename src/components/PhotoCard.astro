@@ -14,7 +14,7 @@ const { title, text, image, alt, href, linkLabel = 'En savoir plus' } = Astro.pr
 ---
 
 <article class="photo-card">
-  <Photo src={image} alt={alt} ratio="landscape" />
+  <Photo src={image} alt={alt} ratio="landscape" radius="none" />
   <div class="photo-card-content">
     <h3>{title}</h3>
     {text && <p>{text}</p>}
@@ -26,9 +26,15 @@ const { title, text, image, alt, href, linkLabel = 'En savoir plus' } = Astro.pr
   .photo-card {
     overflow: hidden;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     background: var(--color-white);
-    box-shadow: 0 10px 30px rgb(21 50 53 / 0.07);
+    box-shadow: var(--shadow-md);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .photo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
   }
 
   .photo-card-content {
