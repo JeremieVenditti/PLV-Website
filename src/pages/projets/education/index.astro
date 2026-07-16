@@ -1,11 +1,18 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Hero from '../../../components/Hero.astro';
+import Stats from '../../../components/Stats.astro';
 import PhotoCard from '../../../components/PhotoCard.astro';
-import Photo from '../../../components/Photo.astro';
 import Gallery from '../../../components/Gallery.astro';
 import CtaBanner from '../../../components/CtaBanner.astro';
 import { educationGallery } from '../../../data/images';
+
+const roubroumStats = [
+  { value: 50, display: '50 +', label: "Nombre d'élèves" },
+  { value: 15, display: '15 +', label: "Nombre moyen d'élèves par classe", placeholder: true },
+  { value: 30, display: '30 %', label: 'Enfants vivant avec un seul parent', placeholder: true },
+  { value: 8, display: '8 +', label: "Nombre d'enseignants et encadrants", placeholder: true },
+];
 ---
 
 <BaseLayout
@@ -41,31 +48,33 @@ import { educationGallery } from '../../../data/images';
     </div>
   </section>
 
+  <section class="section">
+    <div class="container">
+      <div class="section-heading"><h2>Le centre Roubroum en chiffres</h2></div>
+      <Stats stats={roubroumStats} />
+    </div>
+  </section>
+
   <section class="section section--sand">
-    <div class="container two-column">
-      <Photo src="/assets/images/education/centre-scolaire-roubroum.webp" alt="Centre scolaire et parascolaire Roubroum" ratio="landscape" />
-      <div>
-        <h2>Centre scolaire &amp; parascolaire Roubroum</h2>
-        <p>Notre priorité est de donner de la stabilité à tous ces enfants, d'intégrer des valeurs saines, tel que le respect des autres, et de développer leur confiance en eux et en leur avenir. Nous désirons en faire des acteurs à part entière de leur développement, et leur permettre un avenir durable sans assistanat.</p>
-        <a class="button" href="/projets/education/roubroum-center/">En savoir plus</a>
-      </div>
+    <div class="narrow">
+      <h2>Notre Programme</h2>
+      <p class="lead">Situé dans le village de Salagonseng, à Siem Reap, ce centre est un lieu de vie et d'apprentissage pour des enfants issus de familles défavorisées. Fondé en 2007 et restructuré en 2014, il offre un soutien éducatif, social et sanitaire à une cinquantaine d'enfants. Le centre vise à intégrer des valeurs fondamentales, telles que le respect, la stabilité et la confiance en soi, tout en accompagnant les enfants jusqu'à la fin de leur scolarité.</p>
     </div>
   </section>
 
   <section class="section">
-    <div class="container two-column">
-      <div>
-        <h2>Centre Sensok</h2>
-        <p>Situé à Siem Reap, au nord du Cambodge, le Centre Sensok est un havre d'espoir dédié à l'accompagnement des enfants et des familles vulnérables. Fondé dans un esprit de solidarité, ce centre s'engage à offrir un soutien éducatif, social et humanitaire aux communautés locales, souvent marquées par des défis économiques et sociaux. Bien que les détails historiques restent limités, le Centre Sensok incarne une mission d'inclusion et de développement durable, travaillant en étroite collaboration avec les habitants pour bâtir un avenir meilleur. Ce lieu d'accueil et de transformation continue d'inspirer par son dévouement envers les plus démunis.</p>
-      </div>
-      <Photo src="/assets/images/education/centre-sensok.webp" alt="Centre Sensok à Siem Reap" ratio="landscape" />
+    <div class="container cards-grid cards-grid--four">
+      <PhotoCard title="Cours d'anglais" text="Apprentissage dès le plus jeune âge, avec un accent sur l'expression orale, la lecture et la compréhension. L'anglais est enseigné par une équipe cambodgienne formée, soutenue par des volontaires internationaux." image="/assets/images/roubroum-center/cours-anglais.webp" alt="Cours d’anglais au centre Roubroum" />
+      <PhotoCard title="Art & créativité" text="Les enfants découvrent la peinture, le dessin, la photographie, et parfois même des ateliers de théâtre ou musique selon les ressources disponibles. Ces activités développent l'expression personnelle et la confiance." image="/assets/images/roubroum-center/art-et-creativite.webp" alt="Atelier d’art et de créativité" />
+      <PhotoCard title="Khmer & mathématiques" text="Des cours fondamentaux pour renforcer ou rattraper le niveau scolaire. Les élèves apprennent à lire, écrire et compter avec des méthodes adaptées à leur rythme." image="/assets/images/roubroum-center/khmer-et-mathematiques.webp" alt="Cours de khmer et de mathématiques" />
+      <PhotoCard title="École du dimanche" text="Un temps d'éveil aux valeurs humaines, au vivre-ensemble, avec des jeux, des contes, et parfois un repas partagé. Un moment très apprécié des enfants." image="/assets/images/roubroum-center/ecole-du-dimanche.webp" alt="École du dimanche au centre" />
     </div>
   </section>
 
-  <section class="section section--sand">
+  <section class="section">
     <div class="container">
-      <div class="section-heading"><h2>Sur le terrain</h2></div>
-      <Gallery images={educationGallery} />
+      <div class="section-heading"><p class="eyebrow">En images</p><h2>La vie à Roubroum</h2></div>
+      <Gallery images={educationGallery} variant="carousel" />
     </div>
   </section>
   <CtaBanner />

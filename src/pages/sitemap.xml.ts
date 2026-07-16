@@ -8,7 +8,6 @@ const routes = [
   '/projets/wash-project/hygiene/',
   '/projets/wash-project/agriculture/',
   '/projets/education/',
-  '/projets/education/roubroum-center/',
   '/projets/entrepreunariat/',
   '/blog/',
   '/de-nouvelles-perspectives/',

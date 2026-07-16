@@ -84,23 +84,40 @@ const tabs = [
     </div>
   </section>
 
-  <section class="section section--water">
-    <div class="container two-column">
-      <div>
-        <p class="eyebrow">Parrainage</p>
-        <h2>Soutenez un Spot WASH</h2>
-        <p class="lead">Faites un don de 1'500 $ pour parrainer un "Spot WASH" et transformez la vie de 5 familles !</p>
+  <section class="spotwash-sponsor" aria-labelledby="spotwash-title">
+    <div class="container spotwash-sponsor-inner">
+      <div class="spotwash-copy">
+        <h2 id="spotwash-title">Financez un Spot WASH</h2>
+        <p class="spotwash-equation"><strong>1'500 $</strong><span>=</span><strong>5 familles</strong></p>
+        <p class="lead">Un seul don installe l'eau, l'assainissement et l'accompagnement qui changent le quotidien d'un petit groupe de familles.</p>
+        <div class="spotwash-actions">
+          <a class="button" href="/faire-un-don/">Parrainer un Spot WASH</a>
+          <p>100 % de votre don va directement au projet et il est doublé par nos partenaires.</p>
+        </div>
       </div>
-      <div>
-        <p><strong>Votre contribution inclut :</strong></p>
-        <ul>
-          <li>1 puits avec pompe manuelle et électrique,</li>
-          <li>5 filtres à eau,</li>
-          <li>5 toilettes avec douche sécurisée,</li>
-          <li>Sensibilisation à l'hygiène et kits pour chaque famille,</li>
-          <li>Suivi personnalisé par notre équipe locale.</li>
-        </ul>
-        <p>100 % de votre don ira directement au projet, doublé par nos partenaires ! Le cycle de projet dure un an : travaux débutent en 6-9 mois, finition et formation en 12 mois, suivi et rapport final en 12-15 mois. Faites la différence dès aujourd'hui !</p>
+
+      <div class="spotwash-panel" aria-label="Impact concret d'un Spot WASH">
+        <Photo
+          src="/assets/images/hero/wash-project-hero.webp"
+          alt="Personne se lavant les mains à une pompe à eau"
+          ratio="wide"
+          eager
+          class="spotwash-photo"
+        />
+
+        <div class="spotwash-details">
+          <p><strong>Votre contribution inclut :</strong></p>
+          <ul class="spotwash-list">
+            <li><span>01</span>1 puits avec pompe manuelle et électrique</li>
+            <li><span>02</span>5 filtres à eau</li>
+            <li><span>03</span>5 toilettes avec douche sécurisée</li>
+            <li><span>04</span>Sensibilisation à l'hygiène et kits pour chaque famille</li>
+            <li><span>05</span>Suivi personnalisé par notre équipe locale</li>
+          </ul>
+          <p class="spotwash-cycle-note">
+            <strong>Cycle :</strong> travaux en 6-9 mois, finitions et formation à 12 mois, puis suivi et rapport final entre 12 et 15 mois.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -140,3 +157,183 @@ const tabs = [
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .spotwash-sponsor {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(4.5rem, 9vw, 8rem) clamp(5.5rem, 10vw, 9rem);
+    background:
+      linear-gradient(135deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 42px),
+      radial-gradient(circle at 14% 20%, rgb(216 236 233 / 0.14), transparent 24rem),
+      radial-gradient(circle at 88% 10%, rgb(233 149 36 / 0.18), transparent 22rem),
+      var(--color-water);
+    color: var(--color-white);
+  }
+
+  .spotwash-sponsor::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: clamp(1.25rem, 3vw, 2rem);
+    background: var(--color-accent);
+    content: "";
+  }
+
+  .spotwash-sponsor-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .spotwash-copy {
+    max-width: 36rem;
+  }
+
+  .spotwash-copy h2 {
+    margin-bottom: 1.2rem;
+    font-size: clamp(3rem, 8vw, 6.4rem);
+    letter-spacing: -0.045em;
+  }
+
+  .spotwash-equation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.8rem;
+    margin-bottom: 1.5rem;
+    color: #ffe0a7;
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 4vw, 3.2rem);
+    font-weight: 900;
+    letter-spacing: 0;
+    line-height: 0.95;
+  }
+
+  .spotwash-equation span {
+    color: rgb(255 255 255 / 0.64);
+  }
+
+  .spotwash-copy .lead {
+    max-width: 34rem;
+    margin-bottom: 0;
+    color: rgb(255 255 255 / 0.88);
+  }
+
+  .spotwash-actions {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    margin-top: 2rem;
+  }
+
+  .spotwash-actions p {
+    max-width: 29rem;
+    margin: 0;
+    color: rgb(255 255 255 / 0.78);
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  .spotwash-panel {
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 1.35rem);
+    padding: clamp(1rem, 3vw, 1.35rem);
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: var(--radius-small);
+    background: rgb(255 253 248 / 0.96);
+    color: var(--color-ink);
+    box-shadow: 0 24px 80px rgb(0 0 0 / 0.22);
+  }
+
+  :global(.spotwash-photo) {
+    width: 100%;
+    min-height: clamp(15rem, 34vw, 22rem);
+    border-radius: var(--radius-small);
+    box-shadow: 0 12px 34px rgb(21 50 53 / 0.12);
+  }
+
+  :global(.spotwash-photo img) {
+    object-position: center;
+  }
+
+  .spotwash-details {
+    padding: clamp(1.1rem, 3vw, 1.5rem);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-white);
+  }
+
+  .spotwash-details p {
+    margin-bottom: 1rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+  }
+
+  .spotwash-list {
+    display: grid;
+    gap: 0.8rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .spotwash-list li {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 0.8rem;
+    align-items: baseline;
+    color: var(--color-muted);
+    line-height: 1.45;
+  }
+
+  .spotwash-list span {
+    display: block;
+    color: var(--color-accent-dark);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1.45;
+  }
+
+  .spotwash-cycle-note {
+    margin: 1.15rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .spotwash-cycle-note strong {
+    color: var(--color-water);
+    font-family: var(--font-display);
+    font-weight: 900;
+  }
+
+  @media (max-width: 47.98rem) {
+    .spotwash-copy h2 {
+      font-size: clamp(3.1rem, 16vw, 4.4rem);
+    }
+
+    .spotwash-equation {
+      font-size: clamp(1.7rem, 8vw, 2.35rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .spotwash-sponsor-inner {
+      grid-template-columns: minmax(0, 0.9fr) minmax(28rem, 1.1fr);
+      align-items: start;
+    }
+
+    .spotwash-copy {
+      position: sticky;
+      top: 7rem;
+      margin-top: -2.4rem;
+    }
+  }
+</style>
