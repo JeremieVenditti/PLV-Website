@@ -51,9 +51,9 @@ Les cadres gris disparaissent automatiquement dès qu’un fichier est ajouté a
 ### Éducation et Roubroum
 
 - `public/assets/images/education/enfants-en-classe.webp`
-- `public/assets/images/education/repas-equilibres.webp`
-- `public/assets/images/education/classes-competences.webp`
-- `public/assets/images/education/developpement-personnel.webp`
+- `public/assets/images/education/soutien-scolaire.webp`
+- `public/assets/images/education/snack-equilibre.webp`
+- `public/assets/images/education/education-aux-valeurs.webp`
 - `public/assets/images/education/centre-scolaire-roubroum.webp`
 - `public/assets/images/education/centre-sensok.webp`
 - `public/assets/images/education/restez-connecte.webp`
@@ -126,6 +126,40 @@ Les cadres gris disparaissent automatiquement dès qu’un fichier est ajouté a
   et de conservation.
 - Fournir l’URL exacte du PDF UNICEF cité sur WASH et, si souhaité, la vidéo précise à intégrer sur
   Roubroum.
+
+## Retours parents (juillet 2026) — éléments encore bloquants
+
+Tout le texte demandé a été mis à jour directement dans le code (accueil, navigation, page Eau &
+Santé / WASH, sous-pages eau potable / assainissement / hygiène / agriculture, Éducation, Comment
+aider, footer). Les points suivants nécessitent un fichier, un lien ou une donnée que les parents
+n'ont pas encore fournis — le dossier `Downloads/PLV_SITE/images/` ne contient que les captures
+d'écran annotées du document de retours, pas de nouvelles photos exploitables :
+
+- Nouvelle photo du puits pour la carte « Nos Projets » de l'accueil (image `03-photo-puits-nouvelle.png`
+  fournie est une capture d'écran annotée, pas un fichier photo utilisable).
+- Logos ODD (Objectifs de développement durable, 1 à 6) pour la section « Notre approche » de la page
+  Eau & Santé — logos officiels disponibles sur le site des Nations Unies, à télécharger et
+  optimiser en `.webp`.
+- Photos et explications réelles pour « Nos Réalisations » (Eau & Santé) et la galerie « Sur le
+  terrain » (WASH, Éducation, Entrepreunariat) — toujours en attente de vrai matériel photo.
+- Vidéo du Centre Roubroum (à intégrer sur la page Éducation, juste après « Notre action ») et
+  vidéo du témoignage de Soan (section « L'histoire de Soan ») — emplacements prêts dans le code
+  avec un encart TODO, en attente du fichier ou du lien.
+- Vrais portraits et biographies complètes de l'équipe (page À propos) et de nouveaux témoignages
+  de partenaires/donateurs — toujours en placeholders.
+- Service d'envoi pour le nouveau formulaire d'inscription à la newsletter (section « Restez informé
+  de notre action » de l'accueil) — même limitation que le formulaire de contact existant (voir
+  ci-dessus), aucune donnée n'est envoyée sans service connecté.
+- Page ou section dédiée listant les entreprises/groupes ayant financé un Spot WASH (mentionnée par
+  les parents comme piste marketing) — non créée faute de données réelles ; la page Comment aider et
+  la page Eau & Santé encouragent déjà explicitement les entreprises/groupes à financer un Spot WASH.
+- Texte final pour « Financez un Spot WASH » : le document de retours indique que cette section doit
+  être « refaite complètement » mais le paragraphe de remplacement n'a pas été rédigé dans le
+  document fourni (indiqué comme incomplet). Une version enrichie (badge, appel aux entreprises/
+  groupes, lien vers le partenariat) a été ajoutée par défaut ; à valider avec l'association.
+- Mention de protection des données ajoutée au footer avec un texte générique par défaut ; à faire
+  valider par l'association (ou un⋅e juriste) avant mise en ligne, une vraie politique de
+  confidentialité pouvant être nécessaire selon le volume de données collectées.
 
 ## Hypothèses techniques
 

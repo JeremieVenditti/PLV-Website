@@ -1,23 +1,18 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import PhotoCard from '../components/PhotoCard.astro';
 import DonationBanner from '../components/DonationBanner.astro';
-import ArticleCard from '../components/ArticleCard.astro';
 import Photo from '../components/Photo.astro';
 import Stats from '../components/Stats.astro';
 import Testimonial from '../components/Testimonial.astro';
 
-const articles = await getCollection('blog');
-const article = articles[0];
-
-// Repris tel quel depuis wash-project/index.astro et education/index.astro (compteurs placeholder à confirmer).
+// Chiffres cumulés confirmés par l'association (retours parents, juillet 2026).
 const homeStats = [
-  { value: 1000, display: '1 000 +', label: 'Puits creusés par an' },
-  { value: 50, display: '50 +', label: "Nombre d'élèves" },
-  { value: 20, display: '20 +', label: "Points d'eau potable", placeholder: true },
-  { value: 8, display: '8 +', label: "Nombre d'enseignants et encadrants", placeholder: true },
+  { value: 212, display: '212', label: "Puits d'eau potable réalisés" },
+  { value: 671, display: '671', label: 'Sanitaires construits' },
+  { value: 49685, display: "49'685", label: 'Personnes accompagnées' },
+  { value: 20, display: '20', label: 'Ans aux côtés des communautés' },
 ];
 ---
 
@@ -28,7 +23,8 @@ const homeStats = [
 >
   <Hero
     title="Partage la vie"
-    text="Comment ne pas être comblé par un travail aussi gratifiant que celui d'être au service des plus démunis. Nous sommes tellement heureux et motivés de constater de réels et durables changements dans la vie de tous ces enfants, jeunes et personnes soutenus par nos programmes."
+    tagline="Des actions concrètes."
+    text="Depuis près de vingt ans, Partage la Vie accompagne des communautés vulnérables avec des solutions simples, concrètes et durables : accès à l'eau potable, assainissement, hygiène, éducation, entrepreneuriat et développement communautaire. Notre objectif n'est pas seulement d'aider aujourd'hui, mais de permettre aux communautés de construire leur avenir sur le long terme."
     image="/assets/images/hero/accueil-hero.webp"
     imageAlt="Action de Partage la Vie auprès d’une communauté au Cambodge"
     ctaLabel="Faites une différence"
@@ -38,8 +34,8 @@ const homeStats = [
   <section class="section">
     <div class="container">
       <div class="section-heading" data-reveal>
-        <h2>Nos Projets</h2>
-        <p>Vous découvrirez plus de détails sur nos projets, tel que le centre d'accueil de Sisophon, ou le centre d'accueil pour veuves et femmes rejetées, en surfant sur ce site. Nous vous souhaitons une excellente visite et vous attendons, ici au Cambodge, lors de votre prochain voyage.</p>
+        <h2>Des actions concrètes pour un impact durable</h2>
+        <p>Chacun de nos projets répond à un besoin concret avec un objectif simple : permettre aux personnes et aux communautés de devenir durablement autonomes. Découvrez les actions qui transforment des vies au Cambodge.</p>
       </div>
       <div class="cards-grid cards-grid--three" data-reveal>
         <PhotoCard
@@ -57,7 +53,7 @@ const homeStats = [
           href="/projets/education/"
         />
         <PhotoCard
-          title="Formations et soutien pour l'autonomie des jeunes."
+          title="L'autonomie par l'entrepreneuriat."
           text=""
           image="/assets/images/entrepreunariat/formation-des-jeunes.webp"
           alt="Formation professionnelle de jeunes au Cambodge"
@@ -71,7 +67,7 @@ const homeStats = [
     <div class="container">
       <div class="section-heading">
         <p class="eyebrow">Notre impact</p>
-        <h2>Des résultats concrets, année après année</h2>
+        <h2>Des vies transformées durablement.</h2>
       </div>
       <div data-reveal>
         <Stats stats={homeStats} />
@@ -94,7 +90,8 @@ const homeStats = [
   <section class="section section--tight section--water">
     <div class="container section-heading">
       <p class="eyebrow">Faites une différence</p>
-      <h2>Pour aussi peu que 1$ par jour !</h2>
+      <h2 class="cta-heading">Ensemble, construisons<br />un impact durable.</h2>
+      <p><em>(Votre don est déductible des impôts en Suisse.)</em></p>
     </div>
   </section>
   <DonationBanner />
@@ -103,34 +100,78 @@ const homeStats = [
     <div class="container">
       <div class="section-heading">
         <p class="eyebrow">Actualités</p>
-        <h2>Partage la Vie Blog, News &amp; Articles</h2>
-        <p>Lisez les dernières nouvelles de Partage la vie.</p>
+        <h2>Suivez notre action sur le terrain</h2>
+        <p>Découvrez nos dernières nouvelles, les projets en cours et les histoires de celles et ceux dont la vie est transformée durablement.</p>
       </div>
-      {article && (
-        <div data-reveal>
-          <ArticleCard
-            title={article.data.title}
-            excerpt="Comme beaucoup d'entre vous le savent déjà, une famille suisse a rejoint le centre PLV situé à Siem Reap (environ 314 km au nord-nord-ouest..."
-            category={article.data.category}
-            date={article.data.date}
-            href="/de-nouvelles-perspectives/"
-            image={article.data.image}
-            imageAlt={article.data.imageAlt}
-          />
-        </div>
-      )}
-      <p style="margin-top: 2.5rem"><a class="button button--outline" href="/blog/">Lisez plus d’articles</a></p>
+      <!-- Article "De nouvelles perspectives …" retiré de la mise en avant sur l'accueil (retour parents) : il reste consultable sur /blog/ et sa page dédiée. -->
+      <p><a class="button button--outline" href="/blog/">Lisez plus d’articles</a></p>
     </div>
   </section>
 
   <section class="section section--sand">
     <div class="container two-column">
       <div class="section-heading">
-        <h2>Restez connecté !</h2>
+        <h2>Restez informé de notre action</h2>
+        <p>Ne manquez aucune actualité de Partage la Vie. Recevez directement dans votre boîte mail nos nouvelles, nos projets et les témoignages du terrain.</p>
+        <!-- TODO LAUNCH: connecter ce formulaire à un service d'envoi (newsletter) avant la mise en ligne. -->
+        <form class="newsletter-form" data-newsletter-form>
+          <label class="sr-only" for="newsletter-email">Adresse e-mail</label>
+          <input id="newsletter-email" type="email" name="email" placeholder="Votre adresse e-mail" autocomplete="email" required />
+          <button class="button" type="submit">S’abonner</button>
+        </form>
+        <p class="newsletter-status" role="status" hidden>Merci ! L’inscription à la newsletter sera activée dès que le service d’envoi sera connecté.</p>
         <!-- TODO: remplacer les liens ci-dessous par les profils officiels confirmés. -->
-        <p><a href="#" class="text-link">Facebook</a> · <a href="#" class="text-link">Twitter</a> · <a href="#" class="text-link">YouTube</a></p>
+        <p class="socials-inline">
+          <a href="#" class="text-link">Facebook</a> · <a href="#" class="text-link">Instagram</a> · <a href="#" class="text-link">YouTube</a> · <a href="#" class="text-link">LinkedIn</a>
+        </p>
       </div>
       <Photo src="/assets/images/education/restez-connecte.webp" alt="Vie quotidienne au Cambodge" ratio="wide" />
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const newsletterForm = document.querySelector<HTMLFormElement>('[data-newsletter-form]');
+  newsletterForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!newsletterForm.reportValidity()) return;
+    const status = document.querySelector<HTMLElement>('.newsletter-status');
+    if (status) status.hidden = false;
+    newsletterForm.reset();
+  });
+</script>
+
+<style>
+  .newsletter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+  }
+
+  .newsletter-form input {
+    flex: 1 1 16rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid #aab8b8;
+    border-radius: var(--radius-sm);
+    background: white;
+    color: var(--color-ink);
+  }
+
+  .newsletter-status {
+    padding: 0.9rem 1rem;
+    border-left: 4px solid var(--color-accent);
+    background: #fff5e2;
+  }
+
+  .socials-inline {
+    margin-top: 1.5rem;
+  }
+
+  /* Taille réduite par rapport au h2 par défaut : sinon, même après le retour à la ligne manuel,
+     chaque moitié de phrase est encore trop large pour la largeur de la section et se remet à
+     l'affichage sur 2 lignes chacune (donc 3-4 lignes au total). */
+  .cta-heading {
+    font-size: clamp(1.6rem, 4.4vw, 3.4rem);
+  }
+</style>

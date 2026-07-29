@@ -1,8 +1,10 @@
 ---
 interface Tab {
   label: string;
+  lead?: string;
   text: string;
   href: string;
+  linkLabel?: string;
   source?: { label: string; href?: string };
 }
 
@@ -39,9 +41,10 @@ const id = `tabs-${Math.random().toString(36).slice(2)}`;
       hidden={index !== 0}
     >
       <h3>{tab.label}</h3>
+      {tab.lead && <p><strong>{tab.lead}</strong></p>}
       <p>{tab.text}</p>
       {tab.source && <p>{tab.source.href ? <a href={tab.source.href}>{tab.source.label}</a> : tab.source.label}</p>}
-      <a class="text-link" href={tab.href}>En savoir plus</a>
+      <a class="text-link" href={tab.href}>{tab.linkLabel ?? 'En savoir plus'}</a>
     </section>
   ))}
 </div>

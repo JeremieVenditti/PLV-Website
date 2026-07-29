@@ -58,11 +58,15 @@ const partnerHref = "mailto:info@partagelavie.org?subject=Demande%20de%20partena
     </div>
   </section>
 
-  <section class="section section--water">
+  <section id="devenir-partenaire" class="section section--water">
     <div class="narrow">
       <h2>Devenir partenaire</h2>
-      <p class="lead">Nous vous accompagnons dans la mise en place d'un partenariat sur-mesure, porteur de sens et valorisant pour votre image institutionnelle.</p>
-      <a class="button" href={partnerHref}>Devenir partenaire</a>
+      <p class="lead">Pour une entreprise, la façon la plus concrète de s'engager est de <strong>financer un Spot WASH</strong> : 1'500 $ pour transformer durablement le quotidien de 5 familles, avec un suivi de projet et un bilan transmis à votre équipe. C'est un projet fédérateur, facile à présenter à vos collaborateurs, vos clients ou vos partenaires.</p>
+      <p>Nous vous accompagnons aussi dans la mise en place d'un partenariat sur-mesure, porteur de sens et valorisant pour votre image institutionnelle.</p>
+      <div class="partner-actions">
+        <a class="button" href="/projets/wash-project/#spotwash-title">Découvrir le Spot WASH</a>
+        <a class="button button--outline" href={partnerHref}>Devenir partenaire</a>
+      </div>
     </div>
   </section>
 
@@ -118,6 +122,18 @@ const partnerHref = "mailto:info@partagelavie.org?subject=Demande%20de%20partena
   .testimonials {
     display: grid;
     gap: 2rem;
+  }
+
+  .partner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .section--water .button--outline {
+    border-color: rgb(255 255 255 / 0.5);
+    color: white;
   }
 
   .faq {

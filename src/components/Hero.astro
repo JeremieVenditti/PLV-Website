@@ -3,7 +3,9 @@ import Photo from './Photo.astro';
 
 interface Props {
   title: string;
+  eyebrow?: string;
   tagline?: string;
+  attribution?: string;
   text?: string;
   image?: string;
   imageAlt?: string;
@@ -14,7 +16,9 @@ interface Props {
 
 const {
   title,
+  eyebrow = 'Association humanitaire suisse au Cambodge',
   tagline,
+  attribution,
   text,
   image,
   imageAlt = '',
@@ -28,9 +32,10 @@ const {
   {image && <Photo src={image} alt={imageAlt} ratio="wide" eager radius="none" class="hero-photo" />}
   <div class="hero-scrim"></div>
   <div class="container hero-content">
-    <p class="eyebrow">Association humanitaire suisse au Cambodge</p>
+    <p class="eyebrow">{eyebrow}</p>
     <h1>{title}</h1>
     {tagline && <p class="hero-tagline">{tagline}</p>}
+    {attribution && <p class="hero-attribution">{attribution}</p>}
     {text && <p class="hero-text">{text}</p>}
     {ctaLabel && <a class="button" href={ctaHref}>{ctaLabel}</a>}
   </div>
@@ -98,6 +103,14 @@ const {
     font-size: clamp(1.35rem, 3.5vw, 2.5rem);
     font-weight: 500;
     line-height: 1.2;
+  }
+
+  .hero-attribution {
+    margin-top: 0.9rem;
+    color: rgb(255 255 255 / 0.72);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
   }
 
   .hero-text {

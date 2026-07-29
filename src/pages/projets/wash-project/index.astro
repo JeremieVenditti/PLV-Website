@@ -9,46 +9,57 @@ import Gallery from '../../../components/Gallery.astro';
 import DonationBanner from '../../../components/DonationBanner.astro';
 import { washGallery } from '../../../data/images';
 
+// Objectifs 2026-2028 confirmés par l'association (retours parents, juillet 2026).
 const stats = [
-  { value: 1000, display: '1 000 +', label: 'Puits creusés par an' },
-  { value: 10000, display: '10 000 +', label: "Bénéficiaires ayant accès à l'hygiène" },
-  { value: 100, display: '100 +', label: 'Toilettes construites' },
-  { value: 20, display: '20 +', label: "Points d'eau potable", placeholder: true },
+  { value: 60, display: '60 +', label: 'Forages de puits profonds' },
+  { value: 150, display: '150 +', label: 'Toilettes familiales construites' },
+  { value: 30, display: '30 +', label: 'Écoles, centres de santé et prisons accompagnés' },
+  { value: 45, display: '45 +', label: 'Familles en agriculture durable' },
+  { value: 25000, display: '25 000 +', label: 'Vies impactées' },
 ];
 
 const tabs = [
   {
     label: 'Eau potable',
-    text: "Bien qu'elle ne soit pas le seul besoin des familles rurales pour sortir de l'extrême pauvreté, l'accès à l'eau potable est la priorité du projet WASH. Les sources proches sont souvent contaminées, provoquant maladies et parfois décès, la diarrhée étant le symptôme le plus fréquent.",
+    lead: "L'accès à l'eau potable est le premier pas vers une vie en meilleure santé.",
+    text: "Chaque forage permet à des centaines de personnes de disposer d'une eau propre, à proximité de leur habitation. Les maladies diminuent, les enfants peuvent aller à l'école et les familles consacrent davantage de temps à leur travail et à leur développement. Nous réalisons des forages de puits profonds en collaboration avec les communautés locales afin d'offrir un accès durable à une eau potable de qualité.",
     href: '/projets/wash-project/water/',
+    linkLabel: 'Découvrir notre action →',
   },
   {
     label: 'Assainissement',
-    text: "Selon l'UNICEF, le manque d'eau et d'assainissement reste un problème majeur pour la santé au Cambodge, surtout en zones rurales. Beaucoup n'ont pas accès à des latrines ni à la possibilité de se laver les mains au savon, entraînant diarrhée, maladies de la peau, infections respiratoires comme la pneumonie, troubles intestinaux et autres maladies liées à l'eau et aux excréments.",
+    lead: 'Des toilettes sûres protègent la santé, la dignité et l’environnement.',
+    text: "Sans installations sanitaires adaptées, les maladies se propagent rapidement et contaminent les sources d'eau. La construction de toilettes familiales réduit ces risques tout en améliorant durablement les conditions de vie. Nous accompagnons les familles dans la construction de toilettes adaptées, simples à entretenir et conçues pour améliorer durablement leurs conditions de vie. Nous soutenons également les écoles, les centres de santé et les prisons dans le développement d'infrastructures sanitaires adaptées à leurs besoins.",
     href: '/projets/wash-project/assainissement/',
-    source: { label: 'Source : UNICEF (PDF à relier)' },
+    linkLabel: 'Découvrir notre action →',
   },
   {
     label: 'Hygiène',
-    text: "Selon une étude dans les hôpitaux publics du Cambodge, le manque de pratique d'une bonne hygiène provient surtout d'un déficit de connaissances. Notre programme d'hygiène et d'assainissement fournit aux bénéficiaires les outils pour corriger ces habitudes, car se laver les mains au savon après les WC ou avant de manger réduit fortement la propagation de germes transmis par le contact direct ou via des surfaces contaminées.",
+    lead: 'Quelques gestes simples peuvent sauver des vies.',
+    text: "Une bonne hygiène est l'un des moyens les plus efficaces de prévenir les maladies. Nos formations abordent l'hygiène des mains, de l'eau, des aliments, de la maison, des bébés, l'hygiène menstruelle et bien d'autres thèmes essentiels pour protéger durablement la santé des familles. Nous intervenons dans les villages, les écoles, les centres de santé et les prisons afin de transmettre des pratiques simples, adaptées au contexte local et faciles à mettre en œuvre au quotidien.",
     href: '/projets/wash-project/hygiene/',
+    linkLabel: 'Découvrir notre action →',
   },
   {
-    label: 'Agriculture',
-    text: "Nous collaborons avec les organisations locales en privilégiant le conseil plutôt que l'imposition, car nous croyons à l'apprentissage mutuel. Nous formons nos partenaires et partageons nos compétences, en plaçant toujours l'humain au centre de nos actions, et nous nous efforçons d'offrir la meilleure qualité de service possible, guidés par nos valeurs de solidarité, intégrité, dignité et compassion.",
+    label: 'Agriculture familiale',
+    lead: "L'agriculture familiale renforce l'autonomie et améliore durablement les conditions de vie.",
+    text: "En développant des techniques simples, adaptées au contexte local, les familles diversifient leur alimentation, améliorent leurs récoltes et augmentent progressivement leurs revenus. Nous accompagnons les familles vers une agriculture plus productive et durable, afin qu'elles puissent construire leur avenir avec davantage d'autonomie.",
     href: '/projets/wash-project/agriculture/',
+    linkLabel: 'Découvrir notre action →',
   },
 ];
 ---
 
 <BaseLayout
-  title="WASH Project – Partage la vie"
-  description="Accès durable à l'eau potable et à la santé."
+  title="Eau & Santé – Partage la vie"
+  description="Notre programme WASH : accès durable à l'eau potable et à la santé au Cambodge."
   image="/assets/images/hero/wash-project-hero.webp"
 >
   <Hero
-    title="WASH Project"
-    tagline="De l'eau potable pour chaque famille, chaque village."
+    title="Eau & Santé"
+    eyebrow="Depuis plus de 10 ans • Notre programme WASH au Cambodge"
+    tagline="L'eau, source de vie, de santé et d'avenir."
+    text="Parce que l'accès à une eau potable est le premier pas vers une vie plus saine. Depuis plus de dix ans, notre programme WASH combine l'accès à l'eau potable, les toilettes, l'hygiène et l'agriculture familiale afin d'améliorer durablement la santé et les conditions de vie des communautés."
     image="/assets/images/hero/wash-project-hero.webp"
     imageAlt="Accès à l’eau potable dans un village cambodgien"
     ctaLabel="Faire un don"
@@ -57,8 +68,8 @@ const tabs = [
   <section class="section section--sand">
     <div class="container">
       <div class="section-heading">
-        <p class="eyebrow">Impact</p>
-        <h2>Objectifs 2025-2026</h2>
+        <p class="eyebrow">Nos objectifs 2026–2028</p>
+        <h2>Notre impact pour les années à venir</h2>
       </div>
       <Stats stats={stats} />
     </div>
@@ -68,11 +79,14 @@ const tabs = [
     <div class="container two-column">
       <div>
         <p class="eyebrow">Pourquoi l’eau est si importante</p>
-        <h2>L'eau potable est essentielle à la survie de chacun</h2>
+        <h2>Pourquoi l'eau change tout</h2>
       </div>
       <div class="prose">
-        <p><strong>Les maladies causées par l'eau non potable tuent chaque année plus de personnes que toutes les formes de violence, y compris la guerre.</strong> Toutes les 60 secondes, un enfant meurt de maladies d'origine hydrique évitables. 43% de ces décès sont des enfants de moins de cinq ans. Nous abordons la crise de l'eau et de l'assainissement au Cambodge avec les bénéficiaires. Nous recherchons les meilleures solutions durables afin d'éliminer les maladies hydriques dues aux eaux insalubres et au manque d'hygiène. L'accès à l'eau potable et à des installations sanitaires de base peut sauver environ 16 000 vies chaque semaine dans le monde.</p>
-        <p><strong>Le retour sur investissement de chaque franc investi dans l'eau potable est de 4 à 12 en rendement économique pour les bénéficiaires.</strong> L'accès à l'eau potable est l'outil le plus puissant pour stimuler la croissance économique que l'humanité ait jamais connue. Baisse des dépenses de santé, implication accrue au travail, développement durable dans l'agriculture familiale, etc. Ce ne sont là que quelques exemples et la liste des avantages est longue.</p>
+        <p><strong>L'eau potable sauve des vies et ouvre un avenir.</strong> L'accès à l'eau potable est bien plus qu'une question de survie. Il permet de prévenir les maladies, de réduire les dépenses de santé, d'améliorer la fréquentation scolaire, de renforcer l'autonomie des familles et de favoriser le développement des communautés.</p>
+        <p>C'est pourquoi notre programme associe le forage de puits, la construction de toilettes familiales, l'éducation à l'hygiène et l'agriculture durable. Ensemble, ces actions améliorent durablement les conditions de vie et permettent aux communautés de devenir plus autonomes.</p>
+        <p>Selon l'Organisation mondiale de la Santé (OMS), des milliers de vies pourraient être sauvées chaque semaine grâce à un meilleur accès à l'eau potable, à l'assainissement et à l'hygiène.</p>
+        <p><strong>Chaque puits foré représente des centaines de personnes qui n'auront plus à choisir entre boire une eau dangereuse ou parcourir plusieurs kilomètres chaque jour pour s'approvisionner en eau.</strong></p>
+        <p><strong>L'eau potable ne transforme pas seulement un village. Elle transforme des générations.</strong></p>
         <p><a href="https://www.who.int/fr">*Source : Organisation Mondiale de la Santé</a></p>
       </div>
     </div>
@@ -87,12 +101,14 @@ const tabs = [
   <section class="spotwash-sponsor" aria-labelledby="spotwash-title">
     <div class="container spotwash-sponsor-inner">
       <div class="spotwash-copy">
+        <p class="spotwash-badge">★ Un projet à fort impact — idéal à financer en équipe</p>
         <h2 id="spotwash-title">Financez un Spot WASH</h2>
         <p class="spotwash-equation"><strong>1'500 $</strong><span>=</span><strong>5 familles</strong></p>
         <p class="lead">Un seul don installe l'eau, l'assainissement et l'accompagnement qui changent le quotidien d'un petit groupe de familles.</p>
         <div class="spotwash-actions">
           <a class="button" href="/faire-un-don/">Parrainer un Spot WASH</a>
           <p>100 % de votre don va directement au projet et il est doublé par nos partenaires.</p>
+          <p>Une entreprise, une classe, un club sportif ou un groupe d'amis peut aussi se réunir pour financer un Spot WASH ensemble : c'est un projet fédérateur, concret, et facile à raconter à votre entourage ou à vos collègues. <a class="text-link" href="/comment-aider/#devenir-partenaire">Devenir partenaire</a></p>
         </div>
       </div>
 
@@ -116,9 +132,32 @@ const tabs = [
             <li><span>05</span>Suivi personnalisé par notre équipe locale</li>
           </ul>
           <p class="spotwash-cycle-note">
-            <strong>Cycle :</strong> travaux en 6-9 mois, finitions et formation à 12 mois, puis suivi et rapport final entre 12 et 15 mois.
+            <strong>Cycle :</strong> voir le déroulé complet ci-dessous ↓
           </p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">Déroulé</p><h2>Étapes du programme</h2></div>
+      <div class="cards-grid cards-grid--three">
+        <article class="text-card">
+          <h3>1. Lancement &amp; travaux</h3>
+          <p class="article-meta">6 à 9 mois</p>
+          <p>Identification du village avec les communautés locales, puis forage du puits et construction des installations sanitaires.</p>
+        </article>
+        <article class="text-card">
+          <h3>2. Finitions &amp; formation</h3>
+          <p class="article-meta">Jusqu'à 12 mois</p>
+          <p>Remise des installations aux familles et sessions de formation à l'hygiène et à l'entretien du matériel.</p>
+        </article>
+        <article class="text-card">
+          <h3>3. Suivi &amp; rapport final</h3>
+          <p class="article-meta">Entre 12 et 15 mois</p>
+          <p>Suivi personnalisé par notre équipe locale, avec un bilan transmis aux donateurs du Spot WASH.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -191,6 +230,18 @@ const tabs = [
 
   .spotwash-copy {
     max-width: 36rem;
+  }
+
+  .spotwash-badge {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgb(255 224 167 / 0.5);
+    border-radius: var(--radius-pill);
+    color: #ffe0a7;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
   }
 
   .spotwash-copy h2 {

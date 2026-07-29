@@ -1,6 +1,9 @@
 <aside class="donation-banner">
   <div class="container donation-inner">
-    <p><strong>100%</strong> de votre don finance directement nos projets sur le terrain.</p>
+    <div class="donation-copy">
+      <p>Chaque don est transformé en actions concrètes sur le terrain.</p>
+      <p class="donation-sub">Votre générosité devient un puits, une formation, une salle de classe ou une nouvelle opportunité pour une famille.</p>
+    </div>
     <a class="button" href="/faire-un-don/">Faire un don</a>
   </div>
 </aside>
@@ -22,8 +25,13 @@
     gap: 2rem;
   }
 
-  p {
+  .donation-copy {
+    display: grid;
+    gap: 1rem;
     max-width: 54rem;
+  }
+
+  .donation-copy p {
     margin: 0;
     font-family: var(--font-display);
     font-size: clamp(1.8rem, 5vw, 3.8rem);
@@ -32,8 +40,11 @@
     line-height: 1.05;
   }
 
-  strong {
-    font-size: 1.25em;
+  .donation-sub {
+    font-size: clamp(1rem, 2vw, 1.3rem) !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em !important;
+    opacity: 0.85;
   }
 
   .button {
