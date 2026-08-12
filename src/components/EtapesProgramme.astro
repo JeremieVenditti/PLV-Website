@@ -1,0 +1,436 @@
+---
+interface Phase {
+  number: number;
+  label: string;
+  body: string;
+  group: string;
+  label_original?: string;
+}
+
+interface EtapesData {
+  title: string;
+  subtitle?: string;
+  phases: Phase[];
+}
+
+interface Props {
+  data: EtapesData;
+  titre?: string;
+  intro?: string;
+}
+
+const { data, titre = data.title, intro = data.subtitle } = Astro.props;
+const phases = [...data.phases].sort((a, b) => a.number - b.number);
+const total = phases.length;
+const pad = (value: number) => String(value).padStart(2, '0');
+---
+
+<section class="timeline" data-timeline aria-labelledby="timeline-title">
+  <div class="timeline__texture" aria-hidden="true"></div>
+
+  <div class="container timeline__intro">
+    <p class="eyebrow">Le parcours complet</p>
+    <h2 id="timeline-title">{titre}</h2>
+    {intro && <p class="lead">{intro}</p>}
+
+    <div class="timeline__meta">
+      <span><strong>{total}</strong> étapes</span>
+      <span aria-hidden="true">·</span>
+      <span>12 à 15 mois</span>
+      <button class="timeline__density" type="button" data-density aria-pressed="false">
+        Vue compacte
+      </button>
+    </div>
+  </div>
+
+  <div class="container timeline__body" data-stream>
+    <div class="timeline__progress" aria-hidden="true">
+      <span data-progress-label>Étape 01 / {pad(total)}</span>
+      <i><b data-progress-bar></b></i>
+    </div>
+
+    <div class="timeline__axis" aria-hidden="true"><span data-axis-fill></span></div>
+
+    <ol class="timeline__list">
+      {phases.map((phase, index) => (
+        <li
+          class={`timeline__item ${index % 2 === 0 ? 'timeline__item--left' : 'timeline__item--right'}`}
+          id={`phase-${phase.number}`}
+          data-phase={phase.number}
+        >
+          <span class="timeline__marker" aria-hidden="true">
+            <span>{pad(phase.number)}</span>
+          </span>
+          <article class="timeline__card">
+            <p class="timeline__step">Étape {pad(phase.number)} <span>/ {pad(total)}</span></p>
+            <h3>{phase.label}</h3>
+            <p>{phase.body}</p>
+          </article>
+        </li>
+      ))}
+    </ol>
+
+    <p class="timeline__end">
+      <span aria-hidden="true">↻</span>
+      Puis tout recommence, dans un nouveau village.
+    </p>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var roots = document.querySelectorAll('[data-timeline]');
+    if (roots.length) roots[roots.length - 1].classList.add('is-enhanced');
+  })();
+</script>
+
+<script>
+  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-timeline]').forEach((root) => {
+    const stream = root.querySelector<HTMLElement>('[data-stream]');
+    const phases = [...root.querySelectorAll<HTMLElement>('[data-phase]')];
+    const axisFill = root.querySelector<HTMLElement>('[data-axis-fill]');
+    const progressBar = root.querySelector<HTMLElement>('[data-progress-bar]');
+    const progressLabel = root.querySelector<HTMLElement>('[data-progress-label]');
+    const density = root.querySelector<HTMLButtonElement>('[data-density]');
+    const pad = (value: number) => String(value).padStart(2, '0');
+    let active = -1;
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      if (!stream || !phases.length) return;
+
+      const line = window.innerHeight * 0.46;
+      const rect = stream.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (line - rect.top) / Math.max(1, rect.height)));
+      axisFill?.style.setProperty('--fill', String(ratio));
+      if (progressBar) progressBar.style.transform = `scaleX(${ratio})`;
+
+      let next = 0;
+      phases.forEach((phase, index) => {
+        if (phase.getBoundingClientRect().top <= line) next = index;
+      });
+
+      if (next !== active) {
+        phases[active]?.classList.remove('is-current');
+        phases[next]?.classList.add('is-current');
+        active = next;
+        if (progressLabel) progressLabel.textContent = `Étape ${pad(next + 1)} / ${pad(phases.length)}`;
+      }
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    if (REDUCED) {
+      phases.forEach((phase) => phase.classList.add('is-revealed'));
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          });
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+      );
+      phases.forEach((phase) => observer.observe(phase));
+    }
+
+    density?.addEventListener('click', () => {
+      const compact = density.getAttribute('aria-pressed') !== 'true';
+      density.setAttribute('aria-pressed', String(compact));
+      density.textContent = compact ? 'Vue détaillée' : 'Vue compacte';
+      root.classList.toggle('is-compact', compact);
+      update();
+    });
+
+    const fromHash = (smooth: boolean) => {
+      const match = /^#phase-(\d+)$/.exec(window.location.hash);
+      if (!match) return;
+      const target = root.querySelector<HTMLElement>(`#phase-${match[1]}`);
+      if (!target) return;
+      root.classList.remove('is-compact');
+      target.classList.add('is-revealed');
+      target.scrollIntoView({ behavior: smooth && !REDUCED ? 'smooth' : 'auto', block: 'center' });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('hashchange', () => fromHash(true));
+    update();
+    fromHash(false);
+  });
+</script>
+
+<style>
+  .timeline {
+    --ink: #fff;
+    --dim: rgb(255 255 255 / 0.82);
+    --faint: rgb(255 255 255 / 0.48);
+    --line: rgb(255 255 255 / 0.18);
+    --live: #f0a63a;
+    --gold: #ffc56f;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+    background:
+      radial-gradient(90% 45% at 100% 5%, rgb(233 149 36 / 0.18), transparent 65%),
+      radial-gradient(70% 45% at 0% 55%, rgb(216 236 233 / 0.09), transparent 65%),
+      linear-gradient(180deg, #0a4249 0%, #0b4f55 48%, #083a40 100%);
+    color: var(--ink);
+  }
+
+  .timeline__texture {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image: linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    background-size: 100% 3.5rem;
+    mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+  }
+
+  .timeline__intro {
+    max-width: 76rem;
+  }
+
+  .timeline__intro .eyebrow { color: var(--gold); }
+
+  .timeline__intro h2 {
+    max-width: 54rem;
+    margin-bottom: 1.1rem;
+    font-size: clamp(2.6rem, 7.5vw, 5.4rem);
+    letter-spacing: -0.05em;
+    line-height: 0.96;
+  }
+
+  .timeline__intro .lead {
+    max-width: 42rem;
+    margin-bottom: 0;
+    color: var(--dim);
+  }
+
+  .timeline__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+    margin-block: 1.75rem clamp(2.5rem, 6vw, 4.5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--faint);
+    font-size: 0.86rem;
+  }
+
+  .timeline__meta strong { color: var(--gold); font-family: var(--font-display); }
+
+  .timeline__density {
+    margin-left: auto;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / 0.04);
+    color: var(--dim);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .timeline__density:hover { border-color: var(--gold); color: var(--ink); }
+
+  .timeline__body {
+    position: relative;
+    max-width: 72rem;
+  }
+
+  .timeline__progress {
+    position: sticky;
+    z-index: 5;
+    top: 0.75rem;
+    display: grid;
+    gap: 0.5rem;
+    width: min(100%, 18rem);
+    margin: 0 0 2.5rem auto;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: var(--radius-pill);
+    background: rgb(6 40 45 / 0.76);
+    backdrop-filter: blur(14px);
+    color: var(--gold);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .timeline__progress i {
+    height: 2px;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--line);
+  }
+
+  .timeline__progress b {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--live));
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .timeline__axis {
+    position: absolute;
+    top: 4.5rem;
+    bottom: 4rem;
+    left: 1.25rem;
+    width: 2px;
+    background: var(--line);
+  }
+
+  .timeline__axis span {
+    display: block;
+    width: 100%;
+    height: calc(var(--fill, 0) * 100%);
+    background: linear-gradient(180deg, var(--gold), var(--live));
+    box-shadow: 0 0 14px rgb(240 166 58 / 0.7);
+  }
+
+  .timeline__list { padding: 0; margin: 0; list-style: none; }
+
+  .timeline__item {
+    position: relative;
+    min-height: 10rem;
+    padding: 0 0 clamp(2rem, 6vw, 4.5rem) 4rem;
+  }
+
+  .timeline__marker {
+    position: absolute;
+    z-index: 2;
+    top: 0.95rem;
+    left: 0;
+    display: grid;
+    width: 2.55rem;
+    height: 2.55rem;
+    place-items: center;
+    border: 2px solid rgb(255 255 255 / 0.32);
+    border-radius: 50%;
+    background: #0a454b;
+    color: var(--faint);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    transition: border-color 300ms ease, box-shadow 300ms ease, color 300ms ease, transform 300ms ease;
+  }
+
+  .timeline__card {
+    padding: clamp(1.25rem, 3vw, 1.8rem);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.025));
+    box-shadow: 0 18px 45px rgb(0 0 0 / 0.13);
+    transition: border-color 300ms ease, background 300ms ease, transform 300ms ease;
+  }
+
+  .timeline__step {
+    margin: 0 0 0.55rem;
+    color: var(--gold);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .timeline__step span { color: var(--faint); }
+
+  .timeline__card h3 {
+    margin: 0 0 0.65rem;
+    font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .timeline__card > p:last-child {
+    max-width: 34rem;
+    margin: 0;
+    color: var(--dim);
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  .timeline__item.is-current .timeline__marker {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 6px rgb(240 166 58 / 0.15), 0 0 18px rgb(240 166 58 / 0.55);
+    color: var(--gold);
+    transform: scale(1.08);
+  }
+
+  .timeline__item.is-current .timeline__card {
+    border-color: rgb(255 197 111 / 0.4);
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.035));
+  }
+
+  .timeline__end {
+    padding-left: 4rem;
+    margin: 0;
+    color: var(--faint);
+    font-size: 0.9rem;
+  }
+
+  .timeline__end span { margin-right: 0.5rem; color: var(--gold); }
+
+  .timeline.is-compact .timeline__card > p:last-child { display: none; }
+  .timeline.is-compact .timeline__item { min-height: 0; padding-bottom: 1.25rem; }
+  .timeline.is-compact .timeline__card h3 { margin-bottom: 0; }
+
+  .timeline.is-enhanced .timeline__item {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: opacity 650ms ease, transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .timeline.is-enhanced .timeline__item.is-revealed { opacity: 1; transform: none; }
+
+  @media (min-width: 48rem) {
+    .timeline__axis { left: 50%; transform: translateX(-1px); }
+
+    .timeline__item {
+      display: grid;
+      width: 50%;
+      min-height: 12rem;
+      padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    }
+
+    .timeline__item--left { padding-right: clamp(2.75rem, 5vw, 4.5rem); padding-left: 0; }
+    .timeline__item--right { margin-left: 50%; padding-right: 0; padding-left: clamp(2.75rem, 5vw, 4.5rem); }
+    .timeline__item--left .timeline__marker { right: -1.275rem; left: auto; }
+    .timeline__item--right .timeline__marker { left: -1.275rem; }
+    .timeline__item--left .timeline__card { text-align: right; }
+    .timeline__item--left .timeline__card > p:last-child { margin-left: auto; }
+    .timeline__item--left .timeline__card { transform: translateX(-0.4rem); }
+    .timeline__item--right .timeline__card { transform: translateX(0.4rem); }
+    .timeline__item.is-current .timeline__card { transform: translateX(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .timeline.is-enhanced .timeline__item { opacity: 1; transform: none; }
+  }
+
+  @media print {
+    .timeline { padding-block: 2rem; background: none; color: #000; }
+    .timeline__texture, .timeline__density, .timeline__progress, .timeline__axis { display: none !important; }
+    .timeline.is-enhanced .timeline__item { opacity: 1; transform: none; }
+    .timeline__item { width: 100%; min-height: 0; padding: 0 0 1rem; }
+    .timeline__item--right { margin-left: 0; }
+    .timeline__marker { display: none; }
+    .timeline__card, .timeline__card > p:last-child, .timeline__meta { color: #000 !important; }
+    .timeline__card { break-inside: avoid; box-shadow: none; }
+  }
+</style>

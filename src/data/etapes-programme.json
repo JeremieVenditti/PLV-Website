@@ -1,0 +1,179 @@
+{
+  "title": "Étapes du programme",
+  "subtitle": "Les 24 étapes de notre programme WASH, de la première rencontre avec le village jusqu'au contrôle annuel des comptes.",
+  "source": "Rapport annuel 2025 — association Partage la Vie, page 07",
+  "groups": [
+    {
+      "id": "preparation",
+      "label": "Préparation & engagement communautaire",
+      "phases": [1, 2, 3, 4, 5]
+    },
+    {
+      "id": "eau",
+      "label": "Accès à l'eau potable",
+      "phases": [6, 7, 8, 9]
+    },
+    {
+      "id": "assainissement",
+      "label": "Assainissement",
+      "phases": [10, 11, 12]
+    },
+    {
+      "id": "accompagnement",
+      "label": "Formation, hygiène & agriculture",
+      "phases": [13, 14, 15, 16]
+    },
+    {
+      "id": "controle",
+      "label": "Suivi, contrôle & transparence",
+      "phases": [17, 18, 19, 20, 21, 22, 23, 24]
+    }
+  ],
+  "phases": [
+    {
+      "number": 1,
+      "label": "Concertation avec les autorités locales",
+      "body": "Rencontre avec les chefs de villages et de communes, en présence de notre équipe WASH et, si possible, des responsables de l'eau des villages. Ensemble, nous définissons les familles bénéficiaires des puits, des latrines et du soutien agricole.",
+      "group": "preparation"
+    },
+    {
+      "number": 2,
+      "label": "Sélection des familles bénéficiaires",
+      "body": "Identification et dialogue avec les ménages. Notre équipe présente l'aide proposée. Chaque puits bénéficie à un minimum de 5 familles, avec un WC par famille. Les besoins spécifiques et les ressources de chaque ménage sont évalués.",
+      "group": "preparation"
+    },
+    {
+      "number": 3,
+      "label": "Engagement contractuel",
+      "body": "Signature d'un contrat avec les familles retenues. Ce document prévoit la bonne utilisation du puits ainsi qu'une épargne mensuelle de 1 USD par famille, destinée à son entretien.",
+      "group": "preparation"
+    },
+    {
+      "number": 4,
+      "label": "Participation financière des bénéficiaires",
+      "body": "Les familles contribuent à hauteur de 15 % du coût du puits. Cette participation favorise l'appropriation et encourage un entretien responsable.",
+      "group": "preparation"
+    },
+    {
+      "number": 5,
+      "label": "Contribution à l'assainissement",
+      "body": "Chaque famille verse également une somme pour couvrir le transport du matériel de construction (plateformes WC et douche, anneaux de fosse septique en béton, etc.).",
+      "group": "preparation"
+    },
+    {
+      "number": 6,
+      "label": "Implantation et forage",
+      "body": "Recherche de la source d'eau sur le terrain d'une famille, à l'aide de notre matériel spécialisé. Le forage est ensuite réalisé par notre équipe, entre 40 et 80 mètres de profondeur.",
+      "group": "eau"
+    },
+    {
+      "number": 7,
+      "label": "Protection et équipement",
+      "body": "Construction d'une plateforme de protection de la source d'eau en béton armé (2 m x 2 m). Installation d'une pompe électrique immergée et, si la nappe phréatique est accessible, d'une pompe manuelle.",
+      "group": "eau"
+    },
+    {
+      "number": 8,
+      "label": "Analyses de l'eau",
+      "body": "Des tests de qualité sont réalisés afin de détecter arsenic, métaux lourds et autres contaminants.",
+      "group": "eau"
+    },
+    {
+      "number": 9,
+      "label": "Distribution de filtres",
+      "body": "Chaque famille reçoit un filtre à eau capable d'éliminer 99,9 % des bactéries et microbes.",
+      "group": "eau"
+    },
+    {
+      "number": 10,
+      "label": "Construction des installations sanitaires",
+      "body": "Notre équipe réalise une plateforme en béton armé pour les latrines et l'espace douche.",
+      "group": "assainissement"
+    },
+    {
+      "number": 11,
+      "label": "Mise en place de la fosse septique",
+      "body": "Les familles creusent la fosse et notre équipe pose les anneaux de béton. Elle relie ensuite la structure à la fosse.",
+      "group": "assainissement"
+    },
+    {
+      "number": 12,
+      "label": "Élévation de la superstructure",
+      "body": "Les familles construisent elles-mêmes les murs et le toit, selon leurs moyens.",
+      "group": "assainissement"
+    },
+    {
+      "number": 13,
+      "label": "Visites et suivi des bénéficiaires",
+      "body": "Notre équipe rend visite aux familles plusieurs fois par an pour s'assurer du bon fonctionnement et de l'entretien des installations. Elle organise aussi des formations régulières sur l'hygiène (corporelle, infantile, féminine, alimentaire, domestique, etc.).",
+      "group": "accompagnement"
+    },
+    {
+      "number": 14,
+      "label": "Ateliers collectifs hygiène",
+      "body": "Chaque mois, une rencontre est organisée dans les 12 villages où nous développons le projet, avec un thème différent. Entre 30 et 40 personnes participent à ces ateliers.",
+      "group": "accompagnement"
+    },
+    {
+      "number": 15,
+      "label": "Volet agricole du projet WASH",
+      "body": "Développement de formations pratiques : compostage de qualité, engrais et pesticides biologiques, potagers, pisciculture et élevage de volailles. Construction de poulaillers sécurisés et de bassins piscicoles.",
+      "group": "accompagnement"
+    },
+    {
+      "number": 16,
+      "label": "Formation continue des techniques agricoles",
+      "body": "Enseignements réguliers sur les techniques agricoles et la gestion des ressources. Les familles deviennent autonomes et peuvent transmettre leurs savoirs. Une partie des revenus issus des ventes (légumes, poissons, volailles) sont réinvestis dans les semences, les alevins et l'entretien des infrastructures.",
+      "group": "accompagnement"
+    },
+    {
+      "number": 17,
+      "label": "Contrôles locaux du projet",
+      "body": "Les chefs de village et notre équipe effectuent des vérifications régulières des puits et des latrines.",
+      "group": "controle"
+    },
+    {
+      "number": 18,
+      "label": "Mesure de la ressource",
+      "body": "Évaluation de la quantité d'eau disponible en saison sèche, pour chaque point d'eau, afin de garantir un approvisionnement suffisant tout au long de l'année pour chaque famille.",
+      "group": "controle"
+    },
+    {
+      "number": 19,
+      "label": "Rapports documentés",
+      "body": "Rédaction de rapports détaillés, accompagnés de photos, afin d'assurer transparence et suivi.",
+      "group": "controle"
+    },
+    {
+      "number": 20,
+      "label": "Audit externe",
+      "body": "Tous les trois ans, un audit complet du projet est réalisé par un organisme indépendant.",
+      "group": "controle"
+    },
+    {
+      "number": 21,
+      "label": "Contrôle financier",
+      "body": "Durant tout le projet, chaque dépense est enregistrée, accompagnée d'une quittance ou d'une facture, elle est scannée. Les données sont transmises chaque mois au département des taxes du Cambodge pour validation.",
+      "group": "controle"
+    },
+    {
+      "number": 22,
+      "label": "Stockage en ligne sécurisé",
+      "body": "Toutes les données sont ensuite stockées dans un espace en ligne sécurisé, afin que le trésorier de l'association en Suisse puisse effectuer un contrôle.",
+      "group": "controle"
+    },
+    {
+      "number": 23,
+      "label": "Clôture et contrôle annuel des comptes",
+      "body": "Chaque année, les comptes complets de l'association sont vérifiés par une fiduciaire externe en Suisse.",
+      "group": "controle"
+    },
+    {
+      "number": 24,
+      "label": "Partage des rapports",
+      "label_original": "The end ...",
+      "body": "Les rapports sont établis et partagés avec les donateurs et institutions concernées, en fonction de leurs besoins.",
+      "group": "controle"
+    }
+  ]
+}

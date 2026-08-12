@@ -7,7 +7,9 @@ import PhotoCard from '../../../components/PhotoCard.astro';
 import Photo from '../../../components/Photo.astro';
 import Gallery from '../../../components/Gallery.astro';
 import DonationBanner from '../../../components/DonationBanner.astro';
+import EtapesProgramme from '../../../components/EtapesProgramme.astro';
 import { washGallery } from '../../../data/images';
+import etapesProgramme from '../../../data/etapes-programme.json';
 
 // Objectifs 2026-2028 confirmés par l'association (retours parents, juillet 2026).
 const stats = [
@@ -161,6 +163,12 @@ const tabs = [
       </div>
     </div>
   </section>
+
+  <EtapesProgramme
+    data={etapesProgramme}
+    titre="Le parcours en 24 étapes"
+    intro="De la première rencontre avec les autorités du village jusqu'au contrôle annuel des comptes : le déroulé complet d'un projet WASH, étape par étape."
+  />
   <DonationBanner />
 
   <section class="section">
