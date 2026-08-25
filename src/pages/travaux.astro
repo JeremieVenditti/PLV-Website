@@ -41,7 +41,7 @@ const chapitres = [
     titre: 'Eau & Santé',
     lead: 'Programme WASH, depuis plus de dix ans.',
     texte:
-      "Forage de puits profonds, construction de toilettes familiales, formation à l'hygiène et agriculture familiale — dans les villages, les écoles, les centres de santé et les prisons.",
+      "Forage de puits profonds, construction de toilettes familiales, formation à l'hygiène et agriculture familiale. Ces actions sont menées dans les villages, les écoles, les centres de santé et les prisons.",
     photos: [
       { src: eauPuits, alt: "Puits d'eau potable dans un village cambodgien" },
       { src: stripLatrines, alt: 'Latrines sécurisées construites par Partage la Vie' },
@@ -99,7 +99,7 @@ const pellicule = [
 ];
 
 const PLEIN_ECRAN = [720, 1280, 1920];
-const titre = 'Partage la Vie — Site en construction';
+const titre = 'Partage la Vie | Site en construction';
 const description =
   "Le nouveau site de Partage la Vie arrive. Association suisse fondée en 2006, active au Cambodge : eau et santé, éducation, entrepreneuriat.";
 ---
@@ -229,7 +229,7 @@ const description =
           }
         </div>
         <div class="duo-text" data-reveal>
-          <p class="kicker">03 — Entrepreneuriat</p>
+          <p class="kicker">03 : Entrepreneuriat</p>
           <p class="chapter-text">
             Formation professionnelle et accompagnement de porteurs de projets : modèle économique,
             recherche de financement, gouvernance.
@@ -463,8 +463,13 @@ const description =
         font-size: 0.68rem;
         font-weight: 600;
         letter-spacing: 0.2em;
+        text-align: center;
         text-transform: uppercase;
         transform: translateX(-50%);
+      }
+
+      .opening-hint span {
+        display: block;
       }
 
       .opening-hint span::after {
@@ -473,6 +478,7 @@ const description =
         content: '↓';
         font-size: 0.9rem;
         letter-spacing: 0;
+        text-align: center;
         animation: wip-bob 2.6s ease-in-out infinite;
       }
 
@@ -507,7 +513,7 @@ const description =
 
       .intro-domains {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         gap: 0.75rem 1.6rem;
         margin: clamp(2.5rem, 6vw, 4rem) 0 0;
         color: var(--color-muted);
@@ -520,7 +526,21 @@ const description =
       .intro-domains span + span::before {
         margin-right: 1.6rem;
         color: var(--color-border);
-        content: '—';
+        content: '·';
+      }
+
+      @media (max-width: 36rem) {
+        .intro-domains {
+          justify-content: space-between;
+          gap: 0.35rem;
+          font-size: clamp(0.5rem, 2.15vw, 0.65rem);
+          letter-spacing: 0.08em;
+          white-space: nowrap;
+        }
+
+        .intro-domains span + span::before {
+          margin-right: 0.35rem;
+        }
       }
 
       /* ── ③④ Chapitres : des plaques photographiques qui se suivent ──── */
