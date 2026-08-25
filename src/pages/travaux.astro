@@ -8,14 +8,12 @@ import '../styles/global.css';
 // Photos importées depuis public/ : elles y sont déjà pour le reste du site, on évite
 // de les dupliquer dans src/. astro:assets les redimensionne au build (sharp).
 import ouverture from '../../public/assets/images/hero/wash-project-hero.webp';
+import aPropos from '../../public/assets/images/hero/a-propos-hero.webp';
 import eauPuits from '../../public/assets/images/hero/eau-potable-hero.webp';
-import eauAssainissement from '../../public/assets/images/hero/assainissement-hero.webp';
 import eauHygiene from '../../public/assets/images/hero/hygiene-hero.webp';
 import eauAgriculture from '../../public/assets/images/hero/agriculture-hero.webp';
 import ecoleClasse from '../../public/assets/images/education/developpement-personnel.webp';
 import ecoleAnglais from '../../public/assets/images/roubroum-center/cours-anglais.webp';
-import ecoleCollation from '../../public/assets/images/education/repas-equilibres.webp';
-import proCommerce from '../../public/assets/images/entrepreunariat/commerce-familial.webp';
 import proAtelier from '../../public/assets/images/entrepreunariat/atelier-et-formation.webp';
 import proElevage from '../../public/assets/images/hero/entrepreunariat-hero.webp';
 import proJeunes from '../../public/assets/images/entrepreunariat/formation-des-jeunes.webp';
@@ -46,7 +44,7 @@ const chapitres = [
       "Forage de puits profonds, construction de toilettes familiales, formation à l'hygiène et agriculture familiale — dans les villages, les écoles, les centres de santé et les prisons.",
     photos: [
       { src: eauPuits, alt: "Puits d'eau potable dans un village cambodgien" },
-      { src: eauAssainissement, alt: 'Toilettes familiales construites par Partage la Vie' },
+      { src: stripLatrines, alt: 'Latrines sécurisées construites par Partage la Vie' },
       { src: eauHygiene, alt: "Formation à l'hygiène auprès d'une communauté" },
       { src: eauAgriculture, alt: 'Culture familiale accompagnée par Partage la Vie' },
     ],
@@ -61,7 +59,8 @@ const chapitres = [
     photos: [
       { src: ecoleClasse, alt: 'Enfants attentifs en classe au Centre Roubroum' },
       { src: ecoleAnglais, alt: "Cours d'anglais au Centre Roubroum" },
-      { src: ecoleCollation, alt: 'Collation partagée au Centre Roubroum' },
+      { src: stripCentre, alt: 'Activités au Centre Roubroum' },
+      { src: aPropos, alt: 'Enfants accompagnés par Partage la Vie' },
     ],
   },
 ];
@@ -69,7 +68,7 @@ const chapitres = [
 // Volontairement sans `insertion-des-femmes.webp` : c'est en réalité la même scène de
 // formation à l'hygiène que `hero/hygiene-hero.webp`, déjà utilisée au chapitre 01.
 const triptyque = [
-  { src: proCommerce, alt: 'Commerce familial devant une maison au Cambodge' },
+  { src: stripAutonomie, alt: 'Autonomie et formation au Cambodge' },
   { src: proAtelier, alt: 'Producteur dans son jardin maraîcher' },
   { src: proElevage, alt: "Éleveur accompagné par Partage la Vie" },
 ];
