@@ -1,0 +1,8 @@
+# Mode « site en construction » : seule la page d'attente est publiée.
+# Pour ouvrir le site complet, remplacer `npm run build:travaux` par `npm run build`.
+[build]
+  command = "npm run build:travaux"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22.12.0"

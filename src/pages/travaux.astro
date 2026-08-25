@@ -1,0 +1,915 @@
+---
+// Page d'attente affichée à la place du site tant que celui-ci n'est pas prêt.
+// Le build `npm run build:travaux` la copie sur / et /404.html et supprime toutes
+// les autres pages de dist/ (voir scripts/coming-soon.mjs).
+import { Picture } from 'astro:assets';
+import '../styles/global.css';
+
+// Photos importées depuis public/ : elles y sont déjà pour le reste du site, on évite
+// de les dupliquer dans src/. astro:assets les redimensionne au build (sharp).
+import ouverture from '../../public/assets/images/hero/wash-project-hero.webp';
+import eauPuits from '../../public/assets/images/hero/eau-potable-hero.webp';
+import eauAssainissement from '../../public/assets/images/hero/assainissement-hero.webp';
+import eauHygiene from '../../public/assets/images/hero/hygiene-hero.webp';
+import eauAgriculture from '../../public/assets/images/hero/agriculture-hero.webp';
+import ecoleClasse from '../../public/assets/images/education/developpement-personnel.webp';
+import ecoleAnglais from '../../public/assets/images/roubroum-center/cours-anglais.webp';
+import ecoleCollation from '../../public/assets/images/education/repas-equilibres.webp';
+import proCommerce from '../../public/assets/images/entrepreunariat/commerce-familial.webp';
+import proAtelier from '../../public/assets/images/entrepreunariat/atelier-et-formation.webp';
+import proElevage from '../../public/assets/images/hero/entrepreunariat-hero.webp';
+import proJeunes from '../../public/assets/images/entrepreunariat/formation-des-jeunes.webp';
+
+import stripAccesEau from '../../public/assets/images/wash/acces-eau-potable.webp';
+import stripGestionEau from '../../public/assets/images/wash/gestion-de-eau.webp';
+import stripLatrines from '../../public/assets/images/wash/latrines-securisees.webp';
+import stripAgriculture from '../../public/assets/images/wash/agriculture-durable.webp';
+import stripDignite from '../../public/assets/images/wash/dignite-et-estime-de-soi.webp';
+import stripCultures from '../../public/assets/images/wash/diversification-des-cultures.webp';
+import stripCroissance from '../../public/assets/images/wash/croissance-economique.webp';
+import stripAutonomie from '../../public/assets/images/wash/autonomie-et-formation.webp';
+import stripClasse from '../../public/assets/images/education/enfants-en-classe.webp';
+import stripCompetences from '../../public/assets/images/education/classes-competences.webp';
+import stripCentre from '../../public/assets/images/hero/roubroum-center-hero.webp';
+import stripArt from '../../public/assets/images/roubroum-center/art-et-creativite.webp';
+import stripKhmer from '../../public/assets/images/roubroum-center/khmer-et-mathematiques.webp';
+
+// Ajouter ou retirer une photo d'un chapitre = ajouter ou retirer une ligne ici.
+// La première photo porte la carte-titre du chapitre ; les suivantes se suivent simplement.
+const chapitres = [
+  {
+    id: 'eau',
+    numero: '01',
+    titre: 'Eau & Santé',
+    lead: 'Programme WASH, depuis plus de dix ans.',
+    texte:
+      "Forage de puits profonds, construction de toilettes familiales, formation à l'hygiène et agriculture familiale — dans les villages, les écoles, les centres de santé et les prisons.",
+    photos: [
+      { src: eauPuits, alt: "Puits d'eau potable dans un village cambodgien" },
+      { src: eauAssainissement, alt: 'Toilettes familiales construites par Partage la Vie' },
+      { src: eauHygiene, alt: "Formation à l'hygiène auprès d'une communauté" },
+      { src: eauAgriculture, alt: 'Culture familiale accompagnée par Partage la Vie' },
+    ],
+  },
+  {
+    id: 'education',
+    numero: '02',
+    titre: 'Éducation',
+    lead: 'Centre Roubroum, à Siem Reap.',
+    texte:
+      "Accompagnement scolaire, cours d'anglais, activités créatives, collation quotidienne et développement personnel. « Roubroum » signifie « uni » en khmer.",
+    photos: [
+      { src: ecoleClasse, alt: 'Enfants attentifs en classe au Centre Roubroum' },
+      { src: ecoleAnglais, alt: "Cours d'anglais au Centre Roubroum" },
+      { src: ecoleCollation, alt: 'Collation partagée au Centre Roubroum' },
+    ],
+  },
+];
+
+// Volontairement sans `insertion-des-femmes.webp` : c'est en réalité la même scène de
+// formation à l'hygiène que `hero/hygiene-hero.webp`, déjà utilisée au chapitre 01.
+const triptyque = [
+  { src: proCommerce, alt: 'Commerce familial devant une maison au Cambodge' },
+  { src: proAtelier, alt: 'Producteur dans son jardin maraîcher' },
+  { src: proElevage, alt: "Éleveur accompagné par Partage la Vie" },
+];
+
+// Chiffres cumulés confirmés par l'association (juillet 2026) — identiques à src/pages/index.astro.
+const chiffres = [
+  { valeur: '212', label: "Puits d'eau potable" },
+  { valeur: '671', label: 'Sanitaires construits' },
+  { valeur: "49'685", label: 'Personnes accompagnées' },
+  { valeur: '20', label: 'Ans aux côtés des communautés' },
+];
+
+const pellicule = [
+  { src: stripAccesEau, alt: "Accès à l'eau potable" },
+  { src: stripGestionEau, alt: "Gestion de l'eau" },
+  { src: stripLatrines, alt: 'Latrines sécurisées' },
+  { src: stripAgriculture, alt: 'Agriculture durable' },
+  { src: stripDignite, alt: 'Dignité et estime de soi' },
+  { src: stripCultures, alt: 'Diversification des cultures' },
+  { src: stripCroissance, alt: 'Croissance économique locale' },
+  { src: stripAutonomie, alt: 'Autonomie et formation' },
+  { src: stripClasse, alt: 'Enfants en classe' },
+  { src: stripCompetences, alt: 'Classes de compétences' },
+  { src: stripCentre, alt: 'Au Centre Roubroum' },
+  { src: stripArt, alt: 'Art et créativité' },
+  { src: stripKhmer, alt: 'Khmer et mathématiques' },
+  { src: proJeunes, alt: 'Jeunes accompagnés par Partage la Vie' },
+];
+
+const PLEIN_ECRAN = [720, 1280, 1920];
+const titre = 'Partage la Vie — Site en construction';
+const description =
+  "Le nouveau site de Partage la Vie arrive. Association suisse fondée en 2006, active au Cambodge : eau et santé, éducation, entrepreneuriat.";
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:locale" content="fr_CH" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Partage la Vie" />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body class="wip">
+    <div class="wip-progress" aria-hidden="true"></div>
+    <p class="wip-badge"><span class="wip-dot" aria-hidden="true"></span>Site en construction</p>
+
+    <!-- ① Ouverture -->
+    <section class="opening">
+      <Picture
+        src={ouverture}
+        formats={['avif', 'webp']} fallbackFormat="webp"
+        widths={PLEIN_ECRAN}
+        width={1920}
+        sizes="100vw"
+        alt="Accès à l'eau potable dans un village cambodgien"
+        loading="eager"
+        fetchpriority="high"
+        class="opening-photo"
+      />
+      <div class="opening-scrim" aria-hidden="true"></div>
+      <div class="wrap opening-content">
+        <h1 class="opening-title">Bientôt.</h1>
+        <p class="opening-lead">Le nouveau site de Partage la Vie arrive.</p>
+        <p class="opening-meta">
+          Association fondée en 2006, reconnue d'utilité publique en Suisse. Active au Cambodge.
+        </p>
+      </div>
+      <p class="opening-hint" aria-hidden="true"><span>Découvrir</span></p>
+    </section>
+
+    <!-- ② Ce que nous faisons -->
+    <section class="intro">
+      <div class="wrap">
+        <p class="intro-text">
+          <span class="line" style="--i: 0" data-reveal>Partage la Vie contribue au développement</span>
+          <span class="line" style="--i: 1" data-reveal>de communautés défavorisées en Asie,</span>
+          <span class="line" style="--i: 2" data-reveal>en particulier au Cambodge, par des projets</span>
+          <span class="line" style="--i: 3" data-reveal>éducatifs, économiques et sociaux.</span>
+        </p>
+        <p class="intro-domains" data-reveal>
+          <span>Eau &amp; Santé</span><span>Éducation</span><span>Entrepreneuriat</span>
+        </p>
+      </div>
+    </section>
+
+    {/* ③④ Chapitres. Chacun s'ouvre sur une carte-titre pleine page, puis ses
+        photographies se suivent simplement, l'une après l'autre. Rien n'apparaît ni ne
+        disparaît : seule l'image glisse lentement dans son cadre pendant le défilement. */}
+    {
+      chapitres.map((chapitre) => (
+        <Fragment>
+          <section class="plate plate--titre">
+            <Picture
+              src={chapitre.photos[0].src}
+              formats={['avif', 'webp']} fallbackFormat="webp"
+              widths={PLEIN_ECRAN}
+              width={1920}
+              sizes="100vw"
+              alt={chapitre.photos[0].alt}
+              loading="lazy"
+              class="plate-photo"
+            />
+            <div class="plate-scrim" aria-hidden="true" />
+            <div class="wrap plate-content" data-reveal>
+              <p class="chapter-num">{chapitre.numero}</p>
+              <p class="kicker">{chapitre.titre}</p>
+              <p class="chapter-lead">{chapitre.lead}</p>
+              <p class="chapter-text">{chapitre.texte}</p>
+            </div>
+          </section>
+
+          {chapitre.photos.slice(1).map((photo) => (
+            <section class="plate">
+              <Picture
+                src={photo.src}
+                formats={['avif', 'webp']} fallbackFormat="webp"
+                widths={PLEIN_ECRAN}
+                width={1920}
+                sizes="100vw"
+                alt={photo.alt}
+                loading="lazy"
+                class="plate-photo"
+              />
+            </section>
+          ))}
+        </Fragment>
+      ))
+    }
+
+    <!-- ⑤ Entrepreneuriat : triptyque décalé -->
+    <section class="duo">
+      <div class="wrap duo-grid">
+        <div class="duo-photos">
+          {
+            triptyque.map((photo, index) => (
+              <div class={`duo-photo duo-photo--${index + 1}`} style={`--i: ${index}`} data-reveal>
+                <Picture
+                  src={photo.src}
+                  formats={['avif', 'webp']} fallbackFormat="webp"
+                  widths={[640, 1280]}
+                  width={1280}
+                  sizes="(max-width: 800px) 90vw, 32vw"
+                  alt={photo.alt}
+                  loading="lazy"
+                  class="duo-img"
+                />
+              </div>
+            ))
+          }
+        </div>
+        <div class="duo-text" data-reveal>
+          <p class="kicker">03 — Entrepreneuriat</p>
+          <p class="chapter-text">
+            Formation professionnelle et accompagnement de porteurs de projets : modèle économique,
+            recherche de financement, gouvernance.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑥ Bande chiffrée -->
+    <section class="figures">
+      <div class="wrap">
+        <ul class="figures-row">
+          {
+            chiffres.map((chiffre) => (
+              <li data-reveal>
+                <strong>{chiffre.valeur}</strong>
+                <span>{chiffre.label}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="figures-note">Chiffres cumulés, juillet 2026.</p>
+      </div>
+    </section>
+
+    <!-- ⑦ Coda -->
+    <footer class="coda">
+      <div class="strip" aria-label="Photographies de terrain">
+        <ul class="strip-track">
+          {
+            [0, 1].map((copie) =>
+              pellicule.map((photo) => (
+                <li aria-hidden={copie === 1 ? 'true' : undefined}>
+                  <Picture
+                    src={photo.src}
+                    formats={['avif', 'webp']} fallbackFormat="webp"
+                    widths={[480, 960]}
+                    width={960}
+                    sizes="(max-width: 640px) 45vw, 22vw"
+                    alt={copie === 1 ? '' : photo.alt}
+                    loading="lazy"
+                  />
+                </li>
+              ))
+            )
+          }
+        </ul>
+      </div>
+      <div class="wrap coda-content">
+        <p class="coda-title">Le site complet ouvre prochainement.</p>
+        <p class="coda-contact">
+          Une question ? <a href="mailto:info@partagelavie.org">info@partagelavie.org</a>
+        </p>
+        <p class="coda-legal">
+          Association reconnue d'utilité publique depuis 2006, régie par les art. 60ss du Code civil
+          suisse.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Repli pour les navigateurs sans animation-timeline (Firefox aujourd'hui) : même motif
+      // que src/layouts/BaseLayout.astro.
+      const revealElements = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduceMotion) {
+        revealElements.forEach((element) => element.classList.add('is-revealed'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+        revealElements.forEach((element) => observer.observe(element));
+      }
+    </script>
+
+    <style is:global>
+      /* La page d'attente est autonome : ni Header ni Footer du site. */
+      body.wip {
+        background: var(--color-paper);
+      }
+
+      .wip .wrap {
+        width: min(100% - 2.5rem, var(--container));
+        margin-inline: auto;
+      }
+
+      /* ── Barre de progression + badge ───────────────────────────────── */
+      .wip-progress {
+        position: fixed;
+        z-index: 20;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--color-accent);
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+      }
+
+      .wip-badge {
+        position: fixed;
+        z-index: 20;
+        top: 1.5rem;
+        left: 50%;
+        display: flex;
+        gap: 0.55rem;
+        align-items: center;
+        margin: 0;
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius-pill);
+        background: rgb(5 27 30 / 0.55);
+        color: white;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        backdrop-filter: blur(8px);
+        transform: translateX(-50%);
+      }
+
+      @media (max-width: 26rem) {
+        .wip-badge {
+          font-size: 0.62rem;
+          letter-spacing: 0.1em;
+        }
+      }
+
+      .wip-dot {
+        width: 0.45rem;
+        height: 0.45rem;
+        border-radius: 50%;
+        background: var(--color-accent);
+        animation: wip-pulse 2.4s ease-in-out infinite;
+      }
+
+      @keyframes wip-pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.25;
+        }
+      }
+
+      /* ── ① Ouverture ────────────────────────────────────────────────── */
+      .opening {
+        position: relative;
+        display: grid;
+        align-items: end;
+        min-height: 100svh;
+        overflow: hidden;
+        background: var(--color-water);
+        color: white;
+      }
+
+      .opening-photo,
+      .opening-photo img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .opening-scrim {
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        background: linear-gradient(180deg, rgb(5 27 30 / 0.42), rgb(5 27 30 / 0.86));
+      }
+
+      .opening-content {
+        position: relative;
+        z-index: 3;
+        padding-bottom: clamp(6rem, 14vw, 10rem);
+      }
+
+      .opening-title {
+        margin: 0 0 0.6rem;
+        font-size: clamp(4rem, 16vw, 11rem);
+        letter-spacing: -0.06em;
+        line-height: 0.92;
+        animation: wip-title 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      @keyframes wip-title {
+        from {
+          opacity: 0;
+          letter-spacing: 0.06em;
+        }
+        to {
+          opacity: 1;
+          letter-spacing: -0.06em;
+        }
+      }
+
+      .opening-lead {
+        max-width: 34rem;
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.2rem, 3.2vw, 2rem);
+        font-weight: 500;
+        line-height: 1.25;
+      }
+
+      .opening-meta {
+        max-width: 30rem;
+        margin: 1.6rem 0 0;
+        color: rgb(255 255 255 / 0.72);
+        font-size: 0.92rem;
+      }
+
+      .opening-hint {
+        position: absolute;
+        z-index: 3;
+        bottom: 2rem;
+        left: 50%;
+        margin: 0;
+        color: rgb(255 255 255 / 0.75);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        transform: translateX(-50%);
+      }
+
+      .opening-hint span::after {
+        display: block;
+        margin: 0.5rem auto 0;
+        content: '↓';
+        font-size: 0.9rem;
+        letter-spacing: 0;
+        animation: wip-bob 2.6s ease-in-out infinite;
+      }
+
+      @keyframes wip-bob {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(0.35rem);
+        }
+      }
+
+      /* ── ② Ce que nous faisons ──────────────────────────────────────── */
+      .intro {
+        padding: clamp(6rem, 16vw, 12rem) 0;
+        background: var(--color-sand);
+      }
+
+      .intro-text {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 4.4vw, 3rem);
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        line-height: 1.24;
+      }
+
+      .intro-text .line {
+        display: block;
+      }
+
+      .intro-domains {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.6rem;
+        margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+        color: var(--color-muted);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .intro-domains span + span::before {
+        margin-right: 1.6rem;
+        color: var(--color-border);
+        content: '—';
+      }
+
+      /* ── ③④ Chapitres : des plaques photographiques qui se suivent ──── */
+      .plate {
+        position: relative;
+        height: clamp(24rem, 68svh, 46rem);
+        overflow: hidden;
+        background: var(--color-water);
+        color: white;
+      }
+
+      /* La plaque d'ouverture d'un chapitre porte le titre : plus haute, texte en bas. */
+      .plate--titre {
+        display: grid;
+        align-items: end;
+        height: 100svh;
+      }
+
+      .plate-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .plate-scrim {
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        background: linear-gradient(180deg, rgb(5 27 30 / 0.34), rgb(5 27 30 / 0.88));
+      }
+
+      .plate-content {
+        position: relative;
+        z-index: 3;
+        padding: clamp(4rem, 10vw, 7rem) 0;
+      }
+
+      .chapter-num {
+        margin: 0 0 0.35rem;
+        color: var(--color-accent);
+        font-family: var(--font-display);
+        font-size: clamp(2.4rem, 7vw, 4.2rem);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.05em;
+        line-height: 1;
+      }
+
+      .kicker {
+        margin: 0 0 1rem;
+        color: var(--color-accent);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .chapter-lead {
+        max-width: 26rem;
+        margin: 0 0 1.1rem;
+        font-family: var(--font-display);
+        font-size: clamp(1.7rem, 5vw, 3.2rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+      }
+
+      .chapter-text {
+        max-width: 34rem;
+        margin: 0;
+        font-size: clamp(1rem, 1.9vw, 1.15rem);
+        line-height: 1.65;
+      }
+
+      /* ── ⑤ Triptyque ───────────────────────────────────────────────── */
+      .duo {
+        padding: clamp(5rem, 12vw, 9rem) 0;
+        background: var(--color-paper);
+      }
+
+      .duo-grid {
+        display: grid;
+        gap: clamp(2.5rem, 6vw, 4.5rem);
+      }
+
+      .duo-photos {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .duo-photo {
+        overflow: hidden;
+        border-radius: var(--radius-md);
+      }
+
+      .duo-img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .duo-photo--1 {
+        aspect-ratio: 3 / 4;
+      }
+
+      .duo-photo--2 {
+        align-self: end;
+        aspect-ratio: 1;
+      }
+
+      .duo-photo--3 {
+        grid-column: span 2;
+        aspect-ratio: 16 / 9;
+      }
+
+      .duo-text .kicker {
+        color: var(--color-accent-dark);
+      }
+
+      .duo-text .chapter-text {
+        color: var(--color-ink);
+      }
+
+      /* ── ⑥ Bande chiffrée ──────────────────────────────────────────── */
+      .figures {
+        padding: clamp(4rem, 9vw, 6.5rem) 0;
+        border-top: 1px solid var(--color-border);
+        border-bottom: 1px solid var(--color-border);
+        background: var(--color-paper);
+      }
+
+      .figures-row {
+        display: grid;
+        gap: 2rem;
+        margin: 0;
+        padding: 0;
+        grid-template-columns: repeat(2, 1fr);
+        list-style: none;
+      }
+
+      .figures-row li {
+        display: grid;
+        gap: 0.4rem;
+      }
+
+      .figures-row strong {
+        color: var(--color-ink);
+        font-family: var(--font-display);
+        font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+
+      .figures-row span {
+        color: var(--color-muted);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        line-height: 1.4;
+        text-transform: uppercase;
+      }
+
+      .figures-note {
+        margin: 2.5rem 0 0;
+        color: var(--color-muted);
+        font-size: 0.8rem;
+      }
+
+      /* ── ⑦ Coda ────────────────────────────────────────────────────── */
+      .coda {
+        padding: clamp(4rem, 9vw, 6rem) 0 3rem;
+        background: #082f33;
+        color: white;
+      }
+
+      .strip {
+        overflow: hidden;
+        margin-bottom: clamp(3.5rem, 8vw, 5.5rem);
+        mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+      }
+
+      .strip-track {
+        display: flex;
+        gap: 0.75rem;
+        width: max-content;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .strip-track li {
+        flex: 0 0 auto;
+        width: clamp(9rem, 22vw, 15rem);
+      }
+
+      /* `height: auto` est indispensable : <Picture> pose un attribut height sur l'img,
+         et sans cela `aspect-ratio` est ignoré (les vignettes deviennent des bandes hautes). */
+      .strip-track img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 2;
+        border-radius: var(--radius-sm);
+        object-fit: cover;
+      }
+
+      .coda-title {
+        margin: 0 0 1.4rem;
+        font-family: var(--font-display);
+        font-size: clamp(1.4rem, 3.6vw, 2.2rem);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .coda-contact {
+        margin: 0 0 3rem;
+        font-size: 1.05rem;
+      }
+
+      .coda-contact a {
+        color: var(--color-accent);
+        text-underline-offset: 0.25em;
+      }
+
+      .coda-legal {
+        max-width: 40rem;
+        margin: 0;
+        color: rgb(255 255 255 / 0.55);
+        font-size: 0.78rem;
+      }
+
+      /* ── Révélations (repli IntersectionObserver) ──────────────────── */
+      [data-reveal] {
+        opacity: 0;
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        transform: translateY(1.5rem);
+      }
+
+      [data-reveal].is-revealed {
+        opacity: 1;
+        transform: none;
+      }
+
+      .intro-text .line {
+        transition-delay: calc(var(--i) * 90ms);
+      }
+
+      .duo-photo {
+        transition-delay: calc(var(--i) * 120ms);
+      }
+
+      @media (min-width: 48rem) {
+        .figures-row {
+          grid-template-columns: repeat(4, 1fr);
+        }
+
+        .figures-row li + li {
+          padding-left: 2rem;
+          border-left: 1px solid var(--color-border);
+        }
+      }
+
+      @media (min-width: 62rem) {
+        .duo-grid {
+          align-items: center;
+          grid-template-columns: 1.15fr 0.85fr;
+        }
+
+        .duo-photos {
+          gap: 1.25rem;
+        }
+      }
+
+      /* ── Version animée : uniquement si le navigateur sait le faire ── */
+      @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+          /* NB : `animation-timeline` est toujours déclaré dans une règle SÉPARÉE, avec un
+             sélecteur différent. Réuni à la règle `animation`, le minifieur CSS les fond en
+             un raccourci `animation: linear both wip-fill scroll(root)` — or la timeline ne
+             fait pas partie du raccourci, la déclaration devient invalide et l'animation
+             disparaît silencieusement. */
+          .wip-progress {
+            animation: wip-fill linear both;
+          }
+
+          body .wip-progress {
+            animation-timeline: scroll(root block);
+          }
+
+          @keyframes wip-fill {
+            to {
+              transform: scaleX(1);
+            }
+          }
+
+          /* ── Parallaxe ────────────────────────────────────────────────
+             Seule animation des chapitres : l'image est un peu plus haute que
+             sa plaque et glisse doucement à l'intérieur pendant qu'on défile.
+             Rien n'apparaît, rien ne disparaît — les photos se suivent, la
+             profondeur vient du décalage entre le cadre et l'image. */
+          /* La timeline est NOMMÉE et portée par la plaque. `view()` posé directement sur
+             l'image ne marcherait pas : `.plate` a `overflow: hidden`, c'est donc elle le
+             conteneur de défilement le plus proche de l'image — la progression resterait
+             figée à 50 %. Nommée sur la plaque, elle se mesure bien dans la page. */
+          .plate {
+            view-timeline-name: --plaque;
+          }
+
+          .plate-photo {
+            top: -12%;
+            height: 124%;
+            animation: wip-parallaxe linear both;
+          }
+
+          .plate .plate-photo {
+            animation-timeline: --plaque;
+          }
+
+          @keyframes wip-parallaxe {
+            from {
+              transform: translateY(-9%);
+            }
+            to {
+              transform: translateY(9%);
+            }
+          }
+
+          /* Le voile de la carte-titre s'allège une fois le titre lu. */
+          .plate-scrim {
+            animation: wip-voile linear both;
+            animation-range: cover 35% cover 75%;
+          }
+
+          .plate .plate-scrim {
+            animation-timeline: --plaque;
+          }
+
+          @keyframes wip-voile {
+            from {
+              opacity: 1;
+            }
+            to {
+              opacity: 0.55;
+            }
+          }
+
+          .strip-track {
+            animation: wip-drift 70s linear infinite;
+          }
+
+          .strip:hover .strip-track {
+            animation-play-state: paused;
+          }
+
+          @keyframes wip-drift {
+            to {
+              transform: translateX(-50%);
+            }
+          }
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .wip-dot,
+        .opening-hint span::after,
+        .opening-title {
+          animation: none;
+        }
+
+        [data-reveal] {
+          opacity: 1;
+          transition: none;
+          transform: none;
+        }
+
+        .strip {
+          overflow-x: auto;
+          mask-image: none;
+        }
+      }
+    </style>
+  </body>
+</html>

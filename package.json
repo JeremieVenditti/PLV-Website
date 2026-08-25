@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:travaux": "astro build && node scripts/coming-soon.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },
