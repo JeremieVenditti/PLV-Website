@@ -5,14 +5,38 @@ import PhotoCard from '../components/PhotoCard.astro';
 import DonationBanner from '../components/DonationBanner.astro';
 import Photo from '../components/Photo.astro';
 import Stats from '../components/Stats.astro';
-import Testimonial from '../components/Testimonial.astro';
+import TestimonialCarousel from '../components/TestimonialCarousel.astro';
 
 // Chiffres cumulés confirmés par l'association (retours parents, juillet 2026).
 const homeStats = [
-  { value: 212, display: '212', label: "Puits d'eau potable réalisés" },
-  { value: 671, display: '671', label: 'Sanitaires construits' },
-  { value: 49685, display: "49'685", label: 'Personnes accompagnées' },
-  { value: 20, display: '20', label: 'Ans aux côtés des communautés' },
+  { value: 638, display: '638', label: "Puits d'eau potable réalisés" },
+  { value: 155, display: '155+', label: 'Enfants accompagnés chaque année' },
+  { value: 6000, display: '6 000+', label: "Heures d'activités éducatives par année" },
+  { value: 50, display: '50+', label: 'Activités économiques soutenues' },
+  { value: 50000, display: "50'000+", label: 'Personnes accompagnées' },
+];
+
+const homeTestimonials = [
+  {
+    title: "De l'eau potable à proximité",
+    quote: "Avant, nous devions parcourir de longues distances pour chercher de l'eau. C'était fatigant et cela prenait beaucoup de temps chaque jour. Depuis l'installation du puits dans notre village, près de notre maison, notre quotidien a changé. Nous avons de l'eau plus près de chez nous, davantage de temps pour notre famille et moins d'inquiétudes pour notre santé.",
+  },
+  {
+    title: 'Enfin des toilettes pour notre famille',
+    quote: "Pendant des années, nous n'avions pas de toilettes à la maison. Nous devions aller dehors, même la nuit ou lorsqu'il pleuvait. Aujourd'hui, nous avons des toilettes propres et privées. C'est un grand changement pour notre famille, particulièrement pour les femmes et les enfants. Nous nous sentons plus en sécurité et vivons dans de meilleures conditions.",
+  },
+  {
+    title: 'De petits gestes qui changent notre quotidien',
+    quote: "Grâce aux formations, nous avons appris pourquoi il est important de se laver les mains avec du savon, de conserver l'eau proprement et de prendre soin de l'hygiène de notre maison. Ce sont des gestes simples, mais nous comprenons mieux aujourd'hui comment protéger la santé de nos enfants. Nous partageons aussi ces connaissances avec notre famille.",
+  },
+  {
+    title: 'Apprendre à cultiver pour mieux vivre',
+    quote: "Nous avons appris à préparer du compost et à mieux utiliser les ressources disponibles autour de notre maison. Avant, nous ne connaissions pas ces techniques. Aujourd'hui, nous pouvons les mettre en pratique dans notre jardin. Notre souhait est de produire davantage de légumes pour nourrir notre famille et de devenir progressivement moins dépendants des achats au marché.",
+  },
+  {
+    title: 'Un avenir meilleur pour mes filles',
+    quote: "Lorsque j'ai découvert le centre parascolaire Roubroum de Siem Reap, je cherchais avant tout un endroit où mes filles pourraient apprendre et grandir. J'y ai trouvé bien davantage : des personnes qui nous ont soutenues dans les moments difficiles. Aujourd'hui, je travaille au centre et je peux mieux prendre soin de ma famille. Mon plus grand rêve est de voir mes filles poursuivre leurs études et construire leur avenir.",
+  },
 ];
 ---
 
@@ -24,7 +48,7 @@ const homeStats = [
   <Hero
     title="Partage la vie"
     tagline="Des actions concrètes."
-    text="Depuis près de vingt ans, Partage la Vie accompagne des communautés vulnérables avec des solutions simples, concrètes et durables : accès à l'eau potable, assainissement, hygiène, éducation, entrepreneuriat et développement communautaire. Notre objectif n'est pas seulement d'aider aujourd'hui, mais de permettre aux communautés de construire leur avenir sur le long terme."
+    text="Depuis près de 20 ans, Partage la Vie agit aux côtés des communautés vulnérables au Cambodge. Eau potable, assainissement, hygiène, éducation et développement communautaire : des solutions concrètes pour améliorer durablement les conditions de vie et favoriser l'autonomie."
     image="/assets/images/hero/accueil-hero.webp"
     imageAlt="Action de Partage la Vie auprès d’une communauté au Cambodge"
     ctaLabel="Faites une différence"
@@ -53,7 +77,7 @@ const homeStats = [
           href="/projets/education/"
         />
         <PhotoCard
-          title="L'autonomie par l'entrepreneuriat."
+          title="Entreprendre pour construire son avenir."
           text=""
           image="/assets/images/entrepreunariat/formation-des-jeunes.webp"
           alt="Formation professionnelle de jeunes au Cambodge"
@@ -77,13 +101,7 @@ const homeStats = [
 
   <section class="section">
     <div class="container" data-reveal>
-      <Testimonial
-        name="Sokha, 32 ans"
-        role="Phnom Srok"
-        quote="Avant de rejoindre l'atelier de soie, je travaillais uniquement dans les rizières, selon les saisons. Je n'avais aucun revenu pendant plusieurs mois de l'année. Grâce à la formation au tissage, j'ai appris un métier. Aujourd'hui, je peux vendre mes tissus et scolariser mes deux filles. Je suis fière de montrer qu'une femme peut aussi soutenir sa famille."
-        image="/assets/images/testimonials/sokha.webp"
-        alt="Portrait de Sokha"
-      />
+      <TestimonialCarousel items={homeTestimonials} />
     </div>
   </section>
 
@@ -91,7 +109,7 @@ const homeStats = [
     <div class="container section-heading">
       <p class="eyebrow">Faites une différence</p>
       <h2 class="cta-heading">Ensemble, construisons<br />un impact durable.</h2>
-      <p><em>(Votre don est déductible des impôts en Suisse.)</em></p>
+      <p><em>Reconnue d’utilité publique en Suisse, PLV vous permet de bénéficier de déductions fiscales sur vos dons, selon la législation en vigueur.</em></p>
     </div>
   </section>
   <DonationBanner />

@@ -12,11 +12,6 @@ interface Props {
 
 const { stats } = Astro.props;
 
-const getValueLength = (display: string) => {
-  const compactLength = display.replace(/\s+/g, '').length;
-  const separatorLength = display.length - compactLength;
-  return compactLength + separatorLength * 0.45;
-};
 ---
 
 <div class="stats" style={`--stat-count: ${stats.length}`}>
@@ -30,7 +25,6 @@ const getValueLength = (display: string) => {
           class="stat-value"
           data-target={stat.value}
           data-display={stat.display}
-          style={`--stat-value-length: ${getValueLength(stat.display)}`}
         >
           0
         </strong>
@@ -96,14 +90,10 @@ const getValueLength = (display: string) => {
     border-bottom: 0;
   }
 
-  /*
-   * Chaque chiffre garde sa propre taille (les petits nombres s'affichent plus grands),
-   * mais cette rangée aligne toujours le BAS du chiffre sur la même ligne : le label qui
-   * suit se retrouve donc toujours à la même hauteur, quelle que soit la taille du chiffre.
-   */
   .stat-value-row {
     display: flex;
     align-items: flex-end;
+    min-height: 5.75rem;
     min-width: 0;
     width: 100%;
   }
@@ -114,12 +104,7 @@ const getValueLength = (display: string) => {
     min-width: 0;
     color: var(--color-accent-dark);
     font-family: var(--font-display);
-    font-size: clamp(2.65rem, 8vw, 6.25rem);
-    font-size: clamp(
-      2.25rem,
-      calc(100cqw / var(--stat-value-length) * 1.45),
-      6.25rem
-    );
+    font-size: clamp(2.25rem, 4vw, 4.5rem);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0;
@@ -166,6 +151,14 @@ const getValueLength = (display: string) => {
 
     .stat:last-child {
       border-right: 0;
+    }
+
+    .stat {
+      padding-inline: 1.15rem;
+    }
+
+    .stat-value {
+      font-size: clamp(2.25rem, 3.25vw, 3.8rem);
     }
   }
 </style>

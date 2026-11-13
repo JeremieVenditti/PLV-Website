@@ -1,0 +1,235 @@
+---
+import Photo from './Photo.astro';
+
+interface TestimonialItem {
+  title: string;
+  quote: string;
+  image?: string;
+  alt?: string;
+}
+
+interface Props {
+  items: TestimonialItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="testimonial-carousel" data-testimonial-carousel aria-label="Témoignages de bénéficiaires">
+  <div class="testimonial-stage" aria-live="polite">
+    {items.map((item, index) => (
+      <article class:list={['testimonial-slide', index === 0 && 'is-active']} data-slide hidden={index !== 0}>
+        <div class="testimonial-photo">
+          <Photo
+            src={item.image ?? '/assets/images/testimonials/sokha.webp'}
+            alt={item.alt ?? 'Photo temporaire du témoignage'}
+            ratio="portrait"
+            radius="none"
+          />
+        </div>
+        <div class="testimonial-copy">
+          <p class="testimonial-label">Témoignage</p>
+          <h3>{item.title}</h3>
+          <blockquote>{item.quote}</blockquote>
+        </div>
+      </article>
+    ))}
+  </div>
+  <div class="testimonial-controls">
+    <button type="button" data-previous aria-label="Afficher le témoignage précédent">←</button>
+    <div class="testimonial-dots" aria-label="Choisir un témoignage">
+      {items.map((_, index) => (
+        <button
+          type="button"
+          class:list={['testimonial-dot', index === 0 && 'is-active']}
+          data-dot={index}
+          aria-label={`Afficher le témoignage ${index + 1}`}
+          aria-current={index === 0 ? 'true' : undefined}
+        />
+      ))}
+    </div>
+    <button type="button" data-next aria-label="Afficher le témoignage suivant">→</button>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-testimonial-carousel]').forEach((carousel) => {
+    const slides = [...carousel.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...carousel.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0;
+    let timer: number | undefined;
+
+    const show = (index: number) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        const active = slideIndex === current;
+        slide.hidden = !active;
+        slide.classList.toggle('is-active', active);
+      });
+      dots.forEach((dot, dotIndex) => {
+        const active = dotIndex === current;
+        dot.classList.toggle('is-active', active);
+        if (active) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    };
+
+    const stop = () => {
+      if (timer) window.clearInterval(timer);
+    };
+    const start = () => {
+      stop();
+      if (!reduceMotion) timer = window.setInterval(() => show(current + 1), 9000);
+    };
+
+    carousel.querySelector<HTMLButtonElement>('[data-previous]')?.addEventListener('click', () => {
+      show(current - 1);
+      start();
+    });
+    carousel.querySelector<HTMLButtonElement>('[data-next]')?.addEventListener('click', () => {
+      show(current + 1);
+      start();
+    });
+    dots.forEach((dot, index) => dot.addEventListener('click', () => {
+      show(index);
+      start();
+    }));
+    carousel.addEventListener('mouseenter', stop);
+    carousel.addEventListener('mouseleave', start);
+    carousel.addEventListener('focusin', stop);
+    carousel.addEventListener('focusout', start);
+    start();
+  });
+</script>
+
+<style>
+  .testimonial-carousel {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .testimonial-stage {
+    display: grid;
+    min-height: clamp(34rem, 56vw, 42rem);
+  }
+
+  .testimonial-slide {
+    min-height: inherit;
+  }
+
+  .testimonial-slide[hidden] {
+    display: none;
+  }
+
+  .testimonial-photo {
+    min-height: 24rem;
+  }
+
+  .testimonial-photo :global(.photo) {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .testimonial-photo :global(img) {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .testimonial-copy {
+    align-self: center;
+    padding: clamp(2rem, 6vw, 4.5rem);
+  }
+
+  .testimonial-label {
+    margin: 0 0 0.75rem;
+    color: var(--color-accent-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  }
+
+  blockquote {
+    margin: 0;
+    padding-left: 1.35rem;
+    border-left: 3px solid var(--color-accent);
+    color: var(--color-muted);
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    font-style: italic;
+    line-height: 1.75;
+  }
+
+  .testimonial-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 0 1.5rem 1.75rem;
+  }
+
+  .testimonial-controls button {
+    border: 0;
+    background: transparent;
+    color: var(--color-water);
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .testimonial-controls > button {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    font-size: 1.2rem;
+  }
+
+  .testimonial-controls button:hover,
+  .testimonial-controls button:focus-visible {
+    border-color: var(--color-accent);
+    color: var(--color-accent-dark);
+  }
+
+  .testimonial-dots {
+    display: flex;
+    gap: 0.55rem;
+  }
+
+  .testimonial-dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--color-border) !important;
+  }
+
+  .testimonial-dot.is-active {
+    background: var(--color-accent) !important;
+  }
+
+  @media (min-width: 52rem) {
+    .testimonial-slide {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+
+    .testimonial-slide.is-active {
+      display: grid;
+    }
+
+    .testimonial-photo,
+    .testimonial-photo :global(.photo) {
+      height: 100%;
+      min-height: 34rem;
+      aspect-ratio: auto;
+    }
+  }
+</style>
