@@ -17,9 +17,10 @@ interface Props {
   data: EtapesData;
   titre?: string;
   intro?: string;
+  pdfHref?: string;
 }
 
-const { data, titre = data.title, intro = data.subtitle } = Astro.props;
+const { data, titre = data.title, intro = data.subtitle, pdfHref } = Astro.props;
 const phases = [...data.phases].sort((a, b) => a.number - b.number);
 const total = phases.length;
 const pad = (value: number) => String(value).padStart(2, '0');
@@ -32,6 +33,7 @@ const pad = (value: number) => String(value).padStart(2, '0');
     <p class="eyebrow">Le parcours complet</p>
     <h2 id="timeline-title">{titre}</h2>
     {intro && <p class="lead">{intro}</p>}
+    {pdfHref && <a class="button button--outline" href={pdfHref}>Consulter le parcours (PDF)</a>}
 
     <div class="timeline__meta">
       <span><strong>{total}</strong> étapes</span>
@@ -215,6 +217,14 @@ const pad = (value: number) => String(value).padStart(2, '0');
     max-width: 42rem;
     margin-bottom: 0;
     color: var(--dim);
+  }
+
+  .timeline__intro .button {
+    margin-top: 1.4rem;
+  }
+
+  .timeline__intro .button:hover {
+    color: var(--color-ink);
   }
 
   .timeline__meta {

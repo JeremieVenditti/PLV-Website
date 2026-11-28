@@ -3,12 +3,9 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Hero from '../../../components/Hero.astro';
 import Stats from '../../../components/Stats.astro';
 import Tabs from '../../../components/Tabs.astro';
-import PhotoCard from '../../../components/PhotoCard.astro';
 import Photo from '../../../components/Photo.astro';
-import Gallery from '../../../components/Gallery.astro';
 import DonationBanner from '../../../components/DonationBanner.astro';
 import EtapesProgramme from '../../../components/EtapesProgramme.astro';
-import { washGallery } from '../../../data/images';
 import etapesProgramme from '../../../data/etapes-programme.json';
 
 // Objectifs 2026-2028 confirmés par l'association (retours parents, juillet 2026).
@@ -20,35 +17,54 @@ const stats = [
   { value: 25000, display: '25 000 +', label: 'Vies impactées' },
 ];
 
+const sponsorHref = '/faire-un-don/spot-wash/';
+const cyclePdf = '/assets/documents/parcours-spot-wash.pdf';
+
 const tabs = [
   {
     label: 'Eau potable',
-    lead: "L'accès à l'eau potable est le premier pas vers une vie en meilleure santé.",
-    text: "Chaque forage permet à des centaines de personnes de disposer d'une eau propre, à proximité de leur habitation. Les maladies diminuent, les enfants peuvent aller à l'école et les familles consacrent davantage de temps à leur travail et à leur développement. Nous réalisons des forages de puits profonds en collaboration avec les communautés locales afin d'offrir un accès durable à une eau potable de qualité.",
+    lead: "L'accès à une eau potable et sûre est essentiel à la santé et à la dignité des familles.",
+    text: [
+      "Au Cambodge, de nombreuses familles doivent encore parcourir de longues distances pour s'approvisionner en eau. Grâce au forage de puits profonds, nous rapprochons cette ressource essentielle des habitations. L'eau est analysée et, si nécessaire, traitée à l'aide de systèmes de filtration adaptés.",
+      'Chaque année, en collaboration avec les communautés locales, nous aidons des milliers de personnes à réduire les risques de maladies, à alléger leur quotidien et à améliorer durablement leurs conditions de vie.',
+    ],
     href: '/projets/wash-project/water/',
-    linkLabel: 'Découvrir notre action →',
   },
   {
     label: 'Assainissement',
-    lead: 'Des toilettes sûres protègent la santé, la dignité et l’environnement.',
-    text: "Sans installations sanitaires adaptées, les maladies se propagent rapidement et contaminent les sources d'eau. La construction de toilettes familiales réduit ces risques tout en améliorant durablement les conditions de vie. Nous accompagnons les familles dans la construction de toilettes adaptées, simples à entretenir et conçues pour améliorer durablement leurs conditions de vie. Nous soutenons également les écoles, les centres de santé et les prisons dans le développement d'infrastructures sanitaires adaptées à leurs besoins.",
+    lead: "Des toilettes sûres protègent la santé, la dignité et l'environnement.",
+    text: [
+      "Sans installations sanitaires adaptées, les risques de contamination de l'eau et de propagation des maladies augmentent. En collaboration avec les communautés locales, nous accompagnons les familles dans la construction de toilettes et d'espaces de douche sûrs, durables et faciles à entretenir.",
+      'Grâce à leur participation active, les familles deviennent actrices de leur propre développement. Nous intervenons également auprès des écoles, des centres de santé et des prisons pour améliorer les conditions sanitaires et préserver la dignité de chacun.',
+    ],
     href: '/projets/wash-project/assainissement/',
-    linkLabel: 'Découvrir notre action →',
   },
   {
     label: 'Hygiène',
     lead: 'Quelques gestes simples peuvent sauver des vies.',
-    text: "Une bonne hygiène est l'un des moyens les plus efficaces de prévenir les maladies. Nos formations abordent l'hygiène des mains, de l'eau, des aliments, de la maison, des bébés, l'hygiène menstruelle et bien d'autres thèmes essentiels pour protéger durablement la santé des familles. Nous intervenons dans les villages, les écoles, les centres de santé et les prisons afin de transmettre des pratiques simples, adaptées au contexte local et faciles à mettre en œuvre au quotidien.",
+    text: [
+      "Une bonne hygiène est essentielle pour prévenir les maladies et protéger la santé des familles. Nos formations abordent des sujets concrets : lavage des mains, hygiène de l'eau, des aliments et de la maison, soins aux bébés, hygiène féminine, etc.",
+      "Dans les villages, les écoles, les centres de santé et les prisons, nous transmettons des gestes simples et des connaissances adaptés aux réalités locales. Notre objectif est d'aider chacun à adopter durablement de bonnes pratiques pour préserver sa santé et celle de sa famille.",
+    ],
     href: '/projets/wash-project/hygiene/',
-    linkLabel: 'Découvrir notre action →',
   },
   {
     label: 'Agriculture familiale',
-    lead: "L'agriculture familiale renforce l'autonomie et améliore durablement les conditions de vie.",
-    text: "En développant des techniques simples, adaptées au contexte local, les familles diversifient leur alimentation, améliorent leurs récoltes et augmentent progressivement leurs revenus. Nous accompagnons les familles vers une agriculture plus productive et durable, afin qu'elles puissent construire leur avenir avec davantage d'autonomie.",
+    lead: "Cultiver sa nourriture, c'est aussi cultiver son autonomie.",
+    text: [
+      'Grâce à des formations pratiques et à un accompagnement adapté aux réalités locales, nous aidons les familles à développer leurs propres cultures et à améliorer leurs techniques agricoles.',
+      'En produisant une partie de leur alimentation, elles peuvent diversifier leurs repas, renforcer leur sécurité alimentaire et, lorsque les récoltes le permettent, générer des revenus complémentaires. Notre objectif : leur donner les moyens de construire un avenir plus autonome et durable.',
+    ],
     href: '/projets/wash-project/agriculture/',
-    linkLabel: 'Découvrir notre action →',
   },
+].map((tab) => ({ ...tab, linkLabel: 'Découvrir notre action' }));
+
+const spotIncludes = [
+  "Le forage d'un puits profond, équipé d'une pompe adaptée, pour un accès durable à l'eau.",
+  "Un filtre à eau pour chaque famille, afin de rendre l'eau potable à domicile.",
+  '5 toilettes avec espace de douche sécurisé.',
+  "Des formations à l'hygiène et des kits d'hygiène pour chaque famille.",
+  'Un accompagnement et un suivi sur la durée par notre équipe locale.',
 ];
 ---
 
@@ -103,14 +119,17 @@ const tabs = [
   <section class="spotwash-sponsor" aria-labelledby="spotwash-title">
     <div class="container spotwash-sponsor-inner">
       <div class="spotwash-copy">
-        <p class="spotwash-badge">★ Un projet à fort impact — idéal à financer en équipe</p>
         <h2 id="spotwash-title">Financez un Spot WASH</h2>
-        <p class="spotwash-equation"><strong>1'500 $</strong><span>=</span><strong>5 familles</strong></p>
-        <p class="lead">Un seul don installe l'eau, l'assainissement et l'accompagnement qui changent le quotidien d'un petit groupe de familles.</p>
-        <div class="spotwash-actions">
-          <a class="button" href="/faire-un-don/">Parrainer un Spot WASH</a>
-          <p>100 % de votre don va directement au projet et il est doublé par nos partenaires.</p>
-          <p>Une entreprise, une classe, un club sportif ou un groupe d'amis peut aussi se réunir pour financer un Spot WASH ensemble : c'est un projet fédérateur, concret, et facile à raconter à votre entourage ou à vos collègues. <a class="text-link" href="/comment-aider/#devenir-partenaire">Devenir partenaire</a></p>
+        <p class="spotwash-amount"><strong>1'500 USD</strong> pour transformer durablement la vie d'au moins 5 familles… et souvent bien plus&nbsp;!</p>
+        <div class="spotwash-intro">
+          <p class="spotwash-promise">Votre don est doublé, votre impact aussi.</p>
+          <p>Grâce au soutien de nos partenaires, votre don permet à des familles au Cambodge d'accéder à l'eau potable, à des installations sanitaires et à une formation à l'hygiène. Des changements essentiels pour leur santé, leur dignité et leur avenir.</p>
+          <a class="button" href={sponsorHref}>Parrainer un Spot WASH</a>
+        </div>
+        <div class="spotwash-partners">
+          <p>Un projet concret, réalisé par notre équipe locale, pour améliorer durablement la vie des familles, aujourd'hui et pour les générations futures.</p>
+          <p><strong>Entreprises, écoles, associations, églises ou groupes d'amis :</strong> unissez vos forces pour offrir ensemble un avenir meilleur à plusieurs familles.</p>
+          <a class="text-link" href={`${sponsorHref}?type=partenaire`}>Devenir partenaire</a>
         </div>
       </div>
 
@@ -125,65 +144,44 @@ const tabs = [
         />
 
         <div class="spotwash-details">
-          <p><strong>Votre contribution inclut :</strong></p>
-          <ul class="spotwash-list">
-            <li><span>01</span>1 puits avec pompe manuelle et électrique</li>
-            <li><span>02</span>5 filtres à eau</li>
-            <li><span>03</span>5 toilettes avec douche sécurisée</li>
-            <li><span>04</span>Sensibilisation à l'hygiène et kits pour chaque famille</li>
-            <li><span>05</span>Suivi personnalisé par notre équipe locale</li>
-          </ul>
-          <p class="spotwash-cycle-note">
-            <strong>Cycle :</strong> voir le déroulé complet ci-dessous ↓
-          </p>
+          <h3>Concrètement, votre don permet :</h3>
+          <ol class="spotwash-list" role="list">
+            {spotIncludes.map((item, index) => (
+              <li><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span>{item}</span></li>
+            ))}
+          </ol>
+          <div class="spotwash-cycle-note">
+            <strong>Comment ça marche ?</strong>
+            <a class="text-link" href={cyclePdf}>Découvrez les étapes de réalisation d'un Spot WASH (PDF)</a>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--sand">
-    <div class="container">
-      <div class="section-heading"><p class="eyebrow">Déroulé</p><h2>Étapes du programme</h2></div>
-      <div class="cards-grid cards-grid--three">
-        <article class="text-card">
-          <h3>1. Lancement &amp; travaux</h3>
-          <p class="article-meta">6 à 9 mois</p>
-          <p>Identification du village avec les communautés locales, puis forage du puits et construction des installations sanitaires.</p>
-        </article>
-        <article class="text-card">
-          <h3>2. Finitions &amp; formation</h3>
-          <p class="article-meta">Jusqu'à 12 mois</p>
-          <p>Remise des installations aux familles et sessions de formation à l'hygiène et à l'entretien du matériel.</p>
-        </article>
-        <article class="text-card">
-          <h3>3. Suivi &amp; rapport final</h3>
-          <p class="article-meta">Entre 12 et 15 mois</p>
-          <p>Suivi personnalisé par notre équipe locale, avec un bilan transmis aux donateurs du Spot WASH.</p>
-        </article>
       </div>
     </div>
   </section>
 
   <EtapesProgramme
     data={etapesProgramme}
-    titre="Le parcours en 24 étapes"
-    intro="De la première rencontre avec les autorités du village jusqu'au contrôle annuel des comptes : le déroulé complet d'un projet WASH, étape par étape."
+    titre="24 étapes pour un impact durable"
+    intro="De la première rencontre avec les autorités du village jusqu'au suivi des familles et à l'entretien des installations, découvrez comment chaque Spot WASH prend vie, étape par étape."
+    pdfHref={cyclePdf}
   />
-  <DonationBanner />
 
   <section class="section">
     <div class="container two-column">
       <div>
-        <p class="eyebrow">ODD no 6</p>
-        <h2>Notre approche</h2>
+        <p class="eyebrow">Objectif de développement durable n° 6</p>
+        <h2>Notre engagement</h2>
       </div>
-      <p class="lead">Notre projet WASH, urgence eau potable s'intègre totalement dans la vision du gouvernement cambodgien, afin d'atteindre les objectifs de l'ODD no 6 pour 2030. Les villages éloignés et ruraux où nous travaillons ne sont pas déservis par le service public en eau potable.</p>
-    </div>
-    <!-- TODO CONTENT: remplacer le libellé PDF UNICEF par son URL exacte, absente du squelette. -->
-    <div class="container cards-grid cards-grid--three" style="margin-top: 3rem">
-      {[1, 2, 3, 4, 5, 6].map((number) => (
-        <Photo src={`/assets/images/wash/odd-${number}.webp`} alt={`Logo Objectif de développement durable ${number}`} ratio="square" />
-      ))}
+      <div class="prose">
+        <p>L'accès à l'eau potable et à l'assainissement est un droit essentiel. Notre programme WASH contribue à l'Objectif de développement durable n° 6 des Nations unies, qui vise à garantir l'accès à l'eau et à l'assainissement pour tous d'ici 2030.</p>
+        <p>En collaboration avec les communautés locales et dans le respect des priorités nationales du Cambodge, nous intervenons dans des villages ruraux encore privés d'un accès fiable à l'eau potable et à des installations sanitaires adaptées.</p>
+        <div class="odd-logos">
+          <img src="/assets/images/wash/odd-logo.webp" alt="Roue des Objectifs de développement durable" width="85" height="85" loading="lazy" />
+          <img src="/assets/images/wash/odd-6.webp" alt="Objectif 6 : Eau propre et assainissement" width="85" height="85" loading="lazy" />
+        </div>
+        <p class="odd-note"><a href="https://www.un.org/sustainabledevelopment/fr/">Les Objectifs de développement durable des Nations unies</a></p>
+        <p class="odd-note">Les Nations unies n’ont pas approuvé le contenu de cette publication. Celui-ci ne reflète pas les vues de l’ONU, de ses responsables ou de ses États membres.</p>
+      </div>
     </div>
   </section>
 
@@ -191,19 +189,23 @@ const tabs = [
     <div class="container">
       <div class="section-heading"><p class="eyebrow">Solutions concrètes</p><h2>Nos Réalisations</h2></div>
       <div class="cards-grid cards-grid--three">
-        <PhotoCard title="Forage manuel jusqu'a 30 mètres" text="Idéal pour une famille, lorsque de l'eau est disponible près de la surface." image="/assets/images/wash/forage-manuel.webp" alt="Forage manuel d’un puits" />
-        <PhotoCard title="Forage hydraulique jusqu'a 150 mètres" text="Pour 5 familles en moyenne. Lorsque l'eau se trouve plus loin sous la surface." image="/assets/images/wash/forage-hydraulique.webp" alt="Forage hydraulique profond" />
-        <PhotoCard title="Récupération de l'eau de pluie" text="De grands réservoirs collectent et stockent l'eau de pluie qui coule des toits. Il s'agit d'une solution courante." image="/assets/images/wash/recuperation-eau-de-pluie.webp" alt="Réservoir de récupération d’eau de pluie" />
+        <article class="text-card">
+          <h3>Forage manuel jusqu’à 30 mètres</h3>
+          <p>Idéal pour une famille, lorsque de l'eau est disponible près de la surface.</p>
+        </article>
+        <article class="text-card">
+          <h3>Forage hydraulique jusqu’à 150 mètres</h3>
+          <p>Pour 5 familles en moyenne. Lorsque l'eau se trouve plus loin sous la surface.</p>
+        </article>
+        <article class="text-card">
+          <h3>Récupération de l'eau de pluie</h3>
+          <p>De grands réservoirs collectent et stockent l'eau de pluie qui coule des toits. Il s'agit d'une solution courante.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-heading"><p class="eyebrow">En images</p><h2>Sur le terrain</h2></div>
-      <Gallery images={washGallery} variant="carousel" />
-    </div>
-  </section>
+  <DonationBanner />
 </BaseLayout>
 
 <style>
@@ -237,64 +239,40 @@ const tabs = [
   }
 
   .spotwash-copy {
-    max-width: 36rem;
-  }
-
-  .spotwash-badge {
-    display: inline-block;
-    margin-bottom: 1rem;
-    padding: 0.35rem 0.85rem;
-    border: 1px solid rgb(255 224 167 / 0.5);
-    border-radius: var(--radius-pill);
-    color: #ffe0a7;
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    max-width: 40rem;
   }
 
   .spotwash-copy h2 {
     margin-bottom: 1.2rem;
-    font-size: clamp(3rem, 8vw, 6.4rem);
+    font-size: clamp(3rem, 7vw, 6.4rem);
     letter-spacing: -0.045em;
+    text-wrap: balance;
   }
 
-  .spotwash-equation {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.35rem 0.8rem;
-    margin-bottom: 1.5rem;
+  .spotwash-amount {
+    margin-bottom: 1.75rem;
     color: #ffe0a7;
-    font-family: var(--font-display);
-    font-size: clamp(1.65rem, 4vw, 3.2rem);
+    font-size: clamp(1.35rem, 2.5vw, 2rem);
     font-weight: 600;
-    letter-spacing: 0;
-    line-height: 0.95;
+    line-height: 1.25;
   }
 
-  .spotwash-equation span {
-    color: rgb(255 255 255 / 0.64);
+  .spotwash-promise {
+    margin-bottom: 0.6rem;
+    color: var(--color-white);
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    font-weight: 700;
+    line-height: 1.3;
   }
 
-  .spotwash-copy .lead {
-    max-width: 34rem;
-    margin-bottom: 0;
-    color: rgb(255 255 255 / 0.88);
+  .spotwash-partners {
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.3);
   }
 
-  .spotwash-actions {
-    display: grid;
-    gap: 1rem;
-    justify-items: start;
-    margin-top: 2rem;
-  }
-
-  .spotwash-actions p {
-    max-width: 29rem;
-    margin: 0;
-    color: rgb(255 255 255 / 0.78);
-    font-size: 0.98rem;
-    line-height: 1.55;
+  .spotwash-partners .text-link {
+    color: #ffe0a7;
   }
 
   .spotwash-panel {
@@ -326,10 +304,9 @@ const tabs = [
     background: var(--color-white);
   }
 
-  .spotwash-details p {
+  .spotwash-details h3 {
     margin-bottom: 1rem;
-    font-family: var(--font-display);
-    font-size: 1.15rem;
+    font-size: 1.25rem;
   }
 
   .spotwash-list {
@@ -342,14 +319,14 @@ const tabs = [
 
   .spotwash-list li {
     display: grid;
-    grid-template-columns: 2.6rem minmax(0, 1fr);
+    grid-template-columns: 1.7rem minmax(0, 1fr);
     gap: 0.8rem;
     align-items: baseline;
     color: var(--color-muted);
     line-height: 1.45;
   }
 
-  .spotwash-list span {
+  .spotwash-list span[aria-hidden] {
     display: block;
     color: var(--color-accent-dark);
     font-family: var(--font-display);
@@ -374,26 +351,33 @@ const tabs = [
     font-weight: 600;
   }
 
-  @media (max-width: 47.98rem) {
-    .spotwash-copy h2 {
-      font-size: clamp(3.1rem, 16vw, 4.4rem);
-    }
-
-    .spotwash-equation {
-      font-size: clamp(1.7rem, 8vw, 2.35rem);
-    }
+  .spotwash-cycle-note .text-link::after {
+    content: none;
   }
 
-  @media (min-width: 64rem) {
-    .spotwash-sponsor-inner {
-      grid-template-columns: minmax(0, 0.9fr) minmax(28rem, 1.1fr);
-      align-items: start;
-    }
+  .odd-logos {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+  }
 
-    .spotwash-copy {
-      position: sticky;
-      top: 7rem;
-      margin-top: -2.4rem;
+  .odd-note {
+    margin-block: 0.7rem 0;
+    color: var(--color-muted);
+    font-size: 0.82rem;
+  }
+
+  @media (min-width: 62rem) {
+    .spotwash-sponsor-inner {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      align-items: start;
     }
   }
 </style>

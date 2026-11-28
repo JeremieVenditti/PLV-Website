@@ -16,6 +16,7 @@ const routes = [
   '/a-propos/',
   '/comment-aider/',
   '/faire-un-don/',
+  '/faire-un-don/spot-wash/',
 ];
 
 export const GET: APIRoute = ({ site }) => {

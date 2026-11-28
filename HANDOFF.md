@@ -121,7 +121,15 @@ Les cadres gris disparaissent automatiquement dès qu’un fichier est ajouté a
 - Fournir les liens sociaux officiels et remplacer le lien Telegram temporaire.
 - Décider si la catégorie Humour vide reste publiée et fournir 2 à 3 nouveaux articles pour le blog.
 - Fournir le lien ou QR code marchand Twint, les montants suggérés et la décision sur le reçu
-  automatique.
+  automatique pour la page de don général.
+- Le parrainage d’un Spot WASH (1'500 CHF) utilise les coordonnées PostFinance publiées par
+  l’association. Définir `SPOT_WASH_CARD_URL`, `SPOT_WASH_PAYPAL_URL` et
+  `SPOT_WASH_TWINT_URL` à la compilation avec les liens marchands officiels pour ce montant.
+  Chaque option sans lien préremplit une demande dans le formulaire de parrainage, qui ouvre
+  la messagerie du donateur.
+- Le guide `public/assets/documents/parcours-spot-wash.pdf` reprend les 24 étapes de
+  `src/data/etapes-programme.json` et les photos du rapport annuel 2025 de Partage la Vie.
+  Mettre les deux à jour ensemble si le parcours évolue.
 - Connecter le formulaire partagé à un service d’envoi sécurisé et fixer les règles de consentement
   et de conservation.
 - Fournir l’URL exacte du PDF UNICEF cité sur WASH et, si souhaité, la vidéo précise à intégrer sur
@@ -137,11 +145,10 @@ d'écran annotées du document de retours, pas de nouvelles photos exploitables 
 
 - Nouvelle photo du puits pour la carte « Nos Projets » de l'accueil (image `03-photo-puits-nouvelle.png`
   fournie est une capture d'écran annotée, pas un fichier photo utilisable).
-- Logos ODD (Objectifs de développement durable, 1 à 6) pour la section « Notre approche » de la page
-  Eau & Santé — logos officiels disponibles sur le site des Nations Unies, à télécharger et
-  optimiser en `.webp`.
-- Photos et explications réelles pour « Nos Réalisations » (Eau & Santé) et la galerie « Sur le
-  terrain » (WASH, Éducation, Entrepreunariat) — toujours en attente de vrai matériel photo.
+- Photos de terrain pour « Nos Réalisations » (Eau & Santé) et les galeries Éducation et
+  Entrepreneuriat. Pour la page Eau potable, remplacer les photos d’illustration si des
+  visuels vérifiés de l’utilisation de l’eau dans une école et d’une rencontre avec les
+  autorités locales deviennent disponibles.
 - Vidéo du Centre Roubroum (à intégrer sur la page Éducation, juste après « Notre action ») et
   vidéo du témoignage de Soan (section « L'histoire de Soan ») — emplacements prêts dans le code
   avec un encart TODO, en attente du fichier ou du lien.
@@ -153,10 +160,6 @@ d'écran annotées du document de retours, pas de nouvelles photos exploitables 
 - Page ou section dédiée listant les entreprises/groupes ayant financé un Spot WASH (mentionnée par
   les parents comme piste marketing) — non créée faute de données réelles ; la page Comment aider et
   la page Eau & Santé encouragent déjà explicitement les entreprises/groupes à financer un Spot WASH.
-- Texte final pour « Financez un Spot WASH » : le document de retours indique que cette section doit
-  être « refaite complètement » mais le paragraphe de remplacement n'a pas été rédigé dans le
-  document fourni (indiqué comme incomplet). Une version enrichie (badge, appel aux entreprises/
-  groupes, lien vers le partenariat) a été ajoutée par défaut ; à valider avec l'association.
 - Mention de protection des données ajoutée au footer avec un texte générique par défaut ; à faire
   valider par l'association (ou un⋅e juriste) avant mise en ligne, une vraie politique de
   confidentialité pouvant être nécessaire selon le volume de données collectées.

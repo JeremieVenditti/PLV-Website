@@ -2,14 +2,72 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Hero from '../../../components/Hero.astro';
 import Stats from '../../../components/Stats.astro';
-import PhotoCard from '../../../components/PhotoCard.astro';
 import Photo from '../../../components/Photo.astro';
 
+const washImage = '/assets/images/wash';
+const survey = 'Enquête socio-économique du Cambodge, 2023';
 const stats = [
-  { value: 60, display: '60 s', label: "Un enfant meurt de maladies évitables liées à l'eau insalubre." },
-  { value: 2.6, display: '2.6 M', label: "On estime qu'environ 2,6 millions de personnes meurent chaque année de maladies liées à l'eau insalubre." },
-  { value: 43, display: '43 %', label: 'De ces décès concernent des enfants de moins de 5 ans.' },
-  { value: 16000, display: '16 000', label: "L'accès à l'eau potable et à des installations sanitaires de base pourrait sauver environ 16 000 vies chaque semaine dans le monde." },
+  {
+    value: 20,
+    display: '20 %',
+    label: "de la population rurale utilise un service d'eau potable géré en toute sécurité.",
+    source: 'OMS/UNICEF, estimation 2024',
+  },
+  {
+    value: 8.3,
+    display: '8,3 %',
+    label: "des ménages ruraux utilisent les eaux de surface comme source d'eau.",
+    source: survey,
+  },
+  {
+    value: 85,
+    display: '85 %',
+    label: "des ménages ruraux disposent au moins d'un service d'eau de base, sans garantie systématique de potabilité.",
+    source: survey,
+  },
+];
+
+const solutions = [
+  {
+    title: 'Forage de puits profonds',
+    text: "Depuis plus de 10 ans, notre équipe spécialisée réalise des forages adaptés aux conditions géologiques pour atteindre les nappes souterraines et offrir aux communautés un accès durable à l'eau.",
+  },
+  {
+    title: 'Pompes et équipements',
+    text: "Nous installons des pompes manuelles, électriques ou solaires, adaptées aux besoins des communautés et aux conditions locales, ainsi que les équipements nécessaires pour faciliter l'accès à l'eau et assurer la durabilité des installations.",
+  },
+  {
+    title: "Analyse et filtration de l'eau",
+    text: "Nous analysons la qualité de l'eau et installons des systèmes de filtration et de purification adaptés, des filtres familiaux aux installations de grande capacité, pour permettre une consommation en toute sécurité.",
+  },
+  {
+    title: 'Réhabilitation et entretien',
+    text: "Nous réparons et améliorons les puits et installations existants afin de prolonger leur durée de vie. Nous encourageons également les communautés à participer à leur entretien pour préserver durablement l'accès à l'eau.",
+  },
+];
+
+const impact = [
+  {
+    figure: '212',
+    title: 'puits réalisés',
+    text: "Des points d'eau créés pour répondre aux besoins des communautés et faciliter durablement leur accès à l'eau.",
+    image: 'puits-communautaire.webp',
+    alt: 'Une femme actionne une pompe manuelle dans un village cambodgien',
+  },
+  {
+    figure: "Près de 50'000",
+    title: 'personnes bénéficiaires',
+    text: "Un impact cumulé à travers l'ensemble de nos actions dans les domaines de l'eau, de l'assainissement et de l'hygiène au Cambodge.",
+    image: 'formation-hygiene-plv.webp',
+    alt: 'Une formatrice présente une affiche sur le lavage des mains',
+  },
+  {
+    figure: 'Plus de 10 ans',
+    title: "d'expertise en forage",
+    text: "Une équipe locale spécialisée, dotée de son propre matériel et d'une solide expérience des conditions géologiques cambodgiennes.",
+    image: 'equipe-forage.webp',
+    alt: 'L’équipe de Partage la Vie travaille avec sa foreuse sur le terrain',
+  },
 ];
 ---
 
@@ -18,45 +76,236 @@ const stats = [
   description="Le projet WASH de Partage la Vie apporte une eau potable durable aux villages ruraux du Cambodge."
   image="/assets/images/hero/eau-potable-hero.webp"
 >
-  <Hero title="Eau potable" tagline="Une source propre change tout." image="/assets/images/hero/eau-potable-hero.webp" imageAlt="Famille accédant à une source d’eau potable" ctaLabel="Faire un don" />
+  <Hero
+    title="Eau potable"
+    tagline="Une source d’eau potable sauve des vies !"
+    image="/assets/images/hero/eau-potable-hero.webp"
+    imageAlt="Des enfants se lavent les mains à un point d’eau"
+    ctaLabel="Faire un don"
+  />
 
   <section class="section">
-    <div class="narrow">
+    <div class="container two-column water-split">
       <h2>La situation</h2>
-      <p class="lead">Avoir accès à de l'eau potable est vital. Bien qu'elle ne soit pas la seule chose nécessaire pour sortir de l'extrême pauvreté, c'est la première étape – et l'objectif principal de notre projet WASH – Urgence Eau Potable. Mais au Cambodge, dans les zones rurales où nous intervenons, la crise est bien réelle. Les villages ne sont pas connectés au réseau public, et les sources d'eau disponibles (étangs, rivières…) sont souvent contaminées et dangereuses.</p>
-    </div>
-  </section>
-
-  <section class="section section--sand">
-    <div class="container"><Stats stats={stats} /></div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-heading"><p class="eyebrow">Impact</p><h2>Nos solutions</h2></div>
-      <div class="cards-grid cards-grid--four">
-        <PhotoCard title="Santé publique" text="L'eau potable réduit drastiquement les infections, la déshydratation et la malnutrition, notamment chez les enfants." image="/assets/images/wash/sante-publique.webp" alt="Enfant bénéficiant d’eau potable" />
-        <PhotoCard title="Croissance économique" text="Chaque franc investi dans l'eau potable génère un retour de 4 à 12 fois pour les bénéficiaires : moins de dépenses de santé, plus de productivité, et développement agricole local." image="/assets/images/wash/croissance-economique.webp" alt="Activité économique rendue possible par l’accès à l’eau" />
-        <PhotoCard title="Autonomisation des femmes" text="Moins de temps passé à chercher de l'eau = plus de temps pour l'école, un travail ou une activité génératrice de revenus." image="/assets/images/wash/autonomisation-des-femmes.webp" alt="Femme participant à une activité locale" />
-        <PhotoCard title="Sécurité et dignité" text="Moins d'exposition aux dangers (agressions, trafic humain…) pour les femmes et jeunes filles qui devaient marcher des heures pour accéder à une source d'eau." image="/assets/images/wash/securite-et-dignite.webp" alt="Femmes et jeunes filles près d’un point d’eau sûr" />
+      <div class="prose">
+        <p>Dans les régions rurales du Cambodge où nous intervenons, l'accès à l'eau potable reste un défi majeur. De nombreux villages ne sont pas raccordés à un réseau public de distribution d'eau, obligeant les familles à s'approvisionner dans des étangs, des rivières ou d'autres sources parfois contaminées.</p>
+        <p>Cette situation expose les populations à des risques importants pour leur santé, particulièrement les enfants. Elle représente également une contrainte quotidienne pour les familles, qui consacrent du temps et de l'énergie à la recherche d'eau, souvent au détriment de leur travail, de leur éducation et de leur bien-être.</p>
+        <p><strong>L'accès à une eau potable et sûre constitue ainsi une première étape essentielle pour améliorer durablement les conditions de vie et lutter contre la pauvreté.</strong></p>
       </div>
     </div>
   </section>
 
   <section class="section section--sand">
     <div class="container">
-      <Photo src="/assets/images/wash/eau-potable-sur-le-terrain.webp" alt="Projet d’eau potable sur le terrain" ratio="wide" />
+      <div class="section-heading"><h2>L'accès à une eau sûre reste un défi majeur</h2></div>
+      <Stats stats={stats} />
     </div>
   </section>
 
   <section class="section">
-    <div class="container two-column">
-      <div><p class="eyebrow">Interventions</p><h2>Nos actions</h2></div>
+    <div class="container">
+      <div class="water-intro">
+        <h2>Nos solutions</h2>
+        <p class="lead"><strong>Des solutions concrètes et durables pour l'accès à l'eau potable, adaptées aux besoins des communautés.</strong></p>
+        <p>Au Cambodge, chaque village présente des besoins et des conditions géologiques différents. Nos équipes travaillent en étroite collaboration avec les communautés locales pour faciliter l'accès à une eau potable de qualité et assurer la durabilité des installations.</p>
+      </div>
+      <ol class="water-solutions" role="list">
+        {solutions.map((solution, index) => (
+          <li>
+            <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{solution.title}</h3>
+              <p>{solution.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--water">
+    <div class="container water-feature">
       <div class="prose">
-        <p>Notre programme WASH – Urgence Eau Potable est pleinement aligné avec la vision du gouvernement cambodgien et les objectifs de développement durable (ODD n°6) à horizon 2030.</p>
-        <p>Nous intervenons dans les villages reculés et non desservis, où les besoins sont les plus urgents. Nos équipes sur le terrain, en collaboration avec les communautés locales, identifient les meilleures solutions pour installer, entretenir et pérenniser des systèmes d'accès à l'eau potable.</p>
-        <p>Chaque projet lancé est un pas vers un avenir plus sain, plus digne et plus autonome pour des centaines de familles.</p>
+        <h2>L’eau potable, un investissement à fort impact pour l’avenir</h2>
+        <p class="lead"><strong>Chaque franc investi dans l’accès à l’eau potable en milieu rural peut générer environ 7 francs de bénéfices économiques.</strong></p>
+        <p>Au-delà de l’amélioration de la santé, l’accès durable à l’eau potable permet de réduire les dépenses médicales, de gagner un temps précieux et de favoriser la scolarisation, le travail et les activités économiques des familles.</p>
+        <p>Investir dans l’eau potable, c’est investir durablement dans la santé, l’éducation, l’autonomie et le développement économique des communautés.</p>
+        <p class="water-source"><a href="https://iris.who.int/bitstream/handle/10665/363704/9789240060807-eng.pdf?sequence=1">OMS, UNICEF et Banque mondiale, rapport mondial sur l’eau potable, 2022</a></p>
+      </div>
+      <Photo src={`${washImage}/eau-au-village.webp`} alt="Une femme recueille de l’eau à un point d’eau du programme WASH" ratio="landscape" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container water-feature water-feature--reverse">
+      <div class="prose">
+        <h2>Des projets construits avec les communautés</h2>
+        <p class="lead"><strong>Des solutions adaptées aux besoins locaux, fondées sur la participation et la responsabilisation des bénéficiaires.</strong></p>
+        <p>Chaque projet commence par une évaluation des besoins, menée en collaboration avec les autorités locales et les communautés concernées. Cette démarche permet de définir les solutions techniques les mieux adaptées et de favoriser l'adhésion des familles dès les premières étapes.</p>
+        <p>Les bénéficiaires participent activement à la réalisation des projets et s'engagent dans l'utilisation responsable et l'entretien des installations. Cette approche renforce leur autonomie et contribue à la pérennité des équipements.</p>
+        <p>Grâce à notre équipe locale, présente sur le terrain, nous assurons un accompagnement et un suivi des installations afin d'en favoriser le bon fonctionnement et la durabilité.</p>
+      </div>
+      <Photo src={`${washImage}/collaboration-locale.webp`} alt="L’équipe de Partage la Vie près du système de filtration installé au centre correctionnel de Pursat" ratio="landscape" />
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="water-intro">
+        <h2>Notre impact</h2>
+        <p class="lead"><strong>Des réalisations concrètes, des résultats durables.</strong></p>
+        <p>Depuis de nombreuses années, Partage la Vie agit aux côtés des communautés cambodgiennes pour améliorer durablement leurs conditions de vie. Grâce à l'engagement de nos équipes locales et au soutien de nos partenaires, nos projets contribuent à renforcer l'accès à l'eau potable, à l'assainissement et à l'hygiène.</p>
+      </div>
+      <div class="water-impact">
+        {impact.map((item) => (
+          <article class="water-impact-card">
+            <div class="water-impact-copy">
+              <h3><span>{item.figure}</span> {item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+            <Photo src={`${washImage}/${item.image}`} alt={item.alt} ratio="wide" radius="none" />
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container water-feature">
+      <div class="prose">
+        <h2>Quand l'eau change tout</h2>
+        <p class="lead"><strong>Derrière chaque puits, il y a des vies qui changent et de nouvelles perspectives d'avenir.</strong></p>
+        <p>Au Cambodge, l'accès à l'eau peut transformer le quotidien d'une famille. Moins de temps consacré à la recherche d'eau, de meilleures conditions d'hygiène et davantage de possibilités pour les parents de travailler et les enfants d'étudier.</p>
+        <p>À travers les histoires de celles et ceux que nous accompagnons, découvrez comment une ressource aussi essentielle que l'eau peut devenir un véritable moteur de changement.</p>
+        <p>M. Tan vit avec trois de ses petits-enfants dans le nord du Cambodge. Depuis qu’un puits a été installé près de chez lui, il peut cultiver des légumes et des arbres fruitiers pour nourrir sa famille.</p>
+        <a class="button" href="https://stoppauvrete.ch/leau-potable-premier-pas-pour-sortir-de-la-pauvrete/">Découvrir leur histoire</a>
+      </div>
+      <div>
+        <Photo src={`${washImage}/quotidien-au-puits.webp`} alt="Une personne remplit des bidons d’eau à une pompe de village au Cambodge" ratio="landscape" />
+        <p class="water-caption">Photo publiée par StopPauvreté avec le récit de M. Tan.</p>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .water-split,
+  .water-feature {
+    display: grid;
+    gap: clamp(1.5rem, 5vw, 4.5rem);
+  }
+
+  .water-split h2,
+  .water-feature h2 {
+    margin-bottom: 0;
+    text-wrap: balance;
+  }
+
+  .water-split p:last-child,
+  .water-feature p:last-child,
+  .water-intro p:last-child,
+  .water-impact-card p,
+  .water-solutions p {
+    margin-bottom: 0;
+  }
+
+  .water-intro {
+    max-width: 45rem;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .water-solutions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .water-solutions li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(0.8rem, 2vw, 1.25rem);
+    align-items: start;
+    padding: clamp(1.2rem, 3vw, 2rem);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+  }
+
+  .water-solutions span {
+    color: var(--color-accent-dark);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .water-feature .water-source {
+    color: #d8ece9;
+    font-size: 0.84rem;
+  }
+
+  .water-caption {
+    margin-top: 0.65rem;
+    color: var(--color-muted);
+    font-size: 0.84rem;
+  }
+
+  .water-impact {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .water-impact-card {
+    display: grid;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+  }
+
+  .water-impact-copy {
+    align-self: center;
+    padding: clamp(1.45rem, 4vw, 3rem);
+  }
+
+  .water-impact-copy span {
+    display: block;
+    margin-bottom: 0.3em;
+    color: var(--color-accent-dark);
+    font-size: clamp(2.3rem, 6vw, 4rem);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+  }
+
+  @media (min-width: 42rem) {
+    .water-impact-card {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+
+    .water-impact-card :global(.photo) {
+      height: 100%;
+      min-height: 13rem;
+      aspect-ratio: auto;
+    }
+  }
+
+  @media (min-width: 51rem) {
+    .water-split {
+      grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+    }
+
+    .water-feature {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+    }
+
+    .water-feature--reverse :global(.photo) {
+      grid-area: 1 / 1;
+    }
+
+    .water-feature :global(.photo) {
+      aspect-ratio: 1 / 1;
+    }
+  }
+</style>
