@@ -73,15 +73,27 @@ const washProjects = [
     document.body.classList.toggle('nav-open', !open);
   });
 
-  document.querySelectorAll<HTMLButtonElement>('.submenu-toggle').forEach((button) => {
-    button.addEventListener('click', () => {
-      const open = button.getAttribute('aria-expanded') === 'true';
-      button.setAttribute('aria-expanded', String(!open));
-      button.closest('.projects-dropdown')?.classList.toggle('is-submenu-open', !open);
-    });
-  });
-
   const desktopNavigation = window.matchMedia('(min-width: 62rem)');
+  const projects = nav?.querySelector<HTMLElement>('.projects-dropdown');
+  const submenuToggle = projects?.querySelector<HTMLButtonElement>('.submenu-toggle');
+  if (projects && submenuToggle) {
+    const setSubmenu = (open: boolean) => {
+      submenuToggle.setAttribute('aria-expanded', String(open));
+      projects.classList.toggle('is-submenu-open', open);
+    };
+
+    submenuToggle.addEventListener('click', () => {
+      setSubmenu(submenuToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    projects.querySelector<HTMLAnchorElement>('.project-parent-row > a')?.addEventListener('pointerenter', (event) => {
+      if (desktopNavigation.matches && event.pointerType === 'mouse') setSubmenu(true);
+    });
+    const projectsMenu = projects.closest('details');
+    projectsMenu?.addEventListener('toggle', () => {
+      if (!projectsMenu.open) setSubmenu(false);
+    });
+  }
+
   const dropdowns = nav?.querySelectorAll<HTMLDetailsElement>(':scope > details');
   document.addEventListener('click', ({ target }) => {
     if (!desktopNavigation.matches || !(target instanceof Node)) return;
@@ -241,11 +253,11 @@ const washProjects = [
     font-size: 1.4rem;
   }
 
-  .submenu-toggle svg {
+  .submenu-toggle :global(svg) {
     transition: transform 180ms ease;
   }
 
-  .submenu-toggle[aria-expanded="true"] svg {
+  .submenu-toggle[aria-expanded="true"] :global(svg) {
     transform: rotate(90deg);
   }
 
@@ -322,7 +334,7 @@ const washProjects = [
       display: grid;
     }
 
-    .projects-dropdown {
+    .projects-dropdown.is-submenu-open {
       width: 32rem;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-rows: repeat(3, max-content) 1fr;
@@ -335,7 +347,6 @@ const washProjects = [
     }
 
     .project-submenu {
-      display: grid;
       grid-column: 2;
       grid-row: 1 / span 4;
       align-content: start;
@@ -344,11 +355,21 @@ const washProjects = [
     }
 
     .submenu-toggle {
-      display: none;
+      flex-shrink: 0;
+      color: var(--color-ink);
+    }
+
+    .submenu-toggle[aria-expanded="true"] :global(svg) {
+      transform: rotate(180deg);
     }
 
     .project-parent-row {
       border-radius: var(--radius-sm);
+    }
+
+    .project-parent-row:hover,
+    .project-parent-row:focus-within,
+    .projects-dropdown.is-submenu-open .project-parent-row {
       background: var(--color-sand);
     }
 
