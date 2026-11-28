@@ -77,7 +77,9 @@ const washProjects = [
   const projects = nav?.querySelector<HTMLElement>('.projects-dropdown');
   const submenuToggle = projects?.querySelector<HTMLButtonElement>('.submenu-toggle');
   if (projects && submenuToggle) {
+    let hoverCloseTimer: number | undefined;
     const setSubmenu = (open: boolean) => {
+      window.clearTimeout(hoverCloseTimer);
       submenuToggle.setAttribute('aria-expanded', String(open));
       projects.classList.toggle('is-submenu-open', open);
     };
@@ -88,6 +90,20 @@ const washProjects = [
     projects.querySelector<HTMLAnchorElement>('.project-parent-row > a')?.addEventListener('pointerenter', (event) => {
       if (desktopNavigation.matches && event.pointerType === 'mouse') setSubmenu(true);
     });
+
+    // Wait for the pointer to settle so a diagonal path to the submenu stays open.
+    const closeAfterHover = (event: PointerEvent) => {
+      if (!desktopNavigation.matches || event.pointerType !== 'mouse' ||
+          submenuToggle.getAttribute('aria-expanded') !== 'true') return;
+      window.clearTimeout(hoverCloseTimer);
+      hoverCloseTimer = window.setTimeout(() => setSubmenu(false), 200);
+    };
+    projects.querySelectorAll<HTMLAnchorElement>(':scope > a').forEach((link) => {
+      link.addEventListener('pointerenter', closeAfterHover);
+      link.addEventListener('pointermove', closeAfterHover);
+      link.addEventListener('pointerleave', () => window.clearTimeout(hoverCloseTimer));
+    });
+
     const projectsMenu = projects.closest('details');
     projectsMenu?.addEventListener('toggle', () => {
       if (!projectsMenu.open) setSubmenu(false);
@@ -336,7 +352,7 @@ const washProjects = [
 
     .projects-dropdown.is-submenu-open {
       width: 32rem;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 14.5rem minmax(0, 1fr);
       grid-template-rows: repeat(3, max-content) 1fr;
       column-gap: 0.75rem;
     }
