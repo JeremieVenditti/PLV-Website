@@ -30,17 +30,21 @@ const washProjects = [
     <nav id="main-navigation" class="main-nav" aria-label="Navigation principale">
       <details>
         <summary>Nos Projets <Icon name="chevron-down" class="summary-chevron" /></summary>
-        <div class="dropdown">
-          <div class="project-parent">
-            <div class="project-parent-row">
-              <a href="/projets/wash-project/">Eau &amp; Santé</a>
-              <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Afficher les sous-pages WASH">
-                <Icon name="chevron-right" />
-              </button>
-            </div>
-            <div class="project-submenu">
-              {washProjects.map((item) => <a href={item.href}>{item.label}</a>)}
-            </div>
+        <div class="dropdown projects-dropdown">
+          <div class="project-parent-row">
+            <a href="/projets/wash-project/">Eau &amp; Santé</a>
+            <button
+              class="submenu-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="wash-project-links"
+              aria-label="Sous-pages Eau &amp; Santé"
+            >
+              <Icon name="chevron-right" />
+            </button>
+          </div>
+          <div id="wash-project-links" class="project-submenu">
+            {washProjects.map((item) => <a href={item.href}>{item.label}</a>)}
           </div>
           <a href="/projets/education/">Éducation</a>
           <a href="/projets/entrepreunariat/">Entrepreunariat</a>
@@ -73,20 +77,25 @@ const washProjects = [
     button.addEventListener('click', () => {
       const open = button.getAttribute('aria-expanded') === 'true';
       button.setAttribute('aria-expanded', String(!open));
-      button.closest('.project-parent')?.classList.toggle('is-open', !open);
+      button.closest('.projects-dropdown')?.classList.toggle('is-submenu-open', !open);
     });
   });
 
   const desktopNavigation = window.matchMedia('(min-width: 62rem)');
-  document.querySelectorAll<HTMLDetailsElement>('.main-nav > details').forEach((details) => {
-    details.addEventListener('mouseleave', () => {
-      if (!desktopNavigation.matches) return;
-      details.removeAttribute('open');
-      details.querySelectorAll<HTMLButtonElement>('.submenu-toggle').forEach((button) => {
-        button.setAttribute('aria-expanded', 'false');
-        button.closest('.project-parent')?.classList.remove('is-open');
-      });
+  const dropdowns = nav?.querySelectorAll<HTMLDetailsElement>(':scope > details');
+  document.addEventListener('click', ({ target }) => {
+    if (!desktopNavigation.matches || !(target instanceof Node)) return;
+    dropdowns?.forEach((details) => {
+      if (!details.contains(target)) details.open = false;
     });
+  });
+
+  nav?.addEventListener('keydown', (event) => {
+    if (!desktopNavigation.matches || event.key !== 'Escape') return;
+    const openDropdown = nav.querySelector<HTMLDetailsElement>(':scope > details[open]');
+    if (!openDropdown) return;
+    openDropdown.open = false;
+    openDropdown.querySelector('summary')?.focus();
   });
 </script>
 
@@ -236,7 +245,7 @@ const washProjects = [
     transition: transform 180ms ease;
   }
 
-  .project-parent.is-open .submenu-toggle svg {
+  .submenu-toggle[aria-expanded="true"] svg {
     transform: rotate(90deg);
   }
 
@@ -245,7 +254,7 @@ const washProjects = [
     padding-left: 1rem;
   }
 
-  .project-parent.is-open .project-submenu {
+  .projects-dropdown.is-submenu-open .project-submenu {
     display: grid;
   }
 
@@ -288,7 +297,6 @@ const washProjects = [
       border-radius: var(--radius-md);
       background: var(--color-white);
       box-shadow: var(--shadow-md);
-      transition: width 180ms ease;
     }
 
     .main-nav > details[open] > .dropdown {
@@ -310,29 +318,33 @@ const washProjects = [
       width: 14.5rem;
     }
 
-    .project-parent {
-      position: relative;
-      width: 14.5rem;
+    .main-nav > details[open] > .projects-dropdown {
+      display: grid;
     }
 
-    .dropdown:has(.project-parent:hover),
-    .dropdown:has(.project-parent.is-open) {
+    .projects-dropdown {
       width: 32rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(3, max-content) 1fr;
+      column-gap: 0.75rem;
+    }
+
+    .projects-dropdown > a {
+      width: auto;
+      grid-column: 1;
     }
 
     .project-submenu {
-      position: absolute;
-      top: 0;
-      left: 15.25rem;
-      display: none;
-      width: 15.25rem;
+      display: grid;
+      grid-column: 2;
+      grid-row: 1 / span 4;
+      align-content: start;
       padding-left: 0.75rem;
       border-left: 1px solid rgb(17 57 59 / 0.12);
     }
 
-    .project-parent:hover .project-submenu,
-    .project-parent.is-open .project-submenu {
-      display: grid;
+    .submenu-toggle {
+      display: none;
     }
 
     .project-parent-row {
