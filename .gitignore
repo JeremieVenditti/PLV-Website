@@ -6,3 +6,6 @@ dist/
 # Photos originales haute résolution : ne pas versionner.
 assets/images-source/*
 !assets/images-source/.gitkeep
+
+# Photos et textes échangés avec la famille : jamais dans ce dépôt public
+Pour les parents/

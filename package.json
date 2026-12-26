@@ -11,7 +11,9 @@
     "build": "astro build",
     "build:travaux": "astro build && node scripts/coming-soon.mjs",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "parents:page": "node scripts/parents/fabriquer.mjs",
+    "parents:ranger": "node scripts/parents/ranger.mjs"
   },
   "dependencies": {
     "astro": "^7.0.4"
@@ -21,6 +23,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.2",
+    "@types/node": "^22.20.8",
+    "sharp": "^0.35.6",
     "typescript": "^5.8.3"
   }
 }

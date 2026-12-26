@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import PhotoCard from '../components/PhotoCard.astro';
@@ -19,25 +20,34 @@ const homeStats = [
 const homeTestimonials = [
   {
     title: "De l'eau potable à proximité",
+    photo: 'accueil-eau',
     quote: "Avant, nous devions parcourir de longues distances pour chercher de l'eau. C'était fatigant et cela prenait beaucoup de temps chaque jour. Depuis l'installation du puits dans notre village, près de notre maison, notre quotidien a changé. Nous avons de l'eau plus près de chez nous, davantage de temps pour notre famille et moins d'inquiétudes pour notre santé.",
   },
   {
     title: 'Enfin des toilettes pour notre famille',
+    photo: 'accueil-toilettes',
     quote: "Pendant des années, nous n'avions pas de toilettes à la maison. Nous devions aller dehors, même la nuit ou lorsqu'il pleuvait. Aujourd'hui, nous avons des toilettes propres et privées. C'est un grand changement pour notre famille, particulièrement pour les femmes et les enfants. Nous nous sentons plus en sécurité et vivons dans de meilleures conditions.",
   },
   {
     title: 'De petits gestes qui changent notre quotidien',
+    photo: 'accueil-hygiene',
     quote: "Grâce aux formations, nous avons appris pourquoi il est important de se laver les mains avec du savon, de conserver l'eau proprement et de prendre soin de l'hygiène de notre maison. Ce sont des gestes simples, mais nous comprenons mieux aujourd'hui comment protéger la santé de nos enfants. Nous partageons aussi ces connaissances avec notre famille.",
   },
   {
     title: 'Apprendre à cultiver pour mieux vivre',
+    photo: 'accueil-agriculture',
     quote: "Nous avons appris à préparer du compost et à mieux utiliser les ressources disponibles autour de notre maison. Avant, nous ne connaissions pas ces techniques. Aujourd'hui, nous pouvons les mettre en pratique dans notre jardin. Notre souhait est de produire davantage de légumes pour nourrir notre famille et de devenir progressivement moins dépendants des achats au marché.",
   },
   {
     title: 'Un avenir meilleur pour mes filles',
+    photo: 'accueil-roubroum',
     quote: "Lorsque j'ai découvert le centre parascolaire Roubroum de Siem Reap, je cherchais avant tout un endroit où mes filles pourraient apprendre et grandir. J'y ai trouvé bien davantage : des personnes qui nous ont soutenues dans les moments difficiles. Aujourd'hui, je travaille au centre et je peux mieux prendre soin de ma famille. Mon plus grand rêve est de voir mes filles poursuivre leurs études et construire leur avenir.",
   },
-];
+].map(({ photo, ...temoignage }) => {
+  // Chaque témoignage prend sa propre photo dès qu'elle existe ; sinon la photo temporaire reste.
+  const image = `/assets/images/testimonials/${photo}.webp`;
+  return existsSync(`public${image}`) ? { ...temoignage, image, alt: temoignage.title } : temoignage;
+});
 ---
 
 <BaseLayout

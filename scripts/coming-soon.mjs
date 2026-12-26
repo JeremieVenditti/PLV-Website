@@ -32,9 +32,13 @@ const cheminApercu = 'apercu-famille-7f3k9';
 // Conserver une copie complète et non indexée du site sous une adresse difficile
 // à deviner. Tous les liens absolus sont préfixés afin que la navigation reste dans
 // l'aperçu, sans jamais exposer les pages inachevées à leur URL publique normale.
+// Page où les parents déposent photos et textes (npm run parents:page). Chiffrée, voir README.
+const pagesParents = readdirSync(dist).filter((nom) => nom.startsWith('photos-et-textes-'));
+
 const temporaire = mkdtempSync(join(tmpdir(), 'plv-apercu-'));
 const copieComplete = join(temporaire, cheminApercu);
 cpSync(dist, copieComplete, { recursive: true });
+for (const nom of pagesParents) rmSync(join(copieComplete, nom), { recursive: true });
 
 function adapterApercu(dossier) {
   for (const nom of readdirSync(dossier)) {
@@ -77,6 +81,7 @@ const garder = new Set([
   '404.html',
   'robots.txt',
   cheminApercu,
+  ...pagesParents,
 ]);
 
 if (!existsSync(source)) {
