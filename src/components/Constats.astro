@@ -1,0 +1,68 @@
+---
+// Liste à icônes, avec ou sans texte sous le titre, à la place des cartes à trait orange.
+import IconeTrait, { type NomIcone } from './IconeTrait.astro';
+interface Props { constats: { titre: string; icone: NomIcone; texte?: string }[] }
+const { constats } = Astro.props;
+---
+
+<ul class="constats" role="list" data-reveal>
+  {constats.map((constat) => (
+    <li>
+      <span class="constats__icone"><IconeTrait nom={constat.icone} /></span>
+      <div>
+        <h3>{constat.titre}</h3>
+        {constat.texte && <p>{constat.texte}</p>}
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .constats {
+    margin: 0;
+    padding: clamp(0.4rem, 2vw, 1rem) clamp(1.2rem, 3.5vw, 2.4rem);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    box-shadow: var(--shadow-md);
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(1rem, 2.5vw, 1.5rem);
+    align-items: center;
+    padding-block: clamp(1.05rem, 2.4vw, 1.5rem);
+  }
+
+  li + li {
+    border-top: 1px solid var(--color-border);
+  }
+
+  li:has(p) {
+    align-items: start;
+  }
+
+  li p {
+    margin: 0.45rem 0 0;
+    color: var(--color-muted);
+  }
+
+  .constats__icone {
+    display: grid;
+    width: 3.4rem;
+    height: 3.4rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-water-light);
+    color: var(--color-water);
+    font-size: 1.65rem;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+</style>

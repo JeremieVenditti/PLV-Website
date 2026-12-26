@@ -2,12 +2,39 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Hero from '../../../components/Hero.astro';
 import Stats from '../../../components/Stats.astro';
-import PhotoCard from '../../../components/PhotoCard.astro';
+import ProgrammeCentre from '../../../components/ProgrammeCentre.astro';
 import Photo from '../../../components/Photo.astro';
 import Gallery from '../../../components/Gallery.astro';
 import CtaBanner from '../../../components/CtaBanner.astro';
 import VideoEmbed from '../../../components/VideoEmbed.astro';
 import { educationGallery } from '../../../data/images';
+import { photo } from '../../../data/photos';
+
+// Les activités du Centre, regroupées (avant : deux séries de cartes séparées).
+const programme = [
+  {
+    titre: 'Apprendre',
+    activites: [
+      { titre: "Soutien scolaire et apprentissage", texte: "Nous accompagnons les enfants dans leur parcours scolaire grâce à un soutien personnalisé, des cours d'anglais et un environnement propice à l'apprentissage. Notre objectif est de leur donner les moyens de réussir à l'école et de développer les compétences nécessaires pour construire leur avenir.", image: "/assets/images/education/soutien-scolaire.webp", alt: "Soutien scolaire personnalisé au centre" },
+      { titre: "Cours d'anglais", texte: "Apprentissage dès le plus jeune âge, avec un accent sur l'expression orale, la lecture et la compréhension. L'anglais est enseigné par une équipe cambodgienne formée, soutenue par des volontaires internationaux.", image: "/assets/images/roubroum-center/cours-anglais.webp", alt: "Cours d’anglais au centre Roubroum" },
+      { titre: "Khmer & mathématiques", texte: "Des cours fondamentaux pour renforcer ou rattraper le niveau scolaire. Les élèves apprennent à lire, écrire et compter avec des méthodes adaptées à leur rythme.", image: "/assets/images/roubroum-center/khmer-et-mathematiques.webp", alt: "Cours de khmer et de mathématiques" },
+    ],
+  },
+  {
+    titre: 'Créer et bien grandir',
+    activites: [
+      { titre: "Art & créativité", texte: "Les enfants découvrent la peinture, le dessin, la photographie, et parfois même des ateliers de théâtre ou musique selon les ressources disponibles. Ces activités développent l'expression personnelle et la confiance.", image: "/assets/images/roubroum-center/art-et-creativite.webp", alt: "Atelier d’art et de créativité" },
+      { titre: "Snack équilibré et nutritif", texte: "Chaque jour, nous offrons aux enfants un snack équilibré et nutritif. Ce moment de partage leur apporte l'énergie nécessaire pour apprendre, favorise leur concentration et contribue à leur bien-être.", image: "/assets/images/education/snack-equilibre.webp", alt: "Snack équilibré partagé au centre" },
+    ],
+  },
+  {
+    titre: 'Vivre ensemble',
+    activites: [
+      { titre: "Éducation aux valeurs", texte: "Une fois par semaine, les enfants participent à un cours d'éducation aux valeurs. À travers des histoires, des discussions et des activités adaptées à leur âge, ils découvrent des valeurs universelles telles que le respect, l'honnêteté, la compassion, le pardon, la responsabilité et la solidarité. Ces enseignements sont inspirés des valeurs chrétiennes qui fondent notre engagement, sans prosélytisme et dans le respect des convictions de chaque enfant et de sa famille.", image: "/assets/images/education/education-aux-valeurs.webp", alt: "Cours d’éducation aux valeurs au centre" },
+      { titre: "École du dimanche", texte: "Un temps d'éveil aux valeurs humaines, au vivre-ensemble, avec des jeux, des contes, et parfois un repas partagé. Un moment très apprécié des enfants.", image: "/assets/images/roubroum-center/ecole-du-dimanche.webp", alt: "École du dimanche au centre" },
+    ],
+  },
+];
 
 const roubroumStats = [
   { value: 50, display: '50 +', label: "Nombre d'élèves" },
@@ -24,12 +51,18 @@ const roubroumStats = [
 >
   <Hero
     title="Éducation"
-    tagline="« L'éducation est l'arme la plus puissante que l'on puisse utiliser pour changer le monde. »"
-    attribution="— Nelson Mandela"
+    tagline="Éducation et espoir pour des enfants défavorisés."
     image="/assets/images/hero/education-hero.webp"
     imageAlt="Enfants réunis dans une salle de classe au Cambodge"
     ctaLabel="Faire un don"
   />
+
+  <section class="citation" aria-label="Citation de Nelson Mandela">
+    <figure class="container">
+      <blockquote>L'éducation est l'arme la plus puissante que l'on puisse utiliser pour changer le monde.</blockquote>
+      <figcaption>Nelson Mandela</figcaption>
+    </figure>
+  </section>
 
   <section class="section">
     <div class="container">
@@ -43,7 +76,7 @@ const roubroumStats = [
         <div class="mission-row">
           <Photo src="/assets/images/education/classes-competences.webp" alt="Enfant concentré sur son cahier, Centre Roubroum" ratio="landscape" class="mission-row-photo" />
           <div class="mission-row-text">
-            <p class="eyebrow">01 — Le défi</p>
+            <p class="eyebrow">Le défi</p>
             <p>De nombreux enfants de Siem Reap grandissent dans des familles vivant dans la précarité. Ils sont confrontés à des difficultés qui limitent leur accès à une éducation de qualité et réduisent leurs perspectives d'avenir. Sans soutien, ils risquent de quitter l'école prématurément et de rester prisonniers du cycle de la pauvreté.</p>
           </div>
         </div>
@@ -51,7 +84,7 @@ const roubroumStats = [
         <div class="mission-row mission-row--reverse">
           <Photo src="/assets/images/education/enfants-en-classe.webp" alt="Enfant écrivant dans son cahier au Centre Roubroum" ratio="landscape" class="mission-row-photo" />
           <div class="mission-row-text">
-            <p class="eyebrow">02 — Notre action</p>
+            <p class="eyebrow">Notre action</p>
             <p>Le <strong>Centre Roubroum</strong> – <em>« Roubroum » signifie « uni » en khmer</em> – est un lieu sûr où les enfants et les adolescents peuvent apprendre, grandir et s'épanouir ensemble. Nous proposons un accompagnement scolaire, des cours d'anglais, des activités créatives, ainsi qu'une éducation à l'hygiène et au développement personnel. Une fois par semaine, les enfants participent également à un enseignement des valeurs bibliques, qui encourage le respect, l'intégrité, la compassion, le pardon et l'espérance. Nous travaillons en partenariat avec les familles afin de favoriser un changement durable.</p>
           </div>
         </div>
@@ -59,32 +92,41 @@ const roubroumStats = [
         <div class="mission-row">
           <Photo src="/assets/images/education/developpement-personnel.webp" alt="Enfants souriants en classe au Centre Roubroum" ratio="landscape" class="mission-row-photo" />
           <div class="mission-row-text">
-            <p class="eyebrow">03 — Pourquoi nous le faisons</p>
+            <p class="eyebrow">Pourquoi nous le faisons</p>
             <p>Nous croyons que chaque enfant possède une valeur unique et un potentiel extraordinaire. En investissant dans son éducation, son développement et la transmission de valeurs essentielles, nous lui donnons les moyens de devenir un adulte responsable, autonome et capable de contribuer positivement à sa famille, à sa communauté et à l'avenir du Cambodge.</p>
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="education-video">
+  <section class="section section--water">
+    <div class="container sarah">
+      <!-- Vidéo de Sarah : passer youtubeId="…" ou src="/assets/videos/sarah.mp4" dès réception. -->
+      <VideoEmbed vertical title="Sarah présente le Centre Roubroum" class="sarah-video" />
+      <div>
         <p class="eyebrow">En vidéo</p>
-        <h3>Le Centre Roubroum en images</h3>
-        <!-- TODO LAUNCH: passer youtubeId="XXXXXXXXXXX" dès réception du lien YouTube (demande parents, juillet 2026). -->
-        <VideoEmbed title="Film de présentation du Centre Roubroum" />
+        <h2>Sarah vous parle du Centre Roubroum</h2>
       </div>
     </div>
   </section>
 
   <section class="section section--sand">
-    <div class="container cards-grid cards-grid--three">
-      <PhotoCard title="Soutien scolaire et apprentissage" text="Nous accompagnons les enfants dans leur parcours scolaire grâce à un soutien personnalisé, des cours d'anglais et un environnement propice à l'apprentissage. Notre objectif est de leur donner les moyens de réussir à l'école et de développer les compétences nécessaires pour construire leur avenir." image="/assets/images/education/soutien-scolaire.webp" alt="Soutien scolaire personnalisé au centre" />
-      <PhotoCard title="Snack équilibré et nutritif" text="Chaque jour, nous offrons aux enfants un snack équilibré et nutritif. Ce moment de partage leur apporte l'énergie nécessaire pour apprendre, favorise leur concentration et contribue à leur bien-être." image="/assets/images/education/snack-equilibre.webp" alt="Snack équilibré partagé au centre" />
-      <PhotoCard title="Éducation aux valeurs" text="Une fois par semaine, les enfants participent à un cours d'éducation aux valeurs. À travers des histoires, des discussions et des activités adaptées à leur âge, ils découvrent des valeurs universelles telles que le respect, l'honnêteté, la compassion, le pardon, la responsabilité et la solidarité. Ces enseignements sont inspirés des valeurs chrétiennes qui fondent notre engagement, sans prosélytisme et dans le respect des convictions de chaque enfant et de sa famille." image="/assets/images/education/education-aux-valeurs.webp" alt="Cours d’éducation aux valeurs au centre" />
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Au quotidien</p>
+        <h2>La vie au Centre, activité par activité</h2>
+      </div>
+      <ProgrammeCentre groupes={programme} />
     </div>
   </section>
 
   <section class="section">
     <div class="container two-column">
-      <div><h2>Une solution holistique</h2></div>
+      <div>
+        <h2>Une solution holistique</h2>
+        <Photo src={photo('/assets/images/education/solution-holistique.webp', '/assets/images/team/mobilisation-internationale.webp')} alt="Des volontaires et des enfants pendant une activité au Centre Roubroum" ratio="landscape" />
+      </div>
       <div class="prose">
         <p>L'équipe du Centre est constituée principalement de collaboratrices cambodgiennes, encadrées, formées et aidées par des volontaires de différentes nationalités.</p>
         <p>Le Centre dispense des cours de cambodgien (lecture et écriture), de mathématique, des cours de langue, notamment d'anglais, de rattrapage scolaire, d'aide aux devoirs et de sport. Des ateliers périodiques sont aussi organisés en fonction des ressources à disposition, tels que l'initiation au dessin et à la peinture, ou atelier photo.</p>
@@ -93,30 +135,14 @@ const roubroumStats = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--sand">
     <div class="container">
       <div class="section-heading"><h2>Le centre Roubroum en chiffres</h2></div>
       <Stats stats={roubroumStats} />
     </div>
   </section>
 
-  <section class="section section--sand">
-    <div class="narrow">
-      <h2>Notre Programme</h2>
-      <p class="lead">Situé dans le village de Salagonseng, à Siem Reap, ce centre est un lieu de vie et d'apprentissage pour des enfants issus de familles défavorisées. Fondé en 2007 et restructuré en 2014, il offre un soutien éducatif, social et sanitaire à une cinquantaine d'enfants. Le centre vise à intégrer des valeurs fondamentales, telles que le respect, la stabilité et la confiance en soi, tout en accompagnant les enfants jusqu'à la fin de leur scolarité.</p>
-    </div>
-  </section>
-
   <section class="section">
-    <div class="container cards-grid cards-grid--four">
-      <PhotoCard title="Cours d'anglais" text="Apprentissage dès le plus jeune âge, avec un accent sur l'expression orale, la lecture et la compréhension. L'anglais est enseigné par une équipe cambodgienne formée, soutenue par des volontaires internationaux." image="/assets/images/roubroum-center/cours-anglais.webp" alt="Cours d’anglais au centre Roubroum" />
-      <PhotoCard title="Art & créativité" text="Les enfants découvrent la peinture, le dessin, la photographie, et parfois même des ateliers de théâtre ou musique selon les ressources disponibles. Ces activités développent l'expression personnelle et la confiance." image="/assets/images/roubroum-center/art-et-creativite.webp" alt="Atelier d’art et de créativité" />
-      <PhotoCard title="Khmer & mathématiques" text="Des cours fondamentaux pour renforcer ou rattraper le niveau scolaire. Les élèves apprennent à lire, écrire et compter avec des méthodes adaptées à leur rythme." image="/assets/images/roubroum-center/khmer-et-mathematiques.webp" alt="Cours de khmer et de mathématiques" />
-      <PhotoCard title="École du dimanche" text="Un temps d'éveil aux valeurs humaines, au vivre-ensemble, avec des jeux, des contes, et parfois un repas partagé. Un moment très apprécié des enfants." image="/assets/images/roubroum-center/ecole-du-dimanche.webp" alt="École du dimanche au centre" />
-    </div>
-  </section>
-
-  <section class="section section--sand">
     <div class="narrow">
       <h2>L'histoire de Soan</h2>
       <p class="lead">Derrière chaque enfant accueilli au Centre Roubroum se cache une histoire unique. Malgré les difficultés rencontrées, chacun porte en lui des rêves, des talents et un immense potentiel. Découvrez le témoignage de <strong>Soan</strong>, un jeune que nous avons eu le privilège d'accompagner. Son parcours illustre l'impact qu'un environnement bienveillant, une éducation de qualité et un accompagnement attentif peuvent avoir sur la vie d'un enfant.</p>
@@ -126,7 +152,7 @@ const roubroumStats = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--sand">
     <div class="container">
       <div class="section-heading"><p class="eyebrow">En images</p><h2>La vie à Roubroum</h2></div>
       <Gallery images={educationGallery} variant="carousel" />
@@ -170,15 +196,63 @@ const roubroumStats = [
     }
   }
 
-  .education-video {
-    width: min(100%, 58rem);
-    margin-inline: auto;
-    margin-top: clamp(3.5rem, 8vw, 5.5rem);
-    text-align: center;
+  .citation {
+    padding-block: clamp(3rem, 7vw, 6rem);
+    background: var(--color-water-light);
   }
 
-  .education-video h3 {
-    margin-bottom: 1.5rem;
+  .citation figure {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.6rem);
+    margin-block: 0;
+  }
+
+  .citation figure::before {
+    height: 0.42em;
+    color: var(--color-accent);
+    content: '“';
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(6rem, 14vw, 11rem);
+    line-height: 0.85;
+  }
+
+  .citation blockquote {
+    max-width: 24em;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--color-water);
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 4.4vw, 3.4rem);
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.14;
+    text-wrap: balance;
+  }
+
+  .citation figcaption {
+    color: var(--color-accent-dark);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .sarah {
+    display: grid;
+    gap: clamp(2rem, 6vw, 5rem);
+    justify-items: center;
+  }
+
+  @media (min-width: 52rem) {
+    .sarah {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      justify-items: start;
+    }
+
+    .sarah :global(.sarah-video) {
+      width: 21rem;
+    }
   }
 
   :global(.soan-video) {

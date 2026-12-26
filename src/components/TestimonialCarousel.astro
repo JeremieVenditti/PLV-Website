@@ -105,6 +105,7 @@ const { items } = Astro.props;
 
 <style>
   .testimonial-carousel {
+    position: relative;
     overflow: hidden;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -123,10 +124,6 @@ const { items } = Astro.props;
 
   .testimonial-slide[hidden] {
     display: none;
-  }
-
-  .testimonial-photo {
-    min-height: 24rem;
   }
 
   .testimonial-photo :global(.photo) {
@@ -223,6 +220,18 @@ const { items } = Astro.props;
 
     .testimonial-slide.is-active {
       display: grid;
+    }
+
+    .testimonial-copy {
+      padding-bottom: 6rem;
+    }
+
+    /* Sous le texte, pour que la photo descende jusqu'en bas. */
+    .testimonial-controls {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: calc(100% / 2.15);
     }
 
     .testimonial-photo,

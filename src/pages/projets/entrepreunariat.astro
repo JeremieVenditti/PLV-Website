@@ -5,7 +5,23 @@ import Photo from '../../components/Photo.astro';
 import Testimonial from '../../components/Testimonial.astro';
 import Gallery from '../../components/Gallery.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
+import Atouts from '../../components/Atouts.astro';
+import Constats from '../../components/Constats.astro';
+import type { NomIcone } from '../../components/IconeTrait.astro';
+import { photo } from '../../data/photos';
 import { entrepreunariatGallery } from '../../data/images';
+
+const accompagnement: { titre: string; texte: string; icone: NomIcone }[] = [
+  { titre: "Accompagnement à la création et à la rentabilité", icone: 'chemin', texte: "Nous accompagnons les futurs entrepreneurs depuis l'élaboration du modèle économique jusqu'à l'atteinte du seuil de rentabilité. Nous aidons à définir une stratégie claire, à rechercher des financements et à structurer les domaines clés : marketing, vente, finances, communication." },
+  { titre: "Mise en place de la gouvernance", icone: 'boussole', texte: "Nous collaborons avec les responsables pour construire une gouvernance saine et participative, avec des processus opérationnels efficaces et durables. L'objectif : positionner chaque entreprise dans une optique à long terme." },
+  { titre: "Renforcement des porteurs de projet", icone: 'etincelle', texte: "Grâce à des formations et un accompagnement terrain, les responsables d'entreprise acquièrent les compétences nécessaires pour gérer leur activité de manière autonome et responsable, dans une logique de développement durable." },
+];
+
+const famille: { titre: string; texte: string; icone: NomIcone }[] = [
+  { titre: "Soutien aux activités génératrices de revenus", icone: 'valise', texte: "Les formations proposées tiennent compte des réalités familiales : faible niveau de scolarité, nécessité de contribuer rapidement au revenu. Elles sont courtes, pratiques et directement applicables." },
+  { titre: "Formation adaptée au contexte familial", icone: 'maison', texte: "Contrairement aux formations classiques, nos sessions tiennent compte des contraintes du quotidien familial : disponibilité limitée, priorité donnée aux tâches immédiates, faible marge financière. Elles sont donc courtes, concrètes, et directement applicables au sein du foyer." },
+  { titre: "Intégration des femmes dans l'économie locale", icone: 'personnes', texte: "Nous encourageons fortement la participation des femmes dans les projets familiaux, en les soutenant dans leur rôle économique à travers des formations spécifiques et l'accès à des marchés." },
+];
 ---
 
 <BaseLayout
@@ -23,41 +39,18 @@ import { entrepreunariatGallery } from '../../data/images';
       </div>
       <Photo src="/assets/images/entrepreunariat/atelier-et-formation.webp" alt="Atelier et formation entrepreneuriale" ratio="landscape" />
     </div>
-    <div class="container text-grid text-grid--three" style="margin-top: 4rem">
-      <article class="text-card"><h3>Accompagnement à la création et à la rentabilité</h3><p>Nous accompagnons les futurs entrepreneurs depuis l'élaboration du modèle économique jusqu'à l'atteinte du seuil de rentabilité. Nous aidons à définir une stratégie claire, à rechercher des financements et à structurer les domaines clés : marketing, vente, finances, communication.</p></article>
-      <article class="text-card"><h3>Mise en place de la gouvernance</h3><p>Nous collaborons avec les responsables pour construire une gouvernance saine et participative, avec des processus opérationnels efficaces et durables. L'objectif : positionner chaque entreprise dans une optique à long terme.</p></article>
-      <article class="text-card"><h3>Renforcement des porteurs de projet</h3><p>Grâce à des formations et un accompagnement terrain, les responsables d'entreprise acquièrent les compétences nécessaires pour gérer leur activité de manière autonome et responsable, dans une logique de développement durable.</p></article>
+    <div class="container" style="margin-top: clamp(2.5rem, 6vw, 4.5rem)">
+      <Atouts atouts={accompagnement} />
     </div>
   </section>
 
   <section class="section section--sand">
-    <div class="container two-column">
-      <div>
-        <h2>Le social business</h2>
-        <h3>C'est quoi exactement...</h3>
-      </div>
-      <ol class="numbered-list">
-        <li><h3>Création d'entreprises à finalité sociale</h3><p>Nous développons des projets qui replacent l'humain au centre de l'économie. Le social business permet à des femmes et des hommes de retrouver leur dignité par le travail, en visant un équilibre entre rentabilité et mission sociale.</p></li>
-        <li><h3>Appui à la formation et à l'emploi durable</h3><p>Ces entreprises sociales intègrent dans leur fonctionnement une démarche de formation professionnelle continue : stages, apprentissages, perfectionnement. Un levier d'intégration pour les plus vulnérables, en particulier les jeunes femmes.</p></li>
-        <li><h3>Autonomisation par l'impact économique</h3><p>Le social business permet de créer de la richesse locale, de former des leaders, de responsabiliser les acteurs économiques vis-à-vis de l'environnement, des clients, des fournisseurs et des pouvoirs publics. C'est une transformation personnelle, économique et sociale.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="two-column">
-        <Photo src="/assets/images/entrepreunariat/commerce-familial.webp" alt="Petite entreprise familiale au Cambodge" ratio="landscape" />
-        <div>
-          <h2>Entreprise familiale</h2>
-          <p class="lead">Les petites entreprises familiales sont souvent la première opportunité d'autonomie économique dans les zones rurales. Elles sont un maillon essentiel pour lutter contre la pauvreté et l'exclusion.</p>
-        </div>
-      </div>
-      <div class="text-grid text-grid--three" style="margin-top: 4rem">
-        <article class="text-card"><h3>Soutien aux activités génératrices de revenus</h3><p>Les formations proposées tiennent compte des réalités familiales : faible niveau de scolarité, nécessité de contribuer rapidement au revenu. Elles sont courtes, pratiques et directement applicables.</p></article>
-        <!-- TODO CONTENT: paragraphe proposé dans le squelette, à valider par l'association avant publication. -->
-        <article class="text-card"><h3>Formation adaptée au contexte familial</h3><p>Contrairement aux formations classiques, nos sessions tiennent compte des contraintes du quotidien familial : disponibilité limitée, priorité donnée aux tâches immédiates, faible marge financière. Elles sont donc courtes, concrètes, et directement applicables au sein du foyer.</p></article>
-        <article class="text-card"><h3>Intégration des femmes dans l'économie locale</h3><p>Nous encourageons fortement la participation des femmes dans les projets familiaux, en les soutenant dans leur rôle économique à travers des formations spécifiques et l'accès à des marchés.</p></article>
+    <div class="container famille">
+      <Photo class="famille__photo" src={photo('/assets/images/entrepreunariat/entreprise-familiale.webp', '/assets/images/entrepreunariat/commerce-familial.webp')} alt="Petite entreprise familiale au Cambodge" ratio="landscape" />
+      <div class="famille__copie">
+        <h2>Entreprise familiale</h2>
+        <p class="lead">Les petites entreprises familiales sont souvent la première opportunité d'autonomie économique dans les zones rurales. Elles sont un maillon essentiel pour lutter contre la pauvreté et l'exclusion.</p>
+        <Constats constats={famille} />
       </div>
     </div>
   </section>
@@ -94,6 +87,22 @@ import { entrepreunariatGallery } from '../../data/images';
 </BaseLayout>
 
 <style>
+  .famille {
+    display: grid;
+    gap: clamp(1.5rem, 5vw, 4rem);
+  }
+
+  @media (min-width: 58rem) {
+    .famille {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    }
+
+    .famille :global(.famille__photo) {
+      height: 100%;
+      aspect-ratio: auto;
+    }
+  }
+
   .testimonials {
     display: grid;
     gap: 2rem;

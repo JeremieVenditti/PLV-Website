@@ -3,6 +3,7 @@ import type { APIRoute } from 'astro';
 const routes = [
   '/',
   '/projets/wash-project/',
+  '/projets/wash-project/parcours/',
   '/projets/wash-project/water/',
   '/projets/wash-project/assainissement/',
   '/projets/wash-project/hygiene/',

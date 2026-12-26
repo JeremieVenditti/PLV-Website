@@ -4,15 +4,23 @@ import Icon from './Icon.astro';
 interface Props {
   title: string;
   youtubeId?: string;
+  /** Vidéo déposée sur le site (MP4), à la place de YouTube. */
+  src?: string;
+  poster?: string;
+  vertical?: boolean;
   label?: string;
   class?: string;
 }
 
-const { title, youtubeId, label = 'Vidéo à venir', class: className = '' } = Astro.props;
+const { title, youtubeId, src, poster, vertical = false, label = 'Vidéo à venir', class: className = '' } = Astro.props;
 ---
 
-{youtubeId ? (
-  <div class:list={['video-embed', className]}>
+{src ? (
+  <div class:list={['video-embed', { 'video-embed--vertical': vertical }, className]}>
+    <video src={src} poster={poster} title={title} controls playsinline preload="metadata"></video>
+  </div>
+) : youtubeId ? (
+  <div class:list={['video-embed', { 'video-embed--vertical': vertical }, className]}>
     <iframe
       src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
       title={title}
@@ -22,7 +30,7 @@ const { title, youtubeId, label = 'Vidéo à venir', class: className = '' } = A
     ></iframe>
   </div>
 ) : (
-  <div class:list={['video-embed', 'video-embed--placeholder', className]} role="img" aria-label={`${label} : ${title}`}>
+  <div class:list={['video-embed', 'video-embed--placeholder', { 'video-embed--vertical': vertical }, className]} role="img" aria-label={`${label} : ${title}`}>
     <span class="video-embed-play" aria-hidden="true"><Icon name="play" size="1.4rem" /></span>
     <p>{label}</p>
     <small>{title}</small>
@@ -38,6 +46,13 @@ const { title, youtubeId, label = 'Vidéo à venir', class: className = '' } = A
     border-radius: var(--radius-md);
   }
 
+  .video-embed--vertical {
+    max-width: 23rem;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--radius-lg);
+  }
+
+  .video-embed video,
   .video-embed iframe {
     position: absolute;
     inset: 0;

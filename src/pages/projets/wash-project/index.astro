@@ -6,6 +6,7 @@ import Tabs from '../../../components/Tabs.astro';
 import Photo from '../../../components/Photo.astro';
 import DonationBanner from '../../../components/DonationBanner.astro';
 import EtapesProgramme from '../../../components/EtapesProgramme.astro';
+import { photo } from '../../../data/photos';
 import etapesProgramme from '../../../data/etapes-programme.json';
 
 // Objectifs 2026-2028 confirmés par l'association (retours parents, juillet 2026).
@@ -18,11 +19,14 @@ const stats = [
 ];
 
 const sponsorHref = '/faire-un-don/spot-wash/';
-const cyclePdf = '/assets/documents/parcours-spot-wash.pdf';
+const parcoursHref = '/projets/wash-project/parcours/';
+const img = '/assets/images/wash';
 
 const tabs = [
   {
     label: 'Eau potable',
+    image: `${img}/eau-au-village.webp`,
+    alt: 'Une femme recueille de l’eau à la pompe de son village',
     lead: "L'accès à une eau potable et sûre est essentiel à la santé et à la dignité des familles.",
     text: [
       "Au Cambodge, de nombreuses familles doivent encore parcourir de longues distances pour s'approvisionner en eau. Grâce au forage de puits profonds, nous rapprochons cette ressource essentielle des habitations. L'eau est analysée et, si nécessaire, traitée à l'aide de systèmes de filtration adaptés.",
@@ -32,6 +36,8 @@ const tabs = [
   },
   {
     label: 'Assainissement',
+    image: `${img}/latrines-securisees.webp`,
+    alt: 'Des latrines en briques construites pour une famille',
     lead: "Des toilettes sûres protègent la santé, la dignité et l'environnement.",
     text: [
       "Sans installations sanitaires adaptées, les risques de contamination de l'eau et de propagation des maladies augmentent. En collaboration avec les communautés locales, nous accompagnons les familles dans la construction de toilettes et d'espaces de douche sûrs, durables et faciles à entretenir.",
@@ -41,6 +47,8 @@ const tabs = [
   },
   {
     label: 'Hygiène',
+    image: `${img}/formation-hygiene-plv.webp`,
+    alt: 'Une formatrice présente une affiche sur le lavage des mains',
     lead: 'Quelques gestes simples peuvent sauver des vies.',
     text: [
       "Une bonne hygiène est essentielle pour prévenir les maladies et protéger la santé des familles. Nos formations abordent des sujets concrets : lavage des mains, hygiène de l'eau, des aliments et de la maison, soins aux bébés, hygiène féminine, etc.",
@@ -50,6 +58,8 @@ const tabs = [
   },
   {
     label: 'Agriculture familiale',
+    image: `${img}/agriculture-durable.webp`,
+    alt: 'Un homme près de l’étang qui arrose ses cultures',
     lead: "Cultiver sa nourriture, c'est aussi cultiver son autonomie.",
     text: [
       'Grâce à des formations pratiques et à un accompagnement adapté aux réalités locales, nous aidons les familles à développer leurs propres cultures et à améliorer leurs techniques agricoles.',
@@ -98,6 +108,7 @@ const spotIncludes = [
       <div>
         <p class="eyebrow">Pourquoi l’eau est si importante</p>
         <h2>Pourquoi l'eau change tout</h2>
+        <Photo class="pourquoi-photo" src={photo('/assets/images/wash/pourquoi-eau.webp', '/assets/images/hero/eau-potable-hero.webp')} alt="Des enfants se lavent les mains à une pompe à eau" ratio="portrait" />
       </div>
       <div class="prose">
         <p><strong>L'eau potable sauve des vies et ouvre un avenir.</strong> L'accès à l'eau potable est bien plus qu'une question de survie. Il permet de prévenir les maladies, de réduire les dépenses de santé, d'améliorer la fréquentation scolaire, de renforcer l'autonomie des familles et de favoriser le développement des communautés.</p>
@@ -152,7 +163,7 @@ const spotIncludes = [
           </ol>
           <div class="spotwash-cycle-note">
             <strong>Comment ça marche ?</strong>
-            <a class="text-link" href={cyclePdf}>Découvrez les étapes de réalisation d'un Spot WASH (PDF)</a>
+            <a class="text-link" href={parcoursHref}>Découvrez les étapes de réalisation d'un Spot WASH</a>
           </div>
         </div>
       </div>
@@ -163,7 +174,8 @@ const spotIncludes = [
     data={etapesProgramme}
     titre="24 étapes pour un impact durable"
     intro="De la première rencontre avec les autorités du village jusqu'au suivi des familles et à l'entretien des installations, découvrez comment chaque Spot WASH prend vie, étape par étape."
-    pdfHref={cyclePdf}
+    apercu={2}
+    suiteHref={parcoursHref}
   />
 
   <section class="section">
@@ -185,30 +197,14 @@ const spotIncludes = [
     </div>
   </section>
 
-  <section class="section section--sand">
-    <div class="container">
-      <div class="section-heading"><p class="eyebrow">Solutions concrètes</p><h2>Nos Réalisations</h2></div>
-      <div class="cards-grid cards-grid--three">
-        <article class="text-card">
-          <h3>Forage manuel jusqu’à 30 mètres</h3>
-          <p>Idéal pour une famille, lorsque de l'eau est disponible près de la surface.</p>
-        </article>
-        <article class="text-card">
-          <h3>Forage hydraulique jusqu’à 150 mètres</h3>
-          <p>Pour 5 familles en moyenne. Lorsque l'eau se trouve plus loin sous la surface.</p>
-        </article>
-        <article class="text-card">
-          <h3>Récupération de l'eau de pluie</h3>
-          <p>De grands réservoirs collectent et stockent l'eau de pluie qui coule des toits. Il s'agit d'une solution courante.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <DonationBanner />
 </BaseLayout>
 
 <style>
+  :global(.pourquoi-photo) {
+    margin-top: 1.5rem;
+  }
+
   .spotwash-sponsor {
     position: relative;
     overflow: hidden;

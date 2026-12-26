@@ -3,12 +3,42 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Hero from '../../../components/Hero.astro';
 import Stats from '../../../components/Stats.astro';
 import PhotoCard from '../../../components/PhotoCard.astro';
-import Photo from '../../../components/Photo.astro';
+import PanneauxPhotos from '../../../components/PanneauxPhotos.astro';
+import { photo } from '../../../data/photos';
+
+const img = '/assets/images/wash';
 
 const stats = [
   { value: 10000, display: '10 000', label: "La diarrhée et les maladies infectieuses liées à de mauvaises pratiques d'hygiène tuent près de 10 000 personnes chaque année." },
   { value: 450, display: '450 M', label: "L'impact économique est estimé à 450 millions de dollars par an" },
   { value: 7.2, display: '7.2 %', label: 'Un montant équivalant à 7,2 % du PIB cambodgien.' },
+];
+
+const actions = [
+  {
+    titre: 'Formation communautaire',
+    texte: "Sessions d'éducation à l'hygiène pour les familles et les petites communautés rurales.",
+    image: photo(`${img}/action-formation-communautaire.webp`, `${img}/formation-hygiene-plv.webp`),
+    alt: 'Une formatrice présente une affiche sur le lavage des mains',
+  },
+  {
+    titre: "Stockage de l'eau",
+    texte: 'Éducation sur la propreté des contenants : une eau propre peut devenir contaminée dans un seau sale.',
+    image: photo(`${img}/action-stockage-eau.webp`, `${img}/quotidien-au-puits.webp`),
+    alt: 'Une personne remplit des bidons d’eau à une pompe de village',
+  },
+  {
+    titre: 'Environnement sain',
+    texte: "Réduction des déchets, gestion des excréments et entretien de l'environnement proche pour limiter les germes.",
+    image: photo(`${img}/action-environnement-sain.webp`, `${img}/autonomie-et-formation.webp`),
+    alt: 'Une famille devant sa maison à la campagne',
+  },
+  {
+    titre: 'Séchage au soleil & entretien des latrines',
+    texte: 'Bonnes pratiques pour la vaisselle (séchée au soleil, loin des animaux) et nettoyage rigoureux des latrines après chaque usage.',
+    image: photo(`${img}/action-entretien-latrines.webp`, `${img}/latrines-securisees.webp`),
+    alt: 'Des latrines en briques construites pour une famille',
+  },
 ];
 ---
 
@@ -37,23 +67,17 @@ const stats = [
         <PhotoCard title="Hygiène corporelle & féminine" text="Enseignement des gestes de propreté corporelle et d'hygiène intime, essentiels à la santé et au bien-être." image="/assets/images/wash/hygiene-corporelle-et-feminine.webp" alt="Sensibilisation à l’hygiène corporelle" />
         <PhotoCard title="Recyclage et hygiène domestique" text="Pratiques simples pour maintenir la maison propre, gérer les déchets et prévenir les contaminations." image="/assets/images/wash/recyclage-et-hygiene-domestique.webp" alt="Gestion des déchets dans un foyer" />
       </div>
-      <div style="margin-top: 3rem"><Photo src="/assets/images/wash/session-hygiene-communautaire.webp" alt="Session d’hygiène communautaire" ratio="wide" /></div>
     </div>
   </section>
 
   <section class="section section--sand">
-    <div class="container two-column">
-      <div>
+    <div class="container">
+      <div class="section-heading">
         <p class="eyebrow">Interventions</p>
         <h2>Nos actions</h2>
         <p class="lead">Nous suivons chaque famille dans son propre foyer pour ancrer des habitudes durables. Ces changements souvent simples sauvent des vies et redonnent confiance.</p>
       </div>
-      <div class="text-grid">
-        <article class="text-card"><h3>Formation communautaire</h3><p>Sessions d'éducation à l'hygiène pour les familles et les petites communautés rurales.</p></article>
-        <article class="text-card"><h3>Stockage de l'eau</h3><p>Éducation sur la propreté des contenants : une eau propre peut devenir contaminée dans un seau sale.</p></article>
-        <article class="text-card"><h3>Environnement sain</h3><p>Réduction des déchets, gestion des excréments et entretien de l'environnement proche pour limiter les germes.</p></article>
-        <article class="text-card"><h3>Séchage au soleil &amp; entretien des latrines</h3><p>Bonnes pratiques pour la vaisselle (séchée au soleil, loin des animaux) et nettoyage rigoureux des latrines après chaque usage.</p></article>
-      </div>
+      <PanneauxPhotos panneaux={actions} label="Nos actions pour l’hygiène" />
     </div>
   </section>
 </BaseLayout>

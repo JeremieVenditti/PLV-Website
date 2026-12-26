@@ -13,9 +13,10 @@
     "preview": "astro preview",
     "check": "astro check",
     "parents:page": "node scripts/parents/fabriquer.mjs",
-    "parents:ranger": "node scripts/parents/ranger.mjs"
+    "parents:recevoir": "node scripts/parents/recevoir.mjs"
   },
   "dependencies": {
+    "@vercel/blob": "^3.0.1",
     "astro": "^7.0.4"
   },
   "overrides": {

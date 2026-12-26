@@ -3,6 +3,22 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Hero from '../../../components/Hero.astro';
 import PhotoCard from '../../../components/PhotoCard.astro';
 import Photo from '../../../components/Photo.astro';
+import Constats from '../../../components/Constats.astro';
+import Atouts from '../../../components/Atouts.astro';
+
+const constats = [
+  { titre: 'Techniques agricoles dépassées', icone: 'beche' },
+  { titre: "Manque d'accès à l'eau en saison sèche", icone: 'soleil' },
+  { titre: 'Faible diversification des cultures', icone: 'pousse' },
+  { titre: 'Absence de formation sur les bonnes pratiques agricoles', icone: 'livre' },
+] as const;
+
+const actions = [
+  { titre: 'Jardins potagers familiaux', icone: 'pousse', texte: "Accompagnement dans la mise en place de petits jardins à proximité des maisons, avec légumes essentiels pour l'alimentation." },
+  { titre: 'Élevage de base', icone: 'poule', texte: "Formation à l'élevage de poules, canards ou cochons pour diversifier les sources de revenus et de protéines." },
+  { titre: 'Formations pratiques', icone: 'beche', texte: 'Sessions de terrain pour apprendre à préparer le sol, planter, entretenir et récolter selon les saisons locales.' },
+  { titre: 'Coopération locale', icone: 'personnes', texte: "Création de petits groupes d'entraide pour partager outils, semences, et expériences." },
+] as const;
 ---
 
 <BaseLayout
@@ -18,12 +34,7 @@ import Photo from '../../../components/Photo.astro';
         <h2>La situation</h2>
         <p class="lead">Au Cambodge, une grande partie de la population rurale dépend de l'agriculture de subsistance pour survivre. Cependant, les rendements restent très faibles. Ce manque de développement freine l'autonomie alimentaire et renforce la pauvreté rurale, en particulier chez les familles les plus vulnérables.</p>
       </div>
-      <div class="text-grid">
-        <article class="text-card"><h3>Techniques agricoles dépassées</h3></article>
-        <article class="text-card"><h3>Manque d'accès à l'eau en saison sèche</h3></article>
-        <article class="text-card"><h3>Faible diversification des cultures</h3></article>
-        <article class="text-card"><h3>Absence de formation sur les bonnes pratiques agricoles</h3></article>
-      </div>
+      <Constats constats={[...constats]} />
     </div>
   </section>
 
@@ -43,12 +54,7 @@ import Photo from '../../../components/Photo.astro';
   <section class="section">
     <div class="container">
       <div class="section-heading"><p class="eyebrow">Interventions</p><h2>Nos actions</h2></div>
-      <div class="text-grid text-grid--four">
-        <article class="text-card"><h3>Jardins potagers familiaux</h3><p>Accompagnement dans la mise en place de petits jardins à proximité des maisons, avec légumes essentiels pour l'alimentation.</p></article>
-        <article class="text-card"><h3>Élevage de base</h3><p>Formation à l'élevage de poules, canards ou cochons pour diversifier les sources de revenus et de protéines.</p></article>
-        <article class="text-card"><h3>Formations pratiques</h3><p>Sessions de terrain pour apprendre à préparer le sol, planter, entretenir et récolter selon les saisons locales.</p></article>
-        <article class="text-card"><h3>Coopération locale</h3><p>Création de petits groupes d'entraide pour partager outils, semences, et expériences.</p></article>
-      </div>
+      <Atouts atouts={[...actions]} />
     </div>
   </section>
 </BaseLayout>

@@ -82,11 +82,17 @@ const partnerHref = "mailto:info@partagelavie.org?subject=Demande%20de%20partena
   </section>
 
   <section class="section section--sand">
-    <div class="narrow">
-      <h2>Questions fréquemment posées</h2>
+    <div class="container two-column faq-section">
+      <div class="faq-intro">
+        <h2>Questions fréquemment posées</h2>
+        <p>Vous ne trouvez pas votre réponse ? <a href="#formulaire-soutien">Écrivez-nous</a>.</p>
+      </div>
+      <!-- Réponses tirées des textes déjà présents sur le site ; à relire par l'association. -->
       <div class="faq">
-        <details><summary>Les dons sont-ils déductibles des impôts ?</summary><p>Oui, tous les dons faits à Partage la Vie sont fiscalement déductibles en Suisse.</p></details>
+        <details open><summary>À quoi sert mon don ?</summary><p>Il finance nos actions au Cambodge : eau potable, toilettes, hygiène, agriculture familiale, éducation et formation. Les dons sont reversés aux actions sur le terrain ; nos frais administratifs sont autofinancés par la vente d'articles équitables.</p></details>
         <details><summary>Puis-je choisir le projet que je soutiens ?</summary><p>Oui, il vous suffit de l'indiquer dans le motif du paiement.</p></details>
+        <details><summary>Les dons sont-ils déductibles des impôts ?</summary><p>Oui. Partage la Vie est reconnue d'utilité publique en Suisse : vos dons sont déductibles selon la législation en vigueur.</p></details>
+        <details><summary>Qu'est-ce qu'un Spot WASH ?</summary><p>Un ensemble complet pour au moins 5 familles : un puits, des filtres à eau, des toilettes, des formations à l'hygiène et un suivi par notre équipe locale. <a href="/projets/wash-project/parcours/">Voir les 24 étapes</a>.</p></details>
         <details><summary>Le parrainage est-il contraignant ?</summary><p>Non. Il peut être interrompu à tout moment, sans justification.</p></details>
         <details><summary>Est-ce que je peux aider même à distance ?</summary><p>Absolument ! Nous avons besoin de relais en Suisse et en France pour les événements, la communication ou le soutien logistique.</p></details>
       </div>
@@ -137,24 +143,58 @@ const partnerHref = "mailto:info@partagelavie.org?subject=Demande%20de%20partena
   }
 
   .faq {
-    margin-top: 2rem;
-    border-top: 1px solid var(--color-border);
+    display: grid;
+    gap: 0.7rem;
   }
 
   .faq details {
-    padding: 1.2rem 0;
-    border-bottom: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    box-shadow: var(--shadow-sm);
   }
 
   .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.15rem clamp(1.1rem, 2.5vw, 1.6rem);
     font-family: var(--font-display);
-    font-size: 1.1rem;
+    font-size: 1.12rem;
     font-weight: 600;
+    line-height: 1.3;
+    list-style: none;
     cursor: pointer;
   }
 
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq summary::after {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-water-light);
+    color: var(--color-water);
+    content: '+';
+    font-size: 1.35rem;
+    line-height: 1;
+  }
+
+  .faq details[open] summary::after {
+    background: var(--color-water);
+    color: var(--color-white);
+    content: '–';
+  }
+
   .faq p {
-    margin: 1rem 0 0;
+    margin: 0;
+    padding: 0 clamp(1.1rem, 2.5vw, 1.6rem) 1.35rem;
+    color: var(--color-muted);
   }
 
   @media (min-width: 48rem) {

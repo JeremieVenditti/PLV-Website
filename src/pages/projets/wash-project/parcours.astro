@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import EtapesProgramme from '../../../components/EtapesProgramme.astro';
+import DonationBanner from '../../../components/DonationBanner.astro';
+import etapesProgramme from '../../../data/etapes-programme.json';
+---
+
+<BaseLayout
+  title="Les 24 étapes d'un Spot WASH – Partage la vie"
+  description="De la première rencontre avec le village jusqu'au suivi des familles : les 24 étapes de réalisation d'un Spot WASH au Cambodge."
+  image="/assets/images/hero/wash-project-hero.webp"
+>
+  <p class="retour"><a class="container" href="/projets/wash-project/">← Retour au programme Eau & Santé</a></p>
+  <EtapesProgramme
+    niveau="h1"
+    data={etapesProgramme}
+    titre="24 étapes pour un impact durable"
+    intro="De la première rencontre avec les autorités du village jusqu'au suivi des familles et à l'entretien des installations, découvrez comment chaque Spot WASH prend vie, étape par étape."
+  />
+  <DonationBanner />
+</BaseLayout>
+
+<style>
+  .retour {
+    margin: 0;
+    /* Sous l'en-tête fixe. */
+    padding-top: clamp(6.5rem, 11vw, 9rem);
+    margin-bottom: clamp(-5rem, -6vw, -2.5rem);
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(#0a4249 80%, transparent);
+  }
+
+  .retour a {
+    display: block;
+    color: #ffc56f;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .retour a:hover {
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+// Petites icônes au trait (24 × 24) pour les listes et les grilles sans photo.
+const traits = {
+  goutte: '<path d="M12 3.2s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2.6 2.7"/>',
+  soleil: '<circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/>',
+  pousse: '<path d="M12 21v-9"/><path d="M12 13c0-4 2.6-6.6 7.5-6.8C19.6 11 17 13.4 12 13z"/><path d="M12 16c0-3.2-2.2-5.4-6.9-5.6C5 14.4 7.4 16.5 12 16z"/>',
+  beche: '<path d="M14.5 9.5 7 17"/><path d="m17.2 3.6 3.2 3.2M18.8 5.2l-4.3 4.3"/><path d="M5.2 13.6 3.4 19a1.2 1.2 0 0 0 1.6 1.6l5.4-1.8z"/>',
+  livre: '<path d="M12 6.5C10 5 7 4.6 3.5 5v13.5c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5C17 4.6 14 5 12 6.5z"/><path d="M12 6.5V20"/>',
+  poule: '<path d="M4 9.5c1.5 1 3 1.2 4.5.2C10.5 8.3 11 5 14 5a3 3 0 0 1 3 3v3.5c0 3.6-2.7 6-6.3 6S4.5 15 4 9.5z"/><path d="m17 7.5 2.8 1L17 9.8M10 17.5V21M13 17.2V21"/><path d="M14 8.1v.1"/>',
+  personnes: '<circle cx="8.5" cy="8.5" r="3"/><path d="M2.8 19.5c.3-3.4 2.5-5.5 5.7-5.5s5.4 2.1 5.7 5.5"/><path d="M15.5 5.8a3 3 0 0 1 0 5.4M17 14.3c2.5.5 4 2.4 4.2 5.2"/>',
+  mains: '<path d="M12 20.5C6.5 17 3.5 13.7 3.5 9.8A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 8.5 1.8c0 3.9-3 7.2-8.5 10.7z"/>',
+  chute: '<path d="M4 5v14.5h16"/><path d="m7.5 9 4 4 2.5-2.5 5 5"/><path d="M19 11.8v3.7h-3.7"/>',
+  porte: '<path d="M6 20.5V4.5h12v16M3.5 20.5h17"/><path d="M14.8 12.3v.8"/>',
+  valise: '<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.2A1.2 1.2 0 0 1 10.2 4h3.6A1.2 1.2 0 0 1 15 5.2v2.3M3.5 13h17"/>',
+  outil: '<path d="M14.7 6.6a4 4 0 0 1 5-1.2l-2.6 2.6 1.5 2 2.5-1.8a4 4 0 0 1-5.5 4.6l-6.9 6.9a2 2 0 0 1-2.9-2.9l6.9-6.9a4 4 0 0 1 2-3.3z"/>',
+  maison: '<path d="m3.5 11.5 8.5-7.5 8.5 7.5"/><path d="M5.8 9.8v10h12.4v-10M10 19.8v-5.3h4v5.3"/>',
+  boussole: '<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  oeil: '<path d="M2.8 12S6 6 12 6s9.2 6 9.2 6-3.2 6-9.2 6-9.2-6-9.2-6z"/><circle cx="12" cy="12" r="2.8"/>',
+  bouclier: '<path d="M12 3.5 5 6v5.5c0 4.3 2.7 7.3 7 9 4.3-1.7 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/>',
+  etincelle: '<path d="M12 3.5c.6 4.7 3.3 7.9 8.5 8.5-5.2.6-7.9 3.8-8.5 8.5-.6-4.7-3.3-7.9-8.5-8.5 5.2-.6 7.9-3.8 8.5-8.5z"/>',
+  chemin: '<path d="M6 20.5h9a3.8 3.8 0 0 0 0-7.6H9a3.8 3.8 0 0 1 0-7.6h7"/><circle cx="18" cy="5.3" r="1.9"/><circle cx="4.2" cy="20.2" r=".9"/>',
+};
+export type NomIcone = keyof typeof traits;
+interface Props { nom: NomIcone }
+const { nom } = Astro.props;
+---
+
+<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={traits[nom]} />

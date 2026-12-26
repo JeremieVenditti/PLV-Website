@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Hero from '../../../components/Hero.astro';
 import Stats from '../../../components/Stats.astro';
 import Photo from '../../../components/Photo.astro';
+import { photo } from '../../../data/photos';
 
 const washImage = '/assets/images/wash';
 const survey = 'Enquête socio-économique du Cambodge, 2023';
@@ -31,24 +32,32 @@ const solutions = [
   {
     title: 'Forage de puits profonds',
     text: "Depuis plus de 10 ans, notre équipe spécialisée réalise des forages adaptés aux conditions géologiques pour atteindre les nappes souterraines et offrir aux communautés un accès durable à l'eau.",
+    image: photo(`${washImage}/solution-forage.webp`, `${washImage}/equipe-forage.webp`),
+    alt: 'L’équipe de Partage la Vie travaille avec sa foreuse sur le terrain',
   },
   {
     title: 'Pompes et équipements',
     text: "Nous installons des pompes manuelles, électriques ou solaires, adaptées aux besoins des communautés et aux conditions locales, ainsi que les équipements nécessaires pour faciliter l'accès à l'eau et assurer la durabilité des installations.",
+    image: photo(`${washImage}/solution-pompes.webp`, `${washImage}/puits-communautaire.webp`),
+    alt: 'Une femme actionne une pompe manuelle dans un village',
   },
   {
     title: "Analyse et filtration de l'eau",
     text: "Nous analysons la qualité de l'eau et installons des systèmes de filtration et de purification adaptés, des filtres familiaux aux installations de grande capacité, pour permettre une consommation en toute sécurité.",
+    image: photo(`${washImage}/solution-filtration.webp`, `${washImage}/collaboration-locale.webp`),
+    alt: 'Un système de filtration de l’eau installé par l’équipe',
   },
   {
     title: 'Réhabilitation et entretien',
     text: "Nous réparons et améliorons les puits et installations existants afin de prolonger leur durée de vie. Nous encourageons également les communautés à participer à leur entretien pour préserver durablement l'accès à l'eau.",
+    image: photo(`${washImage}/solution-entretien.webp`, `${washImage}/gestion-de-eau.webp`),
+    alt: 'Travaux sur un point d’eau dans un village',
   },
 ];
 
 const impact = [
   {
-    figure: '212',
+    figure: '638',
     title: 'puits réalisés',
     text: "Des points d'eau créés pour répondre aux besoins des communautés et faciliter durablement leur accès à l'eau.",
     image: 'puits-communautaire.webp',
@@ -109,17 +118,17 @@ const impact = [
         <p class="lead"><strong>Des solutions concrètes et durables pour l'accès à l'eau potable, adaptées aux besoins des communautés.</strong></p>
         <p>Au Cambodge, chaque village présente des besoins et des conditions géologiques différents. Nos équipes travaillent en étroite collaboration avec les communautés locales pour faciliter l'accès à une eau potable de qualité et assurer la durabilité des installations.</p>
       </div>
-      <ol class="water-solutions" role="list">
-        {solutions.map((solution, index) => (
+      <ul class="water-solutions" role="list">
+        {solutions.map((solution) => (
           <li>
-            <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <Photo src={solution.image} alt={solution.alt} ratio="landscape" radius="none" />
             <div>
               <h3>{solution.title}</h3>
               <p>{solution.text}</p>
             </div>
           </li>
         ))}
-      </ol>
+      </ul>
     </div>
   </section>
 
@@ -180,10 +189,7 @@ const impact = [
         <p>M. Tan vit avec trois de ses petits-enfants dans le nord du Cambodge. Depuis qu’un puits a été installé près de chez lui, il peut cultiver des légumes et des arbres fruitiers pour nourrir sa famille.</p>
         <a class="button" href="https://stoppauvrete.ch/leau-potable-premier-pas-pour-sortir-de-la-pauvrete/">Découvrir leur histoire</a>
       </div>
-      <div>
-        <Photo src={`${washImage}/quotidien-au-puits.webp`} alt="Une personne remplit des bidons d’eau à une pompe de village au Cambodge" ratio="landscape" />
-        <p class="water-caption">Photo publiée par StopPauvreté avec le récit de M. Tan.</p>
-      </div>
+      <Photo src={`${washImage}/quotidien-au-puits.webp`} alt="Une personne remplit des bidons d’eau à une pompe de village au Cambodge" ratio="landscape" />
     </div>
   </section>
 </BaseLayout>
@@ -216,38 +222,70 @@ const impact = [
 
   .water-solutions {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
-    gap: 1rem;
+    gap: clamp(1rem, 2vw, 1.5rem);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .water-solutions li {
+    position: relative;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: clamp(0.8rem, 2vw, 1.25rem);
-    align-items: start;
-    padding: clamp(1.2rem, 3vw, 2rem);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-white);
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-water);
+    color: var(--color-white);
+    box-shadow: var(--shadow-md);
   }
 
-  .water-solutions span {
-    color: var(--color-accent-dark);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
+  .water-solutions li > div {
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+  }
+
+  .water-solutions h3 {
+    margin-bottom: 0.7rem;
+    font-size: clamp(1.4rem, 2.6vw, 1.95rem);
+    line-height: 1.15;
+  }
+
+  .water-solutions p {
+    color: rgb(255 255 255 / 0.86);
+  }
+
+  .water-solutions :global(.photo img) {
+    transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .water-solutions li:hover :global(.photo img) {
+      transform: scale(1.04);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .water-solutions {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .water-solutions li {
+      align-content: start;
+      grid-column: span 5;
+      grid-template-rows: auto 1fr;
+    }
+
+    .water-solutions li:nth-child(1),
+    .water-solutions li:nth-child(4) {
+      grid-column: span 7;
+    }
+
+    .water-solutions li:nth-child(n) :global(.photo) {
+      height: clamp(15rem, 27vw, 21rem);
+      aspect-ratio: auto;
+    }
   }
 
   .water-feature .water-source {
     color: #d8ece9;
-    font-size: 0.84rem;
-  }
-
-  .water-caption {
-    margin-top: 0.65rem;
-    color: var(--color-muted);
     font-size: 0.84rem;
   }
 

@@ -24,20 +24,22 @@ Les photos web optimisées vont dans `public/assets/images/` aux chemins exacts 
 dans [`HANDOFF.md`](./HANDOFF.md). Les sources haute résolution vont dans
 `assets/images-source/` et sont ignorées par Git.
 
-## Photos et textes des parents
+## L’espace des parents
+
+Une page à une adresse cachée, `/photos-et-textes-…/`, où Papa et Maman changent les textes, laissent des messages et déposent photos et vidéos. Jérémie y voit tout et peut répondre.
 
 ```sh
-npm run parents:page                       # refait « Pour les parents/Photos et textes PLV.html »
-npm run parents:ranger -- "chemin/du.zip"  # range les photos reçues au bon endroit
+npm run parents:page                      # refait la page après un changement du site (sur un Mac)
+npm run parents:recevoir                  # va chercher ce qu’ils ont mis en ligne
+npm run parents:recevoir -- "fichier.zip" # ou un zip téléchargé depuis l’espace
 ```
 
-La page montre chaque emplacement du site, entouré en orange. Les parents y déposent leurs
-photos, répondent aux questions, puis envoient le fichier zip créé. `parents:ranger` convertit
-les photos, garde une copie de celles remplacées dans `assets/images-source/` et écrit les
-réponses dans `Pour les parents/Reçu <date>/Réponses.md`. Rien n’est publié sans `git push`.
+`parents:recevoir` ne traite que les nouveautés : il place les photos (WebP, anciennes gardées dans `assets/images-source/`) et écrit le reste dans `Pour les parents/Reçu <date>/Réponses.md`. Les textes se changent ensuite à la main. Rien n’est publié sans `git push`.
 
-`Pour les parents/` est ignoré par Git, car ce dépôt est public. Les questions et les noms des
-emplacements se modifient dans `Pour les parents/contenu.mjs`. À lancer sur un Mac.
+- Les tâches et les questions se modifient dans `Pour les parents/contenu.mjs`. Ce dossier est ignoré par Git, car le dépôt est public. `Lien.json` y contient les liens complets et la clé : sans elle, ni la page ni les réponses ne sont lisibles.
+- Tout est chiffré dans le navigateur avant l’envoi. `api/espace.js` range les fichiers dans un Vercel Blob privé (variable `BLOB_READ_WRITE_TOKEN`). Sans ce rangement, la page garde tout sur l’appareil et propose le zip.
+- Avec `npm run dev`, les essais vont dans `Pour les parents/essai/`.
 
-`parents:page` prépare aussi la version en ligne dans `public/photos-et-textes-…/`. Elle est
-chiffrée, et la clé se trouve seulement dans le lien complet (`Pour les parents/Lien.json`).
+## Commentaires sur les pages
+
+Avec `npm run dev`, le bouton « Comment » en bas à droite permet de cliquer sur un élément et d’y laisser une note. Les notes vont dans `Pour les parents/Commentaires.json` (hors Git). Rien de cela n’est présent dans le site construit.

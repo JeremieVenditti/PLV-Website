@@ -1,23 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
-import PhotoCard from '../components/PhotoCard.astro';
+import Atouts from '../components/Atouts.astro';
+import Constats from '../components/Constats.astro';
+import type { NomIcone } from '../components/IconeTrait.astro';
 import Photo from '../components/Photo.astro';
 import Testimonial from '../components/Testimonial.astro';
 import CtaBanner from '../components/CtaBanner.astro';
 
-const mission = [
-  ['Développement durable', 'Nous accompagnons les communautés dans des projets à long terme, durables et respectueux de leur contexte.'],
-  ['Autonomie des bénéficiaires', 'Nos actions visent à rendre chaque personne actrice de son avenir, et non dépendante d’une aide extérieure.'],
-  ['Éducation et formation', 'Nous croyons que la scolarisation et l’apprentissage sont les fondations d’un changement réel et profond.'],
-  ['Dignité pour tous', 'Chaque individu a droit à une vie digne, à des opportunités justes et à une place dans la société.'],
+const mission: { titre: string; texte: string; icone: NomIcone }[] = [
+  { titre: 'Développement durable', icone: 'pousse', texte: 'Nous accompagnons les communautés dans des projets à long terme, durables et respectueux de leur contexte.' },
+  { titre: 'Autonomie des bénéficiaires', icone: 'chemin', texte: 'Nos actions visent à rendre chaque personne actrice de son avenir, et non dépendante d’une aide extérieure.' },
+  { titre: 'Éducation et formation', icone: 'livre', texte: 'Nous croyons que la scolarisation et l’apprentissage sont les fondations d’un changement réel et profond.' },
+  { titre: 'Dignité pour tous', icone: 'bouclier', texte: 'Chaque individu a droit à une vie digne, à des opportunités justes et à une place dans la société.' },
 ];
 
-const values = [
-  ['Humanité d’abord', 'L’humain est toujours au centre, sans distinction de race, religion, sexe ou origine.'],
-  ['Partage équitable', 'Partage de savoirs, de ressources, d’opportunités : chacun a quelque chose à donner et à recevoir.'],
-  ['Respect mutuel', 'Nous valorisons les traditions et les croyances locales, dans une logique de dialogue et de collaboration.'],
-  ['Espérance active', 'Notre engagement est inspiré d’une foi vivante et d’un désir concret d’agir avec amour et justice.'],
+const values: { titre: string; texte: string; icone: NomIcone }[] = [
+  { titre: 'Humanité d’abord', icone: 'mains', texte: 'L’humain est toujours au centre, sans distinction de race, religion, sexe ou origine.' },
+  { titre: 'Partage équitable', icone: 'personnes', texte: 'Partage de savoirs, de ressources, d’opportunités : chacun a quelque chose à donner et à recevoir.' },
+  { titre: 'Respect mutuel', icone: 'oeil', texte: 'Nous valorisons les traditions et les croyances locales, dans une logique de dialogue et de collaboration.' },
+  { titre: 'Espérance active', icone: 'etincelle', texte: 'Notre engagement est inspiré d’une foi vivante et d’un désir concret d’agir avec amour et justice.' },
 ];
 
 const team = [
@@ -26,6 +28,9 @@ const team = [
   { name: 'Laurent Lavigne', role: 'Trésorier', bio: 'Responsable de la gestion financière et de la transparence des comptes de l’association depuis sa création.', image: '/assets/images/team/laurent-lavigne.webp' },
   { name: 'Damaris Waroux', role: 'Vente équitable', bio: 'Aux côtés d’Annette Hirtzel, elle anime les activités de vente équitable qui contribuent à l’autofinancement des frais administratifs de l’association.', image: '/assets/images/team/damaris-waroux.webp' },
 ];
+
+// À remplir avec les réponses des parents : { name, role, image: '/assets/images/team/cambodge-prenom.webp' }.
+const equipeCambodge: { name: string; role: string; image: string }[] = [];
 ---
 
 <BaseLayout
@@ -48,21 +53,17 @@ const team = [
         <h2>Mission &amp; Vision</h2>
         <p>Notre mission est de contribuer au développement de communautés défavorisées en Asie, en particulier au Cambodge, par des projets éducatifs, économiques et sociaux. Nous croyons à un développement durable, inclusif et équitable, où chaque bénéficiaire devient acteur de son avenir.</p>
       </div>
-      <div class="text-grid text-grid--four">
-        {mission.map(([title, text]) => <article class="text-card"><h3>{title}</h3><p>{text}</p></article>)}
-      </div>
+      <Atouts atouts={mission} />
     </div>
   </section>
 
   <section class="section">
-    <div class="container">
-      <div class="section-heading">
+    <div class="container two-column valeurs">
+      <div class="valeurs__intro">
         <h2>Nos valeurs</h2>
         <p>À Partage la Vie, nous plaçons l'humain au cœur de chaque action, quelle que soit son origine, sa religion, son sexe ou sa culture. Nous croyons en la richesse de l'échange : chacun a quelque chose à donner et à recevoir. La pauvreté matérielle n'efface ni la générosité de cœur, ni la volonté d'apprendre, ni la force de résilience de ceux que nous accompagnons.</p>
       </div>
-      <div class="text-grid text-grid--four">
-        {values.map(([title, text]) => <article class="text-card"><h3>{title}</h3><p>{text}</p></article>)}
-      </div>
+      <Constats constats={values} />
     </div>
   </section>
 
@@ -109,15 +110,22 @@ const team = [
     </div>
   </section>
 
-  <section class="section section--sand">
+  <section id="equipe-cambodge" class="section section--sand">
     <div class="container">
-      <div class="section-heading"><h2>Impact &amp; résultats</h2></div>
-      <div class="cards-grid cards-grid--four">
-        <PhotoCard title="Insertion des femmes" text="Nos projets ont permis à de nombreuses femmes rurales d'acquérir un revenu stable et de valoriser leur savoir-faire." image="/assets/images/entrepreunariat/insertion-des-femmes.webp" alt="Femme exerçant une activité génératrice de revenus" />
-        <PhotoCard title="Accès à la formation" text="Nous avons ouvert des portes vers des formations professionnelles pour des jeunes sans diplômes." image="/assets/images/entrepreunariat/acces-a-la-formation.webp" alt="Jeunes en formation professionnelle" />
-        <PhotoCard title="Développement économique local" text="Des familles entières ont pu structurer de petites entreprises durables, avec un véritable impact communautaire." image="/assets/images/entrepreunariat/developpement-economique-local.webp" alt="Petite entreprise locale" />
-        <PhotoCard title="Mobilisation internationale" text="Des volontaires venus de plusieurs pays s'engagent chaque année, apportant soutien, compétences et échanges humains riches." image="/assets/images/team/mobilisation-internationale.webp" alt="Volontaires internationaux avec l’équipe locale" />
-      </div>
+      <div class="section-heading"><h2>Notre équipe au Cambodge</h2></div>
+      {/* Photo de groupe d'abord, puis un portrait par personne dès que les noms et les photos arrivent. */}
+      <Photo src="/assets/images/team/equipe-cambodge.webp" alt="L’équipe de Partage la Vie au Cambodge" ratio="wide" />
+      {equipeCambodge.length > 0 && (
+        <ul class="equipe-cambodge" role="list">
+          {equipeCambodge.map((personne) => (
+            <li>
+              <Photo src={personne.image} alt={`Portrait de ${personne.name}`} ratio="square" />
+              <h3>{personne.name}</h3>
+              <p class="article-meta">{personne.role}</p>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   </section>
 
@@ -135,6 +143,28 @@ const team = [
 </BaseLayout>
 
 <style>
+  @media (min-width: 58rem) {
+    .valeurs__intro {
+      position: sticky;
+      top: 8rem;
+      align-self: start;
+    }
+  }
+
+  .equipe-cambodge {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .equipe-cambodge h3 {
+    margin: 0.9rem 0 0.2rem;
+    font-size: 1.15rem;
+  }
+
   .testimonials {
     display: grid;
     gap: 2rem;

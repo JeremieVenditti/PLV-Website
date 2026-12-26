@@ -1,0 +1,184 @@
+---
+// Éducation : toutes les activités du Centre Roubroum dans une seule section.
+// Ordinateur : la liste à gauche, la grande photo à droite. Téléphone : la photo s'ouvre dans la liste.
+import { existsSync } from 'node:fs';
+
+interface Activite { titre: string; texte: string; image: string; alt: string }
+interface Props { groupes: { titre: string; activites: Activite[] }[] }
+const { groupes } = Astro.props;
+// Ouverte au départ : la première activité qui a déjà sa photo.
+const toutes = groupes.flatMap((groupe) => groupe.activites);
+const premiere = toutes.find((a) => existsSync(`public${a.image}`)) ?? toutes[0];
+---
+
+<div class="centre" data-centre>
+  {groupes.map((groupe) => (
+    <section class="centre__groupe">
+      <h3>{groupe.titre}</h3>
+      {groupe.activites.map((activite) => {
+        const ouvert = activite === premiere;
+        return (
+          <article class:list={['centre__activite', { 'is-open': ouvert }]}>
+            <h4><button type="button" aria-expanded={ouvert ? 'true' : 'false'}>{activite.titre}<span aria-hidden="true"></span></button></h4>
+            <div class="centre__detail">
+              <img src={activite.image} data-chemin={activite.image} alt={activite.alt} loading="lazy" onerror="this.onerror=null;this.classList.add('is-missing');this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E'" />
+              <p>{activite.texte}</p>
+            </div>
+          </article>
+        );
+      })}
+    </section>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-centre]').forEach((centre) => {
+    const activites = [...centre.querySelectorAll<HTMLElement>('.centre__activite')];
+    activites.forEach((activite) => {
+      activite.querySelector('button')?.addEventListener('click', () => {
+        const grand = window.matchMedia('(min-width: 58rem)').matches;
+        const ouvrir = grand || !activite.classList.contains('is-open');
+        activites.forEach((autre) => {
+          const ouvert = autre === activite && ouvrir;
+          autre.classList.toggle('is-open', ouvert);
+          autre.querySelector('button')?.setAttribute('aria-expanded', String(ouvert));
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .centre {
+    position: relative;
+    display: grid;
+    gap: clamp(1.8rem, 3vw, 2.4rem);
+  }
+
+  h3 {
+    margin-bottom: 0.4rem;
+    color: var(--color-accent-dark);
+    font-size: 1.15rem;
+  }
+
+  .centre__activite {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .centre__activite:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  h4 {
+    margin: 0;
+  }
+
+  button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+    border: 0;
+    background: none;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  button:hover {
+    color: var(--color-water);
+  }
+
+  button span {
+    position: relative;
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    color: var(--color-accent-dark);
+  }
+
+  button span::before,
+  button span::after {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    margin-top: -1px;
+    background: currentColor;
+    content: '';
+    transition: transform 220ms ease;
+  }
+
+  button span::after {
+    transform: rotate(90deg);
+  }
+
+  .is-open button span::after {
+    transform: none;
+  }
+
+  .centre__detail {
+    display: none;
+    padding-bottom: 1.4rem;
+  }
+
+  .is-open .centre__detail {
+    display: block;
+  }
+
+  .centre__detail p {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .centre__detail img {
+    width: 100%;
+    margin-bottom: 1rem;
+    border-radius: var(--radius-lg);
+    aspect-ratio: 4 / 3;
+    background: var(--color-placeholder);
+    object-fit: cover;
+  }
+
+  .centre__detail img:global(.is-missing) {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='40'%3E%3Ctext x='110' y='26' font-family='sans-serif' font-size='19' font-weight='600' fill='%23525550' text-anchor='middle'%3EPhoto %C3%A0 venir%3C/text%3E%3C/svg%3E") center no-repeat,
+      var(--color-placeholder);
+  }
+
+  @media (min-width: 58rem) {
+    .centre {
+      min-height: 42rem;
+      align-content: start;
+      padding-right: calc(52% + clamp(2rem, 4vw, 4rem));
+    }
+
+    .centre__detail img {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 52%;
+      height: 100%;
+      max-height: 46rem;
+      margin: 0;
+      aspect-ratio: auto;
+      animation: apparait 420ms ease;
+    }
+  }
+
+  @keyframes apparait {
+    from { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .centre__detail img { animation: none; }
+  }
+</style>

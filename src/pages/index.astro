@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import PhotoCard from '../components/PhotoCard.astro';
-import DonationBanner from '../components/DonationBanner.astro';
+import AppelImpact from '../components/AppelImpact.astro';
 import Photo from '../components/Photo.astro';
 import Stats from '../components/Stats.astro';
 import TestimonialCarousel from '../components/TestimonialCarousel.astro';
@@ -115,14 +115,7 @@ const homeTestimonials = [
     </div>
   </section>
 
-  <section class="section section--tight section--water">
-    <div class="container section-heading">
-      <p class="eyebrow">Faites une différence</p>
-      <h2 class="cta-heading">Ensemble, construisons<br />un impact durable.</h2>
-      <p><em>Reconnue d’utilité publique en Suisse, PLV vous permet de bénéficier de déductions fiscales sur vos dons, selon la législation en vigueur.</em></p>
-    </div>
-  </section>
-  <DonationBanner />
+  <AppelImpact image="/assets/images/wash/puits-communautaire.webp" alt="Une femme pompe de l’eau à un puits de village au Cambodge" />
 
   <section class="section">
     <div class="container">

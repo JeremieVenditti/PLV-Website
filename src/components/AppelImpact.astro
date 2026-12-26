@@ -1,0 +1,88 @@
+---
+// Accueil : un seul grand appel au don (avant : un bandeau bleu puis un bandeau orange).
+interface Props { image: string; alt: string }
+const { image, alt } = Astro.props;
+---
+
+<section class="appel" aria-labelledby="appel-titre">
+  <div class="appel__photo"><img src={image} alt={alt} loading="lazy" /></div>
+  <div class="appel__copie">
+    <p class="eyebrow">Faites une différence</p>
+    <h2 id="appel-titre">Ensemble, construisons un impact durable.</h2>
+    <p class="appel__fort">Chaque don est transformé en actions concrètes sur le terrain.</p>
+    <p>Votre générosité devient un puits, une formation, une salle de classe ou une nouvelle opportunité pour une famille.</p>
+    <a class="button" href="/faire-un-don/">Faire un don</a>
+    <p class="appel__note">Reconnue d’utilité publique en Suisse, PLV vous permet de bénéficier de déductions fiscales sur vos dons, selon la législation en vigueur.</p>
+  </div>
+</section>
+
+<style>
+  .appel {
+    display: grid;
+    background: var(--color-water);
+    color: var(--color-white);
+  }
+
+  .appel__photo {
+    position: relative;
+    min-height: clamp(17rem, 60vw, 26rem);
+  }
+
+  .appel__photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .appel__copie {
+    padding: clamp(2.75rem, 7vw, 6.5rem) clamp(1.25rem, 6vw, 6rem);
+  }
+
+  .appel .eyebrow {
+    color: #ffc56f;
+  }
+
+  h2 {
+    margin-bottom: 1.5rem;
+    text-wrap: balance;
+  }
+
+  .appel__copie > p:not(.eyebrow) {
+    max-width: 36rem;
+  }
+
+  .appel__fort {
+    margin-bottom: 0.6rem;
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .button {
+    margin-top: 1rem;
+  }
+
+  .appel__note {
+    margin: 2.2rem 0 0;
+    padding-top: 1.3rem;
+    border-top: 1px solid rgb(255 255 255 / 0.25);
+    color: rgb(255 255 255 / 0.82);
+    font-size: 0.92rem;
+  }
+
+  @media (min-width: 58rem) {
+    .appel {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    }
+
+    .appel__photo {
+      min-height: 100%;
+    }
+
+    .appel__copie {
+      max-width: 48rem;
+    }
+  }
+</style>

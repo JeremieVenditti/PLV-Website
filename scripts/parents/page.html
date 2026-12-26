@@ -4,292 +4,442 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Photos et textes pour Partage la Vie</title>
+<meta name="referrer" content="no-referrer">
+<title>L’espace Partage la Vie</title>
 <style>
 /*POLICES*/
-:root{--encre:#153235;--doux:#4f676b;--papier:#fffdf8;--sable:#f4efe5;--eau:#0b4f55;--eau-clair:#d8ece9;--orange:#e99524;--orange-fonce:#a75513;--bord:#d3dad7;--gris:#dcdcd7}
+:root{--encre:#153235;--doux:#4f676b;--papier:#fffdf8;--sable:#f4efe5;--eau:#0b4f55;--eau-clair:#d8ece9;--orange:#e99524;--orange-fonce:#a75513;--bord:#d3dad7;--champ:#8fa1a2;--gris:#dcdcd7}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--papier);color:var(--encre);font:400 1.125rem/1.55 "General Sans","Avenir Next",Arial,sans-serif;padding-bottom:6rem}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:1.6rem;font-weight:600;letter-spacing:-.015em;line-height:1.2}
-h3{font-size:1.2rem;font-weight:600;line-height:1.3}
-.cadre{max-width:66rem;margin:0 auto;padding:0 1.25rem}
-.intro{padding-top:2.5rem;padding-bottom:1.75rem;display:grid;gap:.75rem}
-.intro p{max-width:42rem;color:var(--doux)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--encre);font:400 1.125rem/1.55 "General Sans","Avenir Next",Arial,sans-serif}
+h1,h2,h3,p,figure,ul{margin:0;padding:0}
+h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:1.45rem;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+h3{font-size:1.125rem;font-weight:600;line-height:1.35}
+.cadre{max-width:74rem;margin:0 auto;padding:0 1.25rem}
+.doux{color:var(--doux)}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.bouton{border:0;border-radius:.6rem;background:var(--eau);color:#fff;padding:.7rem 1.2rem;font-weight:600}
+.bouton{border:0;border-radius:.6rem;background:var(--eau);color:#fff;padding:.75rem 1.3rem;font-weight:600}
 .bouton:hover{background:#083d42}
-.bouton[disabled]{background:#9db0b1;cursor:default}
-.lien{border:0;background:none;padding:.3rem 0;color:var(--orange-fonce);text-decoration:underline;text-underline-offset:.2em}
-.barre{position:sticky;top:0;z-index:20;background:var(--papier);border-bottom:1px solid var(--bord)}
-.barre .cadre{display:flex;gap:1.5rem;align-items:center}
-.onglet{border:0;background:none;padding:1rem 0 .8rem;font-weight:600;color:var(--doux);border-bottom:4px solid transparent}
-.onglet[aria-selected=true]{color:var(--encre);border-color:var(--orange)}
-.onglet span{font-weight:400;font-variant-numeric:tabular-nums}
-.etat{margin-left:auto;color:var(--doux);font-size:1rem}
-.filtres{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;padding-top:1.5rem;padding-bottom:.5rem}
-.filtres select{padding:.5rem .7rem;border:1px solid #8fa1a2;border-radius:.5rem;background:#fff}
-.filtres label{display:flex;gap:.5rem;align-items:center}
-input[type=checkbox],input[type=radio]{width:1.25rem;height:1.25rem;accent-color:var(--eau);flex:none;margin:0}
-.page{padding-top:2.25rem}
-.page>h2{padding-bottom:.9rem;display:flex;flex-wrap:wrap;gap:.25rem .8rem;align-items:baseline}
-.page>h2 small{font-size:1rem;font-weight:400;color:var(--doux);letter-spacing:0}
-.place{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 1.75rem;padding:1.5rem 0;border-top:1px solid var(--bord)}
-.place header{grid-column:1/-1;display:grid;gap:.2rem}
-.place header p{color:var(--doux);max-width:46rem}
-.ici{margin:0}
-.ici img{display:block;width:100%;border:1px solid var(--bord);border-radius:.6rem}
-.ici figcaption{padding-top:.4rem;font-size:1rem;color:var(--doux)}
-.depot{position:relative;display:grid;place-items:center;text-align:center;margin:auto;border:3px dashed #8fa1a2;border-radius:.6rem;background:var(--sable);overflow:hidden;cursor:pointer;padding:0}
-.depot span{padding:1rem;display:grid;gap:.2rem;justify-items:center}
-.depot b{font-weight:600}
-.depot small{font-size:1rem;color:var(--doux)}
+.bouton.second{background:none;color:var(--eau);box-shadow:inset 0 0 0 2px var(--eau)}
+.bouton.second:hover{background:var(--eau-clair)}
+.lien{border:0;background:none;padding:.35rem 0;color:var(--orange-fonce);text-decoration:underline;text-underline-offset:.2em;text-align:left}
+.haut{position:sticky;top:0;z-index:20;background:var(--eau);color:#fff}
+.haut .cadre{display:flex;gap:.4rem 1.5rem;align-items:center;min-height:3.6rem}
+.haut button{border:0;background:none;color:#fff;font-weight:600;padding:.6rem 0}
+.haut button{white-space:nowrap}
+@media(max-width:34rem){.haut .cadre{flex-wrap:wrap;justify-content:space-between;row-gap:0}.haut .etat{flex-basis:100%;margin:0;padding-bottom:.5rem;text-align:left}.haut .etat:empty{display:none}}
+.haut :focus-visible{outline-color:#fff}
+.etat{margin-left:auto;font-size:1rem;text-align:right;line-height:1.3}
+main.cadre{padding-top:2.25rem;padding-bottom:5rem;outline:0}
+.qui{display:grid;gap:1.5rem;padding-top:8vh;max-width:40rem}
+.qui .choix-qui{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.qui .choix-qui button{border:2px solid var(--eau);background:#fff;border-radius:.8rem;padding:2rem 1rem;font-size:1.6rem;font-weight:600}
+.qui .choix-qui button:hover{background:var(--eau-clair)}
+.tete{display:grid;gap:.7rem;justify-items:start;max-width:44rem}
+.jauge{width:min(100%,26rem);height:.7rem;border-radius:1rem;background:var(--gris);overflow:hidden}
+.jauge i{display:block;height:100%;background:var(--orange)}
+.bloc{padding-top:3rem;display:grid;gap:1rem}
+.bloc>section{display:grid;gap:1rem;justify-items:start}.bloc>section .champ,.bloc>section .messages{width:100%}
+.liste{list-style:none;display:grid;border-bottom:1px solid var(--bord)}
+.liste button{width:100%;display:grid;grid-template-columns:7rem minmax(0,1fr) auto;gap:.25rem 1.1rem;align-items:center;text-align:left;border:0;border-top:1px solid var(--bord);background:none;padding:.85rem .5rem .85rem 0}
+.liste button:hover{background:var(--sable)}
+.liste img{width:7rem;height:4.4rem;object-fit:cover;object-position:top;border-radius:.4rem;border:1px solid var(--bord);background:#fff;display:block}
+.liste b{font-weight:600;display:block;line-height:1.35}
+.liste small{font-size:1rem;color:var(--doux);display:block}
+.liste.sans-image button{grid-template-columns:minmax(0,1fr) auto}
+.marque{font-size:1rem;white-space:nowrap;color:var(--doux)}
+.marque.fini{color:var(--eau);font-weight:600}
+.marque.debut{color:var(--orange-fonce);font-weight:600}
+.partie{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:2rem 2.75rem;align-items:start;padding-top:1.5rem}
+.vue{position:sticky;top:4.6rem;display:grid;gap:.5rem}
+.vue button{padding:0;border:1px solid var(--bord);border-radius:.6rem;background:var(--sable);overflow:hidden;max-height:calc(100vh - 9rem);display:block;width:100%;cursor:zoom-in}
+.vue img{display:block;width:100%}
+.vue p{font-size:1rem;color:var(--doux)}
+.travail{display:grid;gap:2.5rem;min-width:0}
+.travail>section{display:grid;gap:.9rem;min-width:0}
+.dit{background:#fdebcf;border-radius:.6rem;padding:1rem 1.2rem;display:grid;gap:.2rem}
+.champ{width:100%;padding:.7rem .85rem;border:1px solid var(--champ);border-radius:.5rem;background:#fff;line-height:1.5;resize:none;overflow:hidden;display:block}
+.champ.titre{font-weight:600}
+.champ.change{border-color:var(--orange-fonce);box-shadow:0 0 0 1px var(--orange-fonce)}
+.texte{display:grid;gap:.15rem}
+.texte .sous{display:flex;gap:.2rem 1.2rem;flex-wrap:wrap;font-size:1rem;align-items:center}
+.alerte{color:var(--orange-fonce);font-weight:600}
+.fait{color:var(--eau);font-weight:600}
+input[type=checkbox],input[type=radio]{width:1.3rem;height:1.3rem;accent-color:var(--eau);flex:none;margin:.1rem 0 0}
+.coche{display:flex;gap:.6rem;align-items:flex-start}
+.photo{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:.75rem 1.1rem;padding:1.1rem 0;border-top:1px solid var(--bord);align-items:start}
+.depot{position:relative;display:grid;place-items:center;text-align:center;width:100%;border:3px dashed var(--champ);border-radius:.6rem;background:var(--sable);overflow:hidden;padding:0;min-height:7rem;max-height:15rem}
+.depot span{padding:.7rem;display:grid;gap:.1rem;position:relative}
+.depot small{font-size:1rem;color:var(--doux);line-height:1.3}
 .depot.survol,.vrac.survol{border-color:var(--orange);background:#fdebcf}
 .depot.plein{border:4px solid var(--eau);background:#fff}
 .depot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.depot{box-sizing:border-box;min-height:9rem}
-.sous{display:grid;gap:.5rem;padding-top:.6rem;font-size:1rem}
-.sous .ligne{display:flex;flex-wrap:wrap;gap:.3rem 1.25rem;align-items:center}
-.sous label{display:flex;gap:.5rem;align-items:center}
-.sous input[type=range]{flex:1;accent-color:var(--eau);min-width:8rem}
-.sous input[type=text],.question input[type=text],.question textarea{width:100%;padding:.6rem .75rem;border:1px solid #8fa1a2;border-radius:.5rem;background:#fff}
-.alerte{color:var(--orange-fonce);font-weight:600}
-.fait{color:var(--eau);font-weight:600}
-.vrac{border:3px dashed #8fa1a2;border-radius:.6rem;background:var(--sable);padding:1.5rem;display:grid;gap:.9rem;justify-items:start}
+.depot em{position:absolute;left:0;right:0;bottom:0;background:rgb(255 253 248/.94);font-style:normal;font-size:1rem;padding:.25rem .3rem;font-weight:600;line-height:1.25}
+.depot:not(.plein):hover em{background:var(--orange)}
+.photo .cote{display:grid;gap:.4rem;font-size:1rem}
+.photo .cote p{color:var(--doux)}
+.photo .cote p.alerte{color:var(--orange-fonce)}
+.photo .cote p.fait{color:var(--eau)}
+.photo input[type=range]{width:100%;accent-color:var(--eau)}
+.ligne{display:flex;flex-wrap:wrap;gap:.3rem 1.25rem;align-items:center}
+.vrac{border:3px dashed var(--champ);border-radius:.6rem;background:var(--sable);padding:1.2rem;display:grid;gap:.8rem;justify-items:start}
 .vignettes{display:flex;flex-wrap:wrap;gap:.75rem}
-.vignettes figure{margin:0;width:9rem;font-size:.95rem;overflow-wrap:anywhere}
-.vignettes img{width:9rem;height:6.75rem;object-fit:cover;border-radius:.4rem;display:block;background:var(--gris)}
-.question{padding:1.4rem 0;border-top:1px solid var(--bord);display:grid;gap:.7rem;max-width:46rem}
-.question p{color:var(--doux)}
-.question textarea{min-height:6rem;resize:vertical;line-height:1.5}
+.vignettes:empty{display:none}
+.vignettes figure{width:8rem;font-size:1rem;overflow-wrap:anywhere}
+.vignettes img{width:8rem;height:6rem;object-fit:cover;border-radius:.4rem;display:block;background:var(--gris)}
+.question{display:grid;gap:.6rem}
 .choix{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem}
-.choix label,.ok{display:flex;gap:.55rem;align-items:center}
-.pied{position:fixed;inset:auto 0 0;z-index:20;background:var(--eau);color:#fff}
-.pied .cadre{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:center;justify-content:space-between;padding-top:.8rem;padding-bottom:.8rem}
-.pied .bouton{background:var(--orange);color:#1d2a20}
-.pied .bouton:hover{background:#f3ad4c}
-dialog{border:0;border-radius:.9rem;padding:1.75rem;max-width:34rem;width:calc(100% - 2rem);color:inherit;background:var(--papier)}
-dialog::backdrop{background:rgb(11 40 43/.6)}
-dialog form{display:grid;gap:1rem}
-dialog ol{margin:0;padding-left:1.4rem;display:grid;gap:.5rem}
-dialog label{display:flex;gap:.6rem;align-items:flex-start}
-dialog .ligne{display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center}
-#message{position:fixed;left:50%;bottom:6rem;transform:translateX(-50%);background:var(--encre);color:#fff;padding:.8rem 1.2rem;border-radius:.6rem;z-index:30;max-width:calc(100% - 2rem)}
-.vide{padding:3rem 0;color:var(--doux)}
-@media(max-width:44rem){.place{grid-template-columns:minmax(0,1fr)}.barre .cadre{gap:1.1rem}.etat{display:none}.pied p{display:none}.pied .bouton{width:100%}}
+.fiche{display:grid;gap:.9rem;border:1px solid var(--champ);border-radius:.6rem;padding:1.1rem;background:#fff}
+.fiche label{display:grid;gap:.25rem}
+.fiche label.coche{display:flex}
+.fiche .photo{border:0;padding:0}
+.messages{display:grid;gap:.7rem}
+.messages:empty{display:none}
+.bulle{background:var(--eau-clair);border-radius:.6rem;padding:.7rem 1rem;max-width:34rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.bulle.moi{background:var(--sable);justify-self:end}
+.bulle small{display:flex;gap:1rem;font-size:1rem;color:var(--doux);white-space:normal}
+.fin{border-top:1px solid var(--bord);padding-top:1.5rem;display:flex;flex-wrap:wrap;gap:.8rem 1.25rem;align-items:center}
+dialog{border:0;padding:0;background:none;max-width:min(96vw,68rem);max-height:94vh;overflow:auto}
+dialog::backdrop{background:rgb(11 40 43/.75)}
+dialog img{display:block;width:100%;cursor:zoom-out}
+#message{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:var(--encre);color:#fff;padding:.8rem 1.2rem;border-radius:.6rem;z-index:30;width:max-content;max-width:calc(100% - 2rem)}
+@media(max-width:56rem){.partie{grid-template-columns:minmax(0,1fr)}.vue{position:static}.vue button{max-height:24rem}}
+@media(max-width:34rem){.liste button{grid-template-columns:4.6rem minmax(0,1fr)}.liste img{width:4.6rem;height:3.6rem;grid-row:span 2}.liste.sans-image button{grid-template-columns:minmax(0,1fr)}.photo{grid-template-columns:minmax(0,1fr)}.fin .bouton{width:100%}main{padding-top:1.5rem}}
 </style>
 </head>
 <body>
-<div class="cadre intro">
-  <h1>Les photos et les textes du site Partage la Vie</h1>
-  <p>Chaque emplacement est entouré en orange sur la vraie page. Glissez votre photo dans la case à côté, ou cliquez dessus pour la choisir.</p>
-  <p>Votre travail est gardé dans ce navigateur. Vous pouvez fermer la page et continuer un autre jour, sur le même appareil.</p>
-</div>
-<nav class="barre"><div class="cadre" role="tablist">
-  <button class="onglet" role="tab" id="t-photos" aria-controls="photos" aria-selected="true">Photos <span></span></button>
-  <button class="onglet" role="tab" id="t-textes" aria-controls="textes" aria-selected="false">Textes <span></span></button>
-  <span class="etat" role="status"></span>
-</div></nav>
-<main class="cadre">
-  <section id="photos" role="tabpanel" aria-labelledby="t-photos">
-    <div class="filtres">
-      <label>Page <select id="f-page"><option value="">Toutes les pages</option></select></label>
-      <label><input type="checkbox" id="f-tout"> Montrer aussi les photos déjà en place</label>
-    </div>
-    <div id="liste"></div>
-    <section class="page">
-      <h2>Vous ne savez pas où va une photo ?</h2>
-      <div class="vrac" id="vrac">
-        <p>Déposez-la ici, même plusieurs à la fois. Nous lui trouverons une place.</p>
-        <button class="bouton" type="button">Choisir des photos</button>
-        <div class="vignettes"></div>
-      </div>
-    </section>
-  </section>
-  <section id="textes" role="tabpanel" aria-labelledby="t-textes" hidden></section>
-</main>
-<footer class="pied"><div class="cadre">
-  <p>Vous pouvez envoyer en plusieurs fois, même si tout n’est pas fini.</p>
-  <button class="bouton" id="envoyer" type="button">Préparer l’envoi</button>
-</div></footer>
-<dialog id="envoi"><form method="dialog">
-  <h2>Préparer l’envoi</h2>
-  <p id="resume"></p>
-  <label><input type="checkbox" id="accord"> <span>Les personnes sur les photos sont d’accord d’être sur le site. Pour les enfants, un parent ou un responsable est d’accord.</span></label>
-  <ol><li>Cliquez sur « Créer le fichier ». Il arrive dans vos Téléchargements.</li><li>Envoyez ce fichier à Jérémie. S’il est trop lourd pour un e-mail, utilisez WhatsApp (en document) ou swisstransfer.com.</li></ol>
-  <div class="ligne"><button class="bouton" type="button" id="creer" disabled>Créer le fichier</button><button class="lien" value="fermer">Fermer</button></div>
-  <p id="cree" class="fait" role="status"></p>
-</form></dialog>
-<input type="file" id="fichier" accept="image/*,.heic,.heif" hidden>
+<header class="haut" hidden><div class="cadre"><button type="button" id="retour"></button><button type="button" id="changer" style="font-weight:400;text-decoration:underline;text-underline-offset:.2em">Changer de personne</button><span class="etat" role="status"></span></div></header>
+<main class="cadre" tabindex="-1"></main>
+<dialog id="grand" aria-label="Image agrandie"></dialog>
+<input type="file" id="fichier" hidden>
 <div id="message" role="status" hidden></div>
 <script>
 const DONNEES = /*DONNEES*/null;
+const { cle: CLE = '', qui: DU_LIEN } = window.PLV || {};
+const NOMS = { papa: 'Papa', maman: 'Maman', jeremie: 'Jérémie' };
 const $ = (s, r = document) => r.querySelector(s);
-const el = (balise, props = {}, ...enfants) => { const e = Object.assign(document.createElement(balise), props); e.append(...enfants.filter(x => x != null)); return e; };
-const etat = { photos: {}, notes: {}, sans: {}, cadrage: {}, vrac: [], reponses: {} };
-const urls = {};
-
-/* Garder le travail dans le navigateur */
-let base = null;
-const ouvrir = () => new Promise((ok, non) => { const r = indexedDB.open('plv-parents', 1);
-  r.onupgradeneeded = () => r.result.createObjectStore('x'); r.onsuccess = () => ok(r.result); r.onerror = () => non(r.error); });
-const operation = (mode, f) => new Promise((ok, non) => { const t = base.transaction('x', mode), r = f(t.objectStore('x'));
-  t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => non(t.error); });
-async function garder(cle, valeur) {
-  if (!base) return;
-  try { await operation('readwrite', s => valeur === undefined ? s.delete(cle) : s.put(valeur, cle)); $('.etat').textContent = 'Enregistré'; }
-  catch { $('.etat').textContent = ''; dire('Impossible d’enregistrer dans ce navigateur. Créez le fichier d’envoi avant de fermer la page.', 12000); }
-}
-const garderReste = () => garder('reste', { notes: etat.notes, sans: etat.sans, cadrage: etat.cadrage, reponses: etat.reponses, vrac: etat.vrac.map(v => v.id) });
+const el = (balise, props = {}, ...enfants) => { const { aria = {}, ...p } = props, e = Object.assign(document.createElement(balise), p);
+  for (const k in aria) e.setAttribute(k === 'role' ? k : 'aria-' + k, aria[k]); e.append(...enfants.flat().filter(x => x != null && x !== false)); return e; };
+const bouton = (texte, onclick, className = 'lien') => el('button', { type: 'button', className, textContent: texte, onclick });
+const nouveau = () => crypto.randomUUID?.() ?? [...crypto.getRandomValues(new Uint8Array(16))].map(o => o.toString(16).padStart(2, '0')).join('');
+const pluriel = (n, un, des = un + 's') => `${n} ${n > 1 ? des : un}`;
+const partie = id => DONNEES.sections.find(s => s.id === id);
+const nomPage = url => DONNEES.pages.find(p => p.url === url).nom;
+let moi = null;
+const memoire = { lire: k => { try { return localStorage.getItem(k); } catch { return null; } }, mettre: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+let appareil = memoire.lire('plv-appareil'); if (!appareil) memoire.mettre('plv-appareil', appareil = nouveau());
 
 let minuterie;
 function dire(texte, duree = 5000) { const m = $('#message'); m.textContent = texte; m.hidden = false; clearTimeout(minuterie); minuterie = setTimeout(() => m.hidden = true, duree); }
 
-/* Préparer une photo : même image, taille raisonnable. Si le navigateur ne sait pas la lire (HEIC), l'original part tel quel. */
+/* ---- Garder le travail. Chaque chose a une clé ; la version la plus récente gagne.
+   mien : ce qui a été écrit sur cet appareil. autres : ce qui vient des autres appareils. ---- */
+let base = null, mien = {}, autres = {}, attente = [], sale = false;
+const ouvrir = () => new Promise((ok, non) => { const r = indexedDB.open('plv-parents', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('x'); r.onsuccess = () => ok(r.result); r.onerror = () => non(r.error); });
+const operation = (mode, f) => new Promise((ok, non) => { const t = base.transaction('x', mode), r = f(t.objectStore('x'));
+  t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => non(t.error); });
+const relire = k => base ? operation('readonly', s => s.get(k)) : Promise.resolve();
+const volatile = {};
+async function garder(k, v) {
+  if (!base) { volatile[k] = v; return; }
+  try { await operation('readwrite', s => v === undefined ? s.delete(k) : s.put(v, k)); }
+  catch (e) { volatile[k] = v; dire('Cet appareil n’a plus de place pour enregistrer. Gardez la page ouverte jusqu’à la fin de l’envoi.', 12000); }
+}
+const contenuFichier = async id => volatile['f:' + id] ?? await relire('f:' + id);
+const garderEtat = () => garder('espace', { mien, autres, attente, sale });
+const entree = k => { let g = mien[k]; for (const d in autres) { const e = autres[d].x[k]; if (e && (!g || e.t > g.t)) g = e; } return g; };
+const lire = k => entree(k)?.v ?? undefined;
+const toutes = () => { const s = new Set(Object.keys(mien)); for (const d in autres) for (const k in autres[d].x) s.add(k); return [...s].filter(k => lire(k) !== undefined); };
+let minuterieEtat;
+function poser(k, v) {
+  mien[k] = { v: v ?? null, t: Math.max(Date.now(), (entree(k)?.t ?? 0) + 1), q: moi }; sale = true;
+  clearTimeout(minuterieEtat); minuterieEtat = setTimeout(garderEtat, 250); programmer(); statut();
+}
+addEventListener('pagehide', garderEtat);
+
+/* ---- En ligne : tout est chiffré ici avant de partir ---- */
+const API = '/api/espace';
+let enLigne = null, secret = null, jeton = '', enCours = false, dernierEnvoi = 0, derniereLecture = 0, prochain, avance = '';
+const demander = async (nom, options = {}) => { const r = await fetch(API + (nom ? '?nom=' + encodeURIComponent(nom) : ''), { ...options, headers: { 'x-plv': jeton } });
+  if (!r.ok) throw Object.assign(new Error(r.status), { code: r.status }); return r; };
+async function chiffrer(octets) { const iv = crypto.getRandomValues(new Uint8Array(12)); return new Blob([iv, await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, secret, octets)]); }
+const dechiffrer = b => crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, secret, b.slice(12));
+function statut() {
+  const e = $('.etat'); if (!moi) { e.textContent = ''; return; }
+  e.textContent = avance || (enLigne === null ? '' : enLigne === false ? 'Enregistré sur cet appareil' : enLigne === 'coupe' ? 'Pas de connexion. Gardé sur cet appareil.' : sale || attente.length ? 'Enregistrement…' : moi === 'jeremie' ? 'À jour' : 'Enregistré, Jérémie le voit');
+}
+function programmer(delai = 8000) { if (!enLigne) return; clearTimeout(prochain); prochain = setTimeout(echanger, Math.max(delai, dernierEnvoi + 25000 - Date.now())); }
+async function echanger(relecture = false) {
+  if (!secret || enCours || enLigne === false) return; enCours = true; let change = false;
+  try {
+    if (relecture === true || !derniereLecture) {
+      const liste = await (await demander()).json(); enLigne = true; derniereLecture = Date.now();
+      for (const d of liste) {
+        const nom = d.nom.slice(4); if (!d.nom.startsWith('doc/') || nom === appareil || autres[nom]?.quand === d.quand) continue;
+        const doc = JSON.parse(new TextDecoder().decode(await dechiffrer(await (await demander(d.nom)).arrayBuffer())));
+        autres[nom] = { quand: d.quand, x: doc.x }; change = true;
+      }
+    }
+    if (sale) { sale = false; dernierEnvoi = Date.now();
+      try { await demander('doc/' + appareil, { method: 'PUT', body: await chiffrer(new TextEncoder().encode(JSON.stringify({ version: 2, x: mien }))) }); } catch (e) { sale = true; throw e; } }
+    while (attente.length) {
+      const a = attente[0], f = await contenuFichier(a.id);
+      if (!f || !toujoursVoulu(a.id)) { attente.shift(); continue; }
+      const b = f.octets instanceof Blob ? f.octets : new Blob([f.octets]), total = Math.ceil(b.size / MORCEAU);
+      while (a.fait < total) {
+        avance = b.size > 2e7 ? `Envoi de la vidéo : ${Math.round(a.fait / total * 100)} %. Gardez la page ouverte.` : `Envoi des photos, encore ${attente.length}`; statut();
+        await demander(`fichier/${a.id}-${a.fait}`, { method: 'PUT', body: await chiffrer(await b.slice(a.fait * MORCEAU, (a.fait + 1) * MORCEAU).arrayBuffer()) });
+        a.fait++; await garderEtat();
+      }
+      attente.splice(attente.indexOf(a), 1);
+    }
+    enLigne = true;
+  } catch (e) { enLigne = e.code === 503 || e.code === 404 ? false : 'coupe'; if (enLigne) { clearTimeout(prochain); prochain = setTimeout(() => echanger(true), 60000); } }
+  avance = ''; enCours = false; await garderEtat(); statut();
+  if (enLigne === true && sale) programmer();
+  if (change) rafraichir();
+}
+const MORCEAU = 3.5e6;
+const toujoursVoulu = id => Object.values(mien).some(e => e.v?.id === id);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { garderEtat(); if (sale) echanger(); } else if (Date.now() - derniereLecture > 120000) echanger(true); });
+addEventListener('online', () => echanger(true));
+
+/* ---- Photos et vidéos ---- */
+const urls = {};
 async function preparer(fichier, brut) {
-  const ext = (fichier.name.match(/\.([a-z0-9]{2,5})$/i)?.[1] || 'jpg').toLowerCase();
-  if (brut) return { nom: fichier.name, ext, octets: await fichier.arrayBuffer(), type: fichier.type, l: 0, h: 0 };
-  if (!/^image\//.test(fichier.type) && !/^hei[cf]$/.test(ext)) throw new Error('type');
-  const url = URL.createObjectURL(fichier);
+  const ext = (fichier.name.match(/\.([a-z0-9]{2,5})$/i)?.[1] || 'jpg').toLowerCase(), id = nouveau();
+  const infos = { id, nom: fichier.name, ext, type: fichier.type, taille: fichier.size };
+  if (!brut && !/^image\//.test(fichier.type) && !/^hei[cf]$/.test(ext)) throw new Error('type');
+  const url = URL.createObjectURL(fichier); let octets = null;
   try {
     const im = new Image(); im.src = url; await im.decode();
-    const l = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, 2600 / Math.max(l, h));
-    const c = el('canvas', { width: Math.round(l * k), height: Math.round(h * k) }), x = c.getContext('2d');
-    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
-    const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .9));
-    return { nom: fichier.name, ext: 'jpg', octets: await b.arrayBuffer(), type: 'image/jpeg', l, h };
-  } catch { return { nom: fichier.name, ext, octets: await fichier.arrayBuffer(), type: fichier.type, l: 0, h: 0, illisible: true }; }
+    const l = im.naturalWidth, h = im.naturalHeight;
+    const reduire = (max, q) => { const k = Math.min(1, max / Math.max(l, h)), c = el('canvas', { width: Math.round(l * k), height: Math.round(h * k) }), x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); return q ? new Promise(r => c.toBlob(r, 'image/jpeg', q)) : c.toDataURL('image/jpeg', .6); };
+    infos.mini = reduire(300);
+    if (!brut) { octets = await (await reduire(2600, .9)).arrayBuffer(); Object.assign(infos, { ext: 'jpg', type: 'image/jpeg', taille: octets.byteLength, l, h }); }
+  } catch { infos.illisible = !brut; }
   finally { URL.revokeObjectURL(url); }
+  octets ??= await fichier.arrayBuffer();
+  await deposer(infos, octets);
+  return infos;
 }
-const voir = (cle, p) => urls[cle] ??= URL.createObjectURL(new Blob([p.octets], { type: p.type }));
-const oublier = cle => { if (urls[cle]) URL.revokeObjectURL(urls[cle]); delete urls[cle]; };
-
-async function mettre(place, fichiers) {
-  const [premier, ...autres] = fichiers; if (!premier) return;
-  try {
-    const p = await preparer(premier, place.brut);
-    oublier(place.chemin); etat.photos[place.chemin] = p; delete etat.sans[place.chemin]; delete etat.cadrage[place.chemin];
-    await garder('photo:' + place.chemin, p); garderReste(); dessinerPlace(place); compter();
-  } catch { dire('Ce fichier n’est pas une photo.'); }
-  if (autres.length) { await enVrac(autres); dire(`La première photo est dans la case. ${autres.length === 1 ? 'L’autre est' : 'Les autres sont'} tout en bas de la page.`, 8000); }
+async function deposer(infos, octets) {
+  infos.morceaux = Math.ceil(infos.taille / MORCEAU);
+  await garder('f:' + infos.id, { octets, type: infos.type }); attente.push({ id: infos.id, fait: 0 });
 }
-async function enVrac(fichiers) {
-  let refus = 0;
-  for (const f of fichiers) try { const p = await preparer(f); const v = { id: crypto.randomUUID?.() ?? String(Math.random()).slice(2), p }; etat.vrac.push(v); await garder('vrac:' + v.id, p); } catch { refus++; }
-  if (refus) dire(refus === 1 ? 'Un fichier n’est pas une photo.' : `${refus} fichiers ne sont pas des photos.`);
-  await garderReste(); dessinerVrac(); compter();
-}
-let cible = null;
-function choisir(place) { cible = place; const f = $('#fichier'); f.multiple = !place; f.accept = place?.brut ? '' : 'image/*,.heic,.heif'; f.value = ''; f.click(); }
-$('#fichier').onchange = e => { const f = [...e.target.files]; if (f.length) cible ? mettre(cible, f) : enVrac(f); };
+let recoit = null;
+function choisirFichier(accept, multiple, action) { const f = $('#fichier'); recoit = action; f.accept = accept; f.multiple = multiple; f.value = ''; f.click(); }
+$('#fichier').onchange = e => { const f = [...e.target.files]; if (f.length) recoit?.(f); };
+const IMAGES = 'image/*,.heic,.heif';
 function recevoir(zone, action) {
   zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('survol'); });
   zone.addEventListener('dragleave', e => { if (!zone.contains(e.relatedTarget)) zone.classList.remove('survol'); });
   zone.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); zone.classList.remove('survol');
     const f = [...e.dataTransfer.files]; f.length ? action(f) : dire('Enregistrez d’abord cette photo sur l’ordinateur, puis glissez le fichier ici.', 8000); });
 }
-/* Une photo lâchée à côté d'une case ne doit pas remplacer la page. */
 addEventListener('dragover', e => e.preventDefault());
 addEventListener('drop', e => { e.preventDefault(); dire('Lâchez la photo dans une case.'); });
+/* L'image en grand si elle est sur cet appareil, sinon la petite image reçue avec le reste. */
+function montrer(image, v) { image.src = v.mini || ''; contenuFichier(v.id).then(f => { if (f) image.src = urls[v.id] ??= URL.createObjectURL(new Blob([f.octets], { type: v.type })); }).catch(() => {}); }
 
-const noeuds = {};
-const aFaire = p => p.etat !== 'ok' || etat.photos[p.chemin];
-function dessinerPlace(place) {
-  const c = place.chemin, p = etat.photos[c], n = noeuds[c].droite;
-  const depot = el('button', { type: 'button', className: 'depot' + (p ? ' plein' : ''), onclick: () => choisir(place) });
-  const forme = place.ratio || 1.6;
-  depot.style.aspectRatio = forme; depot.style.width = `min(100%, ${22 * forme}rem)`;
-  depot.setAttribute('aria-label', `${p ? 'Changer' : 'Choisir'} la photo : ${place.titre}`);
-  recevoir(depot, f => mettre(place, f));
-  const sous = el('div', { className: 'sous' });
-  if (p) {
-    const image = el('img', { src: voir(c, p), alt: '' });
-    image.onerror = () => image.replaceWith(el('span', {}, el('b', { textContent: 'Fichier reçu' }), el('small', { textContent: p.nom })));
-    depot.append(image);
-    sous.append(el('div', { className: 'ligne' }, el('span', { className: 'fait', textContent: 'Photo reçue' }),
-      el('button', { type: 'button', className: 'lien', textContent: 'Enlever', onclick: () => { oublier(c); delete etat.photos[c]; delete etat.cadrage[c]; garder('photo:' + c); garderReste(); dessinerPlace(place); compter(); } })));
-    if (p.l && Math.max(p.l, p.h) < 1200) sous.append(el('p', { className: 'alerte', textContent: 'Cette photo est petite et risque d’être floue. Avez-vous l’original ?' }));
-    const r = p.l / p.h, vertical = r < place.ratio;
-    if (p.l && place.ratio && Math.min(r, place.ratio) / Math.max(r, place.ratio) < .9) {
-      const pos = v => image.style.objectPosition = vertical ? `50% ${v}%` : `${v}% 50%`;
-      const g = el('input', { type: 'range', min: 0, max: 100, value: etat.cadrage[c] ?? 50, oninput: () => pos(g.value), onchange: () => { etat.cadrage[c] = +g.value; garderReste(); } });
-      pos(g.value); sous.append(el('label', {}, vertical ? 'Monter ou descendre' : 'Gauche ou droite', g));
+const accord = () => { const boite = el('div'); const dessiner = () => {
+  const i = el('input', { type: 'checkbox', checked: !!lire('accord:' + moi), onchange: () => poser('accord:' + moi, i.checked || null) });
+  boite.replaceChildren(el('label', { className: 'coche' }, i, el('span', { textContent: 'Les personnes sur mes photos sont d’accord d’être sur le site. Pour les enfants, un parent ou un responsable est d’accord.' }))); }; dessiner(); return boite; };
+
+function casePhoto(c, infos, n, suite) {
+  const boite = el('div', { className: 'photo' });
+  const prendre = async ([premier, ...reste]) => {
+    try { poser('photo:' + c, await preparer(premier, infos.brut)); if (lire('sans:' + c)) poser('sans:' + c); if (lire('cadrage:' + c) != null) poser('cadrage:' + c); dessiner(); echanger(); }
+    catch { dire('Ce fichier n’est pas une photo.'); }
+    if (reste.length) { if (suite) { await suite(reste); dire('La première photo est dans la case. Le reste est dans « D’autres photos ».', 8000); } else dire('Une seule photo ici. La première est dans la case.'); }
+  };
+  function dessiner() {
+    const v = lire('photo:' + c), depot = el('button', { type: 'button', className: 'depot' + (v ? ' plein' : ''), onclick: () => choisirFichier(infos.brut ? '' : IMAGES, !!suite, prendre), aria: { label: `${v ? 'Changer' : 'Choisir'} la photo : ${infos.titre}` } });
+    depot.style.aspectRatio = infos.ratio || 1.4; recevoir(depot, prendre);
+    const cote = el('div', { className: 'cote' }, el('h3', { textContent: (n ? n + '. ' : '') + infos.titre }), infos.aide && el('p', { textContent: infos.aide }));
+    if (v) {
+      const im = el('img', { alt: '' }); im.onerror = () => im.replaceWith(el('span', {}, el('b', { textContent: 'Fichier reçu' }), el('small', { textContent: v.nom }))); montrer(im, v); depot.append(im);
+      cote.append(el('p', { className: 'fait', textContent: 'Nouvelle photo reçue' }));
+      if (v.l && Math.max(v.l, v.h) < 1200) cote.append(el('p', { className: 'alerte', textContent: 'Cette photo est petite et risque d’être floue. Avez-vous l’original ?' }));
+      const r = v.l / v.h, haute = r < infos.ratio;
+      if (v.l && infos.ratio && Math.min(r, infos.ratio) / Math.max(r, infos.ratio) < .9) {
+        const pos = p => im.style.objectPosition = haute ? `50% ${p}%` : `${p}% 50%`;
+        const g = el('input', { type: 'range', min: 0, max: 100, value: lire('cadrage:' + c) ?? 50, oninput: () => pos(g.value), onchange: () => poser('cadrage:' + c, +g.value) }); pos(g.value);
+        cote.append(el('label', {}, haute ? 'Monter ou descendre la photo' : 'Déplacer la photo à gauche ou à droite', g));
+      }
+      cote.append(el('div', {}, bouton('Enlever cette photo', () => { poser('photo:' + c); dessiner(); })));
+    } else {
+      if (infos.vue) depot.append(el('img', { src: infos.vue, alt: '' }), el('em', { textContent: infos.etat === 'ok' ? 'Changer la photo' : 'Provisoire : mettre la bonne' }));
+      else depot.append(el('span', {}, el('b', { textContent: 'Ajouter la photo' }), el('small', { textContent: 'glissez-la ici ou cliquez' })));
+      if (infos.etat && infos.etat !== 'ok') { const s = el('input', { type: 'checkbox', checked: !!lire('sans:' + c), onchange: () => poser('sans:' + c, s.checked || null) }); cote.append(el('label', { className: 'coche' }, s, 'Nous n’avons pas cette photo')); }
     }
-  } else {
-    depot.append(el('span', {}, el('b', { textContent: 'Glissez la photo ici' }), el('small', { textContent: 'ou cliquez pour la choisir' })));
-    if (place.etat !== 'ok') { const s = el('input', { type: 'checkbox', checked: !!etat.sans[c], onchange: () => { s.checked ? etat.sans[c] = true : delete etat.sans[c]; garderReste(); compter(); } });
-      sous.append(el('label', {}, s, 'Nous n’avons pas cette photo')); }
+    if (v || infos.etat) { const note = el('input', { type: 'text', className: 'champ', placeholder: 'Une remarque ? (nom, lieu, année)', value: lire('note:' + c) || '', oninput: () => poser('note:' + c, note.value.trim() || null), aria: { label: 'Remarque : ' + infos.titre } }); cote.append(note); }
+    boite.replaceChildren(depot, cote);
   }
-  const note = el('input', { type: 'text', placeholder: 'Une remarque ? (nom, lieu, année…)', value: etat.notes[c] || '', onchange: () => { note.value.trim() ? etat.notes[c] = note.value.trim() : delete etat.notes[c]; garderReste(); } });
-  note.setAttribute('aria-label', 'Remarque : ' + place.titre); sous.append(note);
-  n.replaceChildren(depot, sous);
+  dessiner(); return boite;
 }
-function dessinerListe() {
-  const l = $('#liste'), groupes = [];
-  for (const nom of DONNEES.pages) {
-    const places = DONNEES.places.filter(p => p.page === nom); if (!places.length) continue;
-    const section = el('section', { className: 'page' }, el('h2', {}, nom, el('small')));
-    for (const p of places) {
-      const droite = el('div'), a = el('article', { className: 'place' },
-        el('header', {}, el('h3', { textContent: p.titre }), p.aide || p.aussi ? el('p', { textContent: [p.aide, p.aussi && `Elle sert aussi sur : ${p.aussi}.`].filter(Boolean).join(' ') }) : null),
-        p.capture ? el('figure', { className: 'ici' }, el('img', { src: p.capture, alt: `L’emplacement dans la page ${nom}`, loading: 'lazy' }),
-          el('figcaption', { textContent: p.etat === 'manque' ? 'La photo ira dans le cadre orange.' : 'La photo actuelle est dans le cadre orange.' })) : el('figure', { className: 'ici' }), droite);
-      noeuds[p.chemin] = { a, droite }; section.append(a); dessinerPlace(p);
-    }
-    groupes.push(section); $('#f-page').append(el('option', { textContent: nom }));
+function vrac(id, texte) {
+  const vignettes = el('div', { className: 'vignettes' }), prefixe = `vrac:${id}:`;
+  const dessiner = () => vignettes.replaceChildren(...toutes().filter(k => k.startsWith(prefixe)).map(k => { const v = lire(k), im = el('img', { alt: v.nom }); montrer(im, v);
+    return el('figure', {}, im, bouton('Enlever', () => { poser(k); dessiner(); })); }));
+  const prendre = async fichiers => { let refus = 0; for (const f of fichiers) { try { poser(prefixe + nouveau(), await preparer(f)); } catch { refus++; } dessiner(); }
+    if (refus) dire(refus === 1 ? 'Un fichier n’est pas une photo.' : `${refus} fichiers ne sont pas des photos.`); echanger(); };
+  const zone = el('div', { className: 'vrac' }, el('p', { textContent: texte }), bouton('Choisir des photos', () => choisirFichier(IMAGES, true, prendre), 'bouton second'), vignettes);
+  recevoir(zone, prendre); dessiner(); return { zone, prendre };
+}
+function video(id) {
+  const boite = el('section'), MAX = 300e6;
+  const prendre = async ([f]) => {
+    if (!/^video\//.test(f.type) && !/\.(mov|mp4|m4v|webm)$/i.test(f.name)) return dire('Ce fichier n’est pas une vidéo.');
+    if (f.size > MAX) return dire('Cette vidéo est trop lourde (300 Mo au maximum). Mettez-la sur YouTube et collez le lien ici.', 10000);
+    const infos = { id: nouveau(), nom: f.name, ext: (f.name.match(/\.(\w{2,5})$/)?.[1] || 'mp4').toLowerCase(), type: f.type, taille: f.size };
+    dire('La vidéo se prépare…'); await deposer(infos, new Blob([await f.arrayBuffer()], { type: f.type })); poser('video:' + id, infos); dessiner(); echanger();
+  };
+  function dessiner() {
+    const v = lire('video:' + id), lien = el('input', { type: 'url', className: 'champ', placeholder: 'https://youtu.be/…', value: lire('lienvideo:' + id) || '', oninput: () => poser('lienvideo:' + id, lien.value.trim() || null) });
+    const zone = el('div', { className: 'vrac' }, v ? el('p', { className: 'fait', textContent: `Vidéo reçue : ${v.nom} (${Math.max(1, Math.round(v.taille / 1e6))} Mo)` }) : el('p', { textContent: 'Déposez la vidéo ici, ou choisissez-la sur votre téléphone ou votre ordinateur.' }),
+      el('div', { className: 'ligne' }, bouton(v ? 'Changer la vidéo' : 'Choisir la vidéo', () => choisirFichier('video/*', false, prendre), 'bouton second'), v && bouton('Enlever', () => { poser('video:' + id); dessiner(); })));
+    recevoir(zone, prendre);
+    boite.replaceChildren(el('h2', { textContent: 'La vidéo' }), zone, el('label', {}, 'Ou collez un lien YouTube', lien));
   }
-  l.replaceChildren(...groupes, el('p', { className: 'vide', textContent: 'Rien ne manque sur cette page.' })); filtrer();
+  dessiner(); return boite;
 }
-function filtrer() {
-  const page = $('#f-page').value, tout = $('#f-tout').checked; let vus = 0;
-  document.querySelectorAll('#liste .page').forEach((s, i) => { const nom = s.querySelector('h2').firstChild.textContent; let n = 0;
-    for (const p of DONNEES.places.filter(p => p.page === nom)) { const ok = tout || aFaire(p); noeuds[p.chemin].a.hidden = !ok; if (ok) n++; }
-    s.hidden = !n || (page && page !== nom); if (!s.hidden) vus++; });
-  $('#liste .vide').hidden = !!vus;
-}
-$('#f-page').onchange = $('#f-tout').onchange = filtrer;
-function dessinerVrac() {
-  $('#vrac .vignettes').replaceChildren(...etat.vrac.map(v => { const im = el('img', { src: voir(v.id, v.p), alt: v.p.nom });
-    return el('figure', {}, im, el('button', { type: 'button', className: 'lien', textContent: 'Enlever', onclick: () => { etat.vrac = etat.vrac.filter(x => x !== v); oublier(v.id); garder('vrac:' + v.id); garderReste(); dessinerVrac(); compter(); } })); }));
-}
-$('#vrac .bouton').onclick = () => choisir(null); recevoir($('#vrac'), enVrac);
 
-/* Textes */
-const questions = DONNEES.questions.flatMap(g => g.liste);
-const repondu = q => { const r = etat.reponses[q.id]; return !!r && !!(r.ok || r.choix || r.texte); };
-function dessinerTextes() {
-  $('#textes').replaceChildren(...DONNEES.questions.map(g => el('section', { className: 'page' }, el('h2', { textContent: g.groupe }), ...g.liste.map(q => {
-    const noter = m => { const r = { ...etat.reponses[q.id], ...m }; for (const k in r) if (!r[k]) delete r[k]; Object.keys(r).length ? etat.reponses[q.id] = r : delete etat.reponses[q.id]; garderReste(); compter(); };
-    const r = etat.reponses[q.id] || {}, corps = [];
-    const champ = (props = {}) => { const c = el(q.court ? 'input' : 'textarea', { ...(q.court ? { type: 'text' } : {}), value: r.texte || '', ...props }); c.setAttribute('aria-label', q.q); c.oninput = () => noter({ texte: c.value.trim() }); return c; };
-    if (q.type === 'choix') {
-      const precision = champ({ placeholder: 'Précisez ici, si besoin' });
-      corps.push(el('div', { className: 'choix', role: 'radiogroup', ariaLabel: q.q }, ...q.choix.map(v => { const i = el('input', { type: 'radio', name: q.id, checked: r.choix === v, onchange: () => { noter({ choix: v }); precision.hidden = false; } }); return el('label', {}, i, v); })), precision);
-      precision.hidden = !r.choix;
-    } else if (q.type === 'texte') {
-      const ok = el('input', { type: 'checkbox', checked: !!r.ok }), c = champ({ value: r.texte || q.actuel });
-      c.style.minHeight = Math.min(26, 4 + q.actuel.length / 45) + 'rem';
-      c.oninput = () => { const change = c.value.trim() !== q.actuel; if (change) ok.checked = false; noter({ texte: change ? c.value.trim() : '', ok: ok.checked }); };
-      ok.onchange = () => { if (ok.checked) c.value = q.actuel; noter({ ok: ok.checked, ...(ok.checked && { texte: '' }) }); };
-      corps.push(c, el('label', { className: 'ok' }, ok, 'Ce texte est bon, ne rien changer'));
-    } else corps.push(champ());
-    return el('article', { className: 'question' }, el('h3', { textContent: q.q }), q.info || q.type === 'texte' ? el('p', { textContent: q.info || 'Corrigez directement dans la case.' }) : null, ...corps);
-  }))));
+/* ---- Textes ---- */
+const grandir = c => { c.style.height = 'auto'; c.style.height = c.scrollHeight + 2 + 'px'; };
+const zoneTexte = props => { const c = el('textarea', { rows: 1, className: 'champ', ...props }); c.addEventListener('input', () => grandir(c)); requestAnimationFrame(() => grandir(c)); return c; };
+addEventListener('resize', () => document.querySelectorAll('textarea').forEach(grandir));
+function champTexte(x, n) {
+  const k = 'texte:' + x.k, sous = el('div', { className: 'sous' }), c = zoneTexte({ value: lire(k)?.texte ?? x.t, aria: { label: `Texte ${n}` } });
+  const marquer = () => { const v = lire(k); c.className = 'champ' + (x.titre ? ' titre' : '') + (v ? ' change' : '');
+    sous.replaceChildren(...(v ? [el('span', { className: 'alerte', textContent: v.texte ? 'Changé' : 'À enlever du site' }), bouton('Revenir au texte du site', () => { poser(k); c.value = x.t; grandir(c); marquer(); })] : [])); };
+  c.addEventListener('input', () => { const t = c.value.trim(); poser(k, t === x.t ? null : { texte: t, avant: x.t }); marquer(); });
+  marquer(); return el('div', { className: 'texte' }, c, sous);
 }
-function compter() {
-  const d = DONNEES.places.filter(p => p.etat !== 'ok');
-  $('#t-photos span').textContent = `${d.filter(p => etat.photos[p.chemin] || etat.sans[p.chemin]).length} sur ${d.length}`;
-  $('#t-textes span').textContent = `${questions.filter(repondu).length} sur ${questions.length}`;
-  document.querySelectorAll('#liste .page').forEach(s => { const nom = s.querySelector('h2').firstChild.textContent, r = d.filter(p => p.page === nom && !etat.photos[p.chemin] && !etat.sans[p.chemin]).length;
-    s.querySelector('h2 small').textContent = r ? `encore ${r}` : 'terminé'; });
+function champQuestion(q) {
+  const k = 'rep:' + q.id, r = () => lire(k) || {}, noter = m => { const v = { ...r(), ...m, question: q.q }; poser(k, v.choix || v.texte ? v : null); };
+  const c = q.court ? el('input', { type: 'text', className: 'champ', value: r().texte || '' }) : zoneTexte({ value: r().texte || '', rows: 2 });
+  c.setAttribute('aria-label', q.q); c.addEventListener('input', () => noter({ texte: c.value.trim() }));
+  if (q.type === 'choix') { c.placeholder = 'Précisez ici, si besoin'; c.hidden = !r().choix; }
+  return el('div', { className: 'question' }, el('h3', { textContent: q.q }), q.info && el('p', { className: 'doux', textContent: q.info }),
+    q.type === 'choix' && el('div', { className: 'choix', aria: { role: 'radiogroup', label: q.q } }, q.choix.map(v => { const i = el('input', { type: 'radio', name: q.id, checked: r().choix === v, onchange: () => { noter({ choix: v }); c.hidden = false; grandir(c); } }); return el('label', { className: 'coche' }, i, v); })), c);
 }
-for (const n of ['photos', 'textes']) $('#t-' + n).onclick = () => { for (const m of ['photos', 'textes']) { $('#' + m).hidden = m !== n; $('#t-' + m).setAttribute('aria-selected', m === n); } scrollTo(0, 0); };
 
-/* Fichier d'envoi : un ZIP simple, sans compression (les photos le sont déjà) */
+/* ---- Ajouter quelque chose de nouveau ---- */
+const AJOUTS = {
+  temoignage: ['Ajouter un témoignage', [['nom', 'Nom'], ['role', 'Qui est-ce ? (rôle, ville)'], ['texte', 'Ses mots', 1]], 'Sa photo', 'Cette personne est d’accord d’être sur le site.'],
+  article: ['Écrire un article', [['titre', 'Titre'], ['date', 'Quand était-ce ?'], ['texte', 'Votre histoire', 1]], 'Une photo pour l’article'],
+  solution: ['Ajouter une solution', [['titre', 'Titre'], ['texte', 'Texte', 1]], 'Une photo'],
+  activite: ['Ajouter une activité', [['titre', 'Nom de l’activité'], ['texte', 'Texte', 1]], 'Une photo'],
+  projet: ['Ajouter un projet ou un texte', [['titre', 'Titre'], ['texte', 'Texte', 1]], 'Une photo'],
+  membre: ['Ajouter une personne', [['nom', 'Nom'], ['role', 'Rôle'], ['texte', 'Une ou deux phrases', 1]], 'Son portrait'],
+  faq: ['Ajouter une question', [['question', 'La question'], ['texte', 'La réponse', 1]]],
+};
+function ajouter(s, type) {
+  const [verbe, champs, photo, ok] = AJOUTS[type], prefixe = `ajout:${s.id}:`, liste = el('div', { className: 'travail', style: 'gap:1rem' });
+  const fiche = k => { const v = () => lire(k), uid = k.slice(prefixe.length), noter = m => poser(k, { ...v(), ...m });
+    return el('div', { className: 'fiche' }, champs.map(([nom, label, long]) => { const c = long ? zoneTexte({ rows: 3, value: v()[nom] || '' }) : el('input', { type: 'text', className: 'champ', value: v()[nom] || '' }); c.addEventListener('input', () => noter({ [nom]: c.value })); return el('label', {}, label, c); }),
+      photo && casePhoto('ajout/' + uid, { titre: photo }), ok && (() => { const i = el('input', { type: 'checkbox', checked: !!v().accord, onchange: () => noter({ accord: i.checked }) }); return el('label', { className: 'coche' }, i, ok); })(),
+      el('div', {}, bouton('Enlever', () => { const plein = champs.some(([n]) => v()[n]) || lire('photo:ajout/' + uid); if (plein && !confirm('Enlever ce que vous avez écrit ici ?')) return; poser(k); if (lire('photo:ajout/' + uid)) poser('photo:ajout/' + uid); dessiner(); }))); };
+  const dessiner = () => liste.replaceChildren(...toutes().filter(k => k.startsWith(prefixe) && lire(k).type === type).sort((a, b) => lire(a).ne - lire(b).ne).map(fiche));
+  dessiner();
+  return el('section', {}, liste, el('div', {}, bouton(verbe, () => { poser(prefixe + nouveau(), { type, ne: Date.now() }); dessiner(); liste.lastChild.querySelector('.champ').focus(); }, 'bouton second')));
+}
+
+/* ---- Messages ---- */
+const quand = t => new Date(t).toLocaleString('fr-CH', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+const messagesDe = id => toutes().filter(k => k.startsWith(`msg:${id}:`)).map(k => ({ k, ...entree(k), n: lire(k).ne })).sort((a, b) => a.n - b.n);
+function fil(id, titre) {
+  const liste = el('div', { className: 'messages' }), c = zoneTexte({ rows: 2, placeholder: moi === 'jeremie' ? 'Répondre' : 'Une question, une idée, une remarque', aria: { label: titre } });
+  const dessiner = () => liste.replaceChildren(...messagesDe(id).map(m => el('div', { className: 'bulle' + (m.q === moi ? ' moi' : '') }, el('small', {}, `${NOMS[m.q]}, ${quand(m.n)}`, m.q === moi && bouton('Effacer', () => { poser(m.k); dessiner(); })), m.v.texte)));
+  const envoyer = () => { const t = c.value.trim(); if (!t) return c.focus(); poser(`msg:${id}:${nouveau()}`, { texte: t, ne: Date.now() }); brouillons[id] = c.value = ''; grandir(c); dessiner(); programmer(1500); };
+  c.value = brouillons[id] || ''; c.addEventListener('input', () => brouillons[id] = c.value);
+  dessiner(); return el('section', {}, el('h2', { textContent: titre }), liste, c, el('div', {}, bouton('Envoyer le message', envoyer, 'bouton second')));
+}
+const brouillons = {};
+
+/* ---- Où on en est ---- */
+const clesDe = s => { const p = [...s.photos.map(p => p.c)]; return toutes().filter(k => s.textes.some(x => k === 'texte:' + x.k) || s.questions.some(q => k === 'rep:' + q.id) || p.some(c => ['photo:', 'note:', 'sans:', 'cadrage:'].some(d => k === d + c)) ||
+  ['vrac:', 'ajout:', 'msg:'].some(d => k.startsWith(d + s.id + ':')) || s.video && (k === 'video:' + s.video || k === 'lienvideo:' + s.video)); };
+const finie = s => !!lire('ok:' + s.id);
+function marque(s) { const l = messagesDe(s.id).filter(m => m.q !== moi), m = l.length ? pluriel(l.length, 'message') + ' de ' + [...new Set(l.map(m => NOMS[m.q]))].join(' et ') : '';
+  return finie(s) ? el('span', { className: 'marque fini', textContent: 'Terminé' + (m && ', ' + m) }) : clesDe(s).length ? el('span', { className: 'marque debut', textContent: m || 'Commencé' }) : el('span', { className: 'marque', textContent: 'À faire' }); }
+const taches = qui => DONNEES.sections.filter(s => s.qui === qui && s.ordre >= 0).sort((a, b) => a.ordre - b.ordre);
+
+/* ---- Les écrans ---- */
+let vue = null;
+const hauteurs = {}; history.scrollRestoration = 'manual'; // les listes se rouvrent là où on les a laissées
+const retenir = () => { if (vue) hauteurs[JSON.stringify(vue)] = scrollY; };
+const montrerVue = v => { vue = v; dessinerVue(); scrollTo(0, v.v === 'partie' ? 0 : hauteurs[JSON.stringify(v)] || 0); $('main').focus({ preventScroll: true }); };
+function aller(v, remplacer) { v = JSON.parse(JSON.stringify(v)); retenir(); history[remplacer ? 'replaceState' : 'pushState']({ plv: v }, ''); montrerVue(v); }
+addEventListener('popstate', e => { if (e.state?.plv) { retenir(); montrerVue(e.state.plv); } });
+function rafraichir() { const a = document.activeElement; if (a && /TEXTAREA|INPUT/.test(a.tagName) && $('main').contains(a)) { a.addEventListener('blur', () => setTimeout(rafraichir, 300), { once: true }); return; } const y = scrollY; dessinerVue(); requestAnimationFrame(() => scrollTo(0, y)); }
+function dessinerVue() {
+  $('.haut').hidden = !moi || vue.v === 'qui'; $('#retour').textContent = vue.v === 'accueil' ? 'Partage la Vie' : 'Retour à la liste'; statut();
+  $('main').replaceChildren(...[ECRANS[vue.v](vue)].flat());
+}
+$('#retour').onclick = () => aller(vue.v === 'partie' && vue.suite === 'page' ? { v: 'page', url: partie(vue.id).page } : { v: 'accueil', qui: vue.qui });
+$('#changer').onclick = () => aller({ v: 'qui' });
+
+const ligne = (s, suite, sous) => el('li', {}, el('button', { type: 'button', onclick: () => aller({ v: 'partie', id: s.id, suite, qui: vue.qui }) }, el('img', { src: s.capture, alt: '', loading: 'lazy' }), el('span', {}, el('b', { textContent: s.titre }), el('small', { textContent: sous ?? nomPage(s.page) })), marque(s)));
+const ECRANS = {
+  qui: () => el('div', { className: 'qui' }, el('h1', { textContent: 'Le site Partage la Vie' }), el('p', { className: 'doux', textContent: 'Ici, vous changez les textes, vous ajoutez des photos et vous laissez des messages. Qui êtes-vous ?' }),
+    el('div', { className: 'choix-qui' }, ['papa', 'maman'].map(q => bouton(NOMS[q], () => entrer(q), ''))), el('div', {}, bouton('Je suis Jérémie', () => entrer('jeremie')))),
+
+  accueil(v) {
+    if (moi === 'jeremie' && !v.qui) return pourJeremie();
+    const qui = v.qui || moi, l = taches(qui), faites = l.filter(finie).length, suivante = l.find(s => !finie(s)), autre = qui === 'papa' ? 'maman' : 'papa';
+    return [el('div', { className: 'tete' }, el('h1', { textContent: qui === moi ? `Bonjour ${NOMS[qui]}` : `La partie de ${NOMS[qui]}` }),
+        el('p', { className: 'doux', textContent: (qui === 'maman' ? 'Voici les textes, les photos et les vidéos sur l’éducation.' : 'Voici tout ce qui reste à faire sur le site, sauf l’éducation.') + ' Tout s’enregistre tout seul. Vous pouvez arrêter et continuer un autre jour.' }),
+        el('div', { className: 'jauge', aria: { hidden: 'true' } }, el('i', { style: `width:${faites / l.length * 100}%` })), el('p', { textContent: `${faites} sur ${l.length} terminées` }),
+        suivante && bouton(faites || l.some(s => clesDe(s).length) ? 'Continuer' : 'Commencer', () => aller({ v: 'partie', id: suivante.id, suite: 'taches', qui: v.qui }), 'bouton')),
+      el('section', { className: 'bloc' }, el('h2', { textContent: 'À faire en premier' }), el('ul', { className: 'liste' }, l.map(s => ligne(s, 'taches')))),
+      el('section', { className: 'bloc' }, el('h2', { textContent: 'Toutes les pages' }), el('p', { className: 'doux', textContent: 'Pour changer n’importe quel autre texte ou une autre photo.' }),
+        el('ul', { className: 'liste sans-image' }, DONNEES.pages.filter(p => p.qui === qui).map(p => { const n = DONNEES.sections.filter(s => s.page === p.url); return el('li', {}, el('button', { type: 'button', onclick: () => aller({ v: 'page', url: p.url, qui: v.qui }) }, el('b', { textContent: p.nom }), el('span', { className: 'marque', textContent: pluriel(n.length, 'partie') }))); }))),
+      el('section', { className: 'bloc' }, el('h2', { textContent: 'Des photos sans savoir où les mettre ?' }), vrac('partout', 'Déposez-les ici, même beaucoup à la fois. Nous leur trouverons une place.').zone, accord()),
+      el('div', { className: 'bloc' }, fil('general', 'Un message')),
+      el('div', { className: 'bloc' }, el('div', {}, bouton(autre === moi ? 'Revenir à ma partie' : `Voir la partie de ${NOMS[autre]}`, () => aller({ v: 'accueil', qui: autre === moi ? undefined : autre }))), el('div', {}, bouton('Télécharger tout mon travail dans un fichier', telecharger)))];
+  },
+  page: v => [el('div', { className: 'tete' }, el('h1', { textContent: nomPage(v.url) }), el('p', { className: 'doux', textContent: 'La page, de haut en bas. Choisissez la partie à changer.' })),
+    el('ul', { className: 'liste', style: 'margin-top:1.5rem' }, DONNEES.sections.filter(s => s.page === v.url).map(s => ligne(s, 'page', pluriel(s.textes.length, 'texte') + (s.photos.length ? ', ' + pluriel(s.photos.length, 'photo') : ''))))],
+
+  partie(v) {
+    const s = partie(v.id), liste = v.suite === 'page' ? DONNEES.sections.filter(x => x.page === s.page) : taches(s.qui), i = liste.indexOf(s), apres = liste[i + 1];
+    const suivant = () => apres ? aller({ ...v, id: apres.id }) : aller(v.suite === 'page' ? { v: 'page', url: s.page, qui: v.qui } : { v: 'accueil', qui: v.qui });
+    const autresPhotos = vrac(s.id, s.photos.length ? 'D’autres photos pour cette partie' : 'Des photos pour cette partie');
+    const avecPhotos = s.photos.length || s.ordre >= 0;
+    return [el('div', { className: 'tete' }, el('p', { className: 'doux', textContent: `${nomPage(s.page)}, ${i + 1} sur ${liste.length}` }), el('h1', { textContent: s.titre })),
+      el('div', { className: 'partie' },
+        el('figure', { className: 'vue' }, el('button', { type: 'button', onclick: () => agrandir(s), aria: { label: 'Agrandir l’image' } }, el('img', { src: s.capture, alt: 'Cette partie du site aujourd’hui' })), el('p', { textContent: 'Sur le site aujourd’hui. Cliquez pour agrandir.' })),
+        el('div', { className: 'travail' },
+          s.dit && el('div', { className: 'dit' }, el('b', { textContent: 'Ce qu’on a dit pendant l’appel' }), el('p', { textContent: s.dit })),
+          s.video && video(s.video),
+          s.textes.length > 0 && el('section', {}, el('h2', { textContent: 'Les textes' }), el('p', { className: 'doux', textContent: 'Écrivez directement dans les cases.' }), s.textes.map((x, n) => champTexte(x, n + 1))),
+          s.ajouts.map(t => ajouter(s, t)),
+          avecPhotos && el('section', {}, el('h2', { textContent: 'Les photos' }), s.photos.some(p => p.n) && el('p', { className: 'doux', textContent: 'Les numéros sont sur l’image du site.' }), el('div', {}, s.photos.map(p => casePhoto(p.c, DONNEES.photos[p.c], p.n, autresPhotos.prendre))), autresPhotos.zone, accord()),
+          s.questions.length > 0 && el('section', { style: 'gap:1.75rem' }, el('h2', { textContent: s.questions.length > 1 ? 'Nos questions' : 'Notre question' }), s.questions.map(champQuestion)),
+          fil(s.id, 'Messages sur cette partie'),
+          el('div', { className: 'fin' }, finie(s) ? [el('span', { className: 'fait', textContent: 'Partie terminée' }), bouton(apres ? 'Partie suivante' : 'Retour à la liste', suivant, 'bouton'), bouton('Ce n’est pas fini', () => { poser('ok:' + s.id); dessinerVue(); })]
+            : [bouton(apres ? 'C’est bon, partie suivante' : 'C’est bon, terminé', () => { poser('ok:' + s.id, true); suivant(); }, 'bouton'), bouton('Plus tard', suivant)])))];
+  },
+};
+function pourJeremie() {
+  const avec = DONNEES.sections.map(s => ({ s, l: clesDe(s).map(k => ({ k, ...entree(k) })).filter(e => e.q !== 'jeremie') })).filter(x => x.l.length).map(x => ({ ...x, t: Math.max(...x.l.map(e => e.t)) })).sort((a, b) => b.t - a.t);
+  const compte = l => [['texte:', 'texte'], ['photo:', 'photo'], ['vrac:', 'photo en plus', 'photos en plus'], ['ajout:', 'ajout'], ['rep:', 'réponse'], ['video:', 'vidéo'], ['lienvideo:', 'lien vidéo', 'liens vidéo'], ['msg:', 'message']].map(([d, un, des]) => { const n = l.filter(e => e.k.startsWith(d)).length; return n ? pluriel(n, un, des) : ''; }).filter(Boolean).join(', ') || 'une remarque';
+  return [el('div', { className: 'tete' }, el('h1', { textContent: 'Où en sont Papa et Maman' }), bouton('Actualiser', () => echanger(true), 'bouton second')),
+    el('section', { className: 'bloc' }, el('ul', { className: 'liste sans-image' }, ['papa', 'maman'].map(q => { const l = taches(q); return el('li', {}, el('button', { type: 'button', onclick: () => aller({ v: 'accueil', qui: q }) }, el('b', { textContent: NOMS[q] }), el('span', { className: 'marque', textContent: `${l.filter(finie).length} sur ${l.length} terminées` }))); }))),
+    el('section', { className: 'bloc' }, el('h2', { textContent: 'Ce qui a changé' }), avec.length ? el('ul', { className: 'liste' }, avec.map(({ s, l, t }) => ligne(s, 'taches', `${[...new Set(l.map(e => NOMS[e.q]))].join(' et ')}, ${quand(t)} : ${compte(l)}`))) : el('p', { className: 'doux', textContent: 'Rien pour l’instant.' })),
+    el('div', { className: 'bloc' }, fil('general', 'Messages')), el('div', { className: 'bloc' }, el('div', {}, bouton('Télécharger tout dans un fichier', telecharger)))];
+}
+function agrandir(s) { const d = $('#grand'); d.replaceChildren(el('img', { src: s.capture, alt: '' })); d.onclick = () => d.close(); d.showModal(); d.scrollTop = 0; }
+
+/* ---- Tout dans un fichier, si la connexion ne marche pas ---- */
 const table = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ n >>> 1 : n >>> 1; return n; });
 const crc = o => { let c = ~0; for (let i = 0; i < o.length; i++) c = table[(c ^ o[i]) & 255] ^ c >>> 8; return ~c >>> 0; };
 function zip(fichiers) {
@@ -305,32 +455,35 @@ function zip(fichiers) {
   const e = new ArrayBuffer(22), v = new DataView(e); v.setUint32(0, 0x06054b50, 1); v.setUint16(8, fichiers.length, 1); v.setUint16(10, fichiers.length, 1); v.setUint32(12, taille, 1); v.setUint32(16, pos, 1);
   return new Blob([...corps, ...fin, e], { type: 'application/zip' });
 }
-function paquet() {
-  const f = [], places = {};
-  for (const p of DONNEES.places) { const x = etat.photos[p.chemin], c = p.chemin;
-    if (x) f.push([(p.brut ? '' : 'photos/') + c.replace(/\.\w+$/, '') + '.' + x.ext, x.octets]);
-    if (x || etat.notes[c] || etat.sans[c]) places[c] = { titre: p.titre, page: p.page, ratio: p.ratio, nom: x?.nom, cadrage: etat.cadrage[c], note: etat.notes[c], sans: etat.sans[c] }; }
-  etat.vrac.forEach((v, i) => f.push([`vrac/${String(i + 1).padStart(2, '0')}.${v.p.ext}`, v.p.octets]));
-  const reponses = questions.filter(repondu).map(q => ({ id: q.id, question: q.q, ...etat.reponses[q.id] }));
-  f.push(['reponses.json', JSON.stringify({ version: 1, date: new Date().toISOString(), accord: $('#accord').checked, places, reponses }, null, 2)]);
-  return zip(f);
+async function telecharger() {
+  const x = {}, f = []; for (const k of toutes()) x[k] = entree(k);
+  for (const k in x) if (x[k].v?.id && x[k].v.morceaux) { const c = await contenuFichier(x[k].v.id); if (c) f.push([`fichiers/${x[k].v.id}`, c.octets instanceof Blob ? await c.octets.arrayBuffer() : c.octets]); }
+  f.push(['espace.json', JSON.stringify({ version: 2, date: new Date().toISOString(), x })]);
+  const b = zip(f), nom = `PLV ${NOMS[moi]} ${new Date().toISOString().slice(0, 10)}.zip`, a = el('a', { href: URL.createObjectURL(b), download: nom });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); dire(`Le fichier « ${nom} » est dans vos Téléchargements. Envoyez-le à Jérémie.`, 10000);
 }
-$('#envoyer').onclick = () => { const n = Object.keys(etat.photos).length + etat.vrac.length, r = questions.filter(repondu).length;
-  $('#resume').textContent = `${n} photo${n > 1 ? 's' : ''} et ${r} réponse${r > 1 ? 's' : ''} aux questions.`; $('#cree').textContent = '';
-  $('#accord').closest('label').hidden = !n; $('#accord').checked = false; $('#creer').disabled = !!n || !r; $('#envoi').showModal(); };
-$('#accord').onchange = e => $('#creer').disabled = !e.target.checked;
-$('#creer').onclick = () => { const b = paquet(), nom = `PLV photos et textes ${new Date().toISOString().slice(0, 10)}.zip`, a = el('a', { href: URL.createObjectURL(b), download: nom });
-  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-  $('#cree').textContent = `Le fichier « ${nom} » est créé (${(b.size / 1e6).toFixed(1).replace('.', ',')} Mo). Envoyez-le à Jérémie.`; };
 
+/* ---- Départ ---- */
+async function reprendreAncien() { // ce qui avait déjà été déposé dans la première version de la page
+  const r = await relire('reste'); if (!r) return;
+  const photo = async (k, cle) => { const p = await relire(k); if (!p?.octets) return; const { octets, ...i } = p, v = { ...i, id: nouveau(), taille: octets.byteLength }; await deposer(v, octets); poser(cle, v); };
+  for (const k of await operation('readonly', s => s.getAllKeys())) if (String(k).startsWith('photo:')) await photo(k, k);
+  for (const id of r.vrac || []) await photo('vrac:' + id, `vrac:partout:${id}`);
+  for (const [n, d] of [['notes', 'note:'], ['sans', 'sans:'], ['cadrage', 'cadrage:']]) for (const c in r[n]) poser(d + c, r[n][c]);
+  const anciennes = { 'bio-sarah': 1 }; for (const id in r.reponses) if (!anciennes[id] || r.reponses[id].texte) poser('rep:' + id, { question: id, ...r.reponses[id] });
+  await garder('reste');
+}
+async function entrer(q, remplacer) { moi = q; memoire.mettre('plv-qui', q); if (base) await reprendreAncien().catch(() => {}); aller({ v: 'accueil' }, remplacer); echanger(true); }
 (async () => {
-  try { base = await ouvrir(); navigator.storage?.persist?.();
-    const reste = await operation('readonly', s => s.get('reste')) || {};
-    for (const k of ['notes', 'sans', 'cadrage', 'reponses']) Object.assign(etat[k], reste[k]);
-    for (const p of DONNEES.places) { const x = await operation('readonly', s => s.get('photo:' + p.chemin)); if (x) etat.photos[p.chemin] = x; }
-    for (const id of reste.vrac || []) { const p = await operation('readonly', s => s.get('vrac:' + id)); if (p) etat.vrac.push({ id, p }); }
-  } catch { base = null; dire('Ce navigateur ne peut pas garder votre travail. Créez le fichier d’envoi avant de fermer la page.', 15000); }
-  dessinerListe(); dessinerVrac(); dessinerTextes(); compter();
+  try { base = await ouvrir(); navigator.storage?.persist?.(); const e = await relire('espace'); if (e) ({ mien, autres, attente, sale } = e); }
+  catch { base = null; dire('Ce navigateur ne peut pas garder votre travail. Restez connecté à internet pendant que vous écrivez.', 12000); }
+  if (CLE && crypto.subtle && location.protocol !== 'file:') try {
+    const octets = Uint8Array.from(atob(CLE.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)); secret = await crypto.subtle.importKey('raw', octets, 'AES-GCM', false, ['encrypt', 'decrypt']);
+    jeton = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('plv-espace:' + CLE)))].map(o => o.toString(16).padStart(2, '0')).join('');
+  } catch { secret = null; }
+  if (!secret) enLigne = false;
+  const q = NOMS[DU_LIEN] ? DU_LIEN : memoire.lire('plv-qui');
+  NOMS[q] ? entrer(q, true) : aller({ v: 'qui' }, true);
 })();
 </script>
 </body>

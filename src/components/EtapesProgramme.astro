@@ -11,45 +11,65 @@ interface EtapesData {
   title: string;
   subtitle?: string;
   phases: Phase[];
+  groups?: { id: string; label: string; phases: number[] }[];
 }
 
 interface Props {
   data: EtapesData;
   titre?: string;
   intro?: string;
-  pdfHref?: string;
+  /** Montre seulement les premières étapes, avec un bouton vers la page complète. */
+  apercu?: number;
+  suiteHref?: string;
+  niveau?: 'h1' | 'h2';
 }
 
-const { data, titre = data.title, intro = data.subtitle, pdfHref } = Astro.props;
-const phases = [...data.phases].sort((a, b) => a.number - b.number);
-const total = phases.length;
+const { data, titre = data.title, intro = data.subtitle, apercu, suiteHref, niveau: Titre = 'h2' } = Astro.props;
+const toutes = [...data.phases].sort((a, b) => a.number - b.number);
+const total = toutes.length;
+const phases = apercu ? toutes.slice(0, apercu) : toutes;
+const groupes = apercu ? [] : (data.groups ?? []);
+const chapitre = (numero: number) => groupes.find((groupe) => groupe.phases[0] === numero);
 const pad = (value: number) => String(value).padStart(2, '0');
 ---
 
-<section class="timeline" data-timeline aria-labelledby="timeline-title">
+<section class:list={['timeline', { 'timeline--apercu': apercu }]} data-timeline aria-labelledby="timeline-title">
   <div class="timeline__texture" aria-hidden="true"></div>
 
   <div class="container timeline__intro">
     <p class="eyebrow">Le parcours complet</p>
-    <h2 id="timeline-title">{titre}</h2>
+    <Titre id="timeline-title" class="timeline__titre">{titre}</Titre>
     {intro && <p class="lead">{intro}</p>}
-    {pdfHref && <a class="button button--outline" href={pdfHref}>Consulter le parcours (PDF)</a>}
 
     <div class="timeline__meta">
       <span><strong>{total}</strong> étapes</span>
       <span aria-hidden="true">·</span>
       <span>12 à 15 mois</span>
-      <button class="timeline__density" type="button" data-density aria-pressed="false">
-        Vue compacte
-      </button>
+      {!apercu && (
+        <button class="timeline__density" type="button" data-density aria-pressed="false">
+          Vue compacte
+        </button>
+      )}
     </div>
+    {groupes.length > 0 && (
+      <nav class="timeline__chapitres" aria-label="Les grandes phases du parcours">
+        {groupes.map((groupe) => (
+          <a href={`#phase-${groupe.phases[0]}`}>
+            {groupe.label}
+            <small>Étapes {groupe.phases[0]} à {groupe.phases[groupe.phases.length - 1]}</small>
+          </a>
+        ))}
+      </nav>
+    )}
   </div>
 
   <div class="container timeline__body" data-stream>
-    <div class="timeline__progress" aria-hidden="true">
-      <span data-progress-label>Étape 01 / {pad(total)}</span>
-      <i><b data-progress-bar></b></i>
-    </div>
+    {!apercu && (
+      <div class="timeline__progress" aria-hidden="true">
+        <span data-progress-label>Étape 01 / {pad(total)}</span>
+        <i><b data-progress-bar></b></i>
+      </div>
+    )}
 
     <div class="timeline__axis" aria-hidden="true"><span data-axis-fill></span></div>
 
@@ -64,6 +84,7 @@ const pad = (value: number) => String(value).padStart(2, '0');
             <span>{pad(phase.number)}</span>
           </span>
           <article class="timeline__card">
+            {chapitre(phase.number) && <p class="timeline__chapitre">{chapitre(phase.number)?.label}</p>}
             <p class="timeline__step">Étape {pad(phase.number)} <span>/ {pad(total)}</span></p>
             <h3>{phase.label}</h3>
             <p>{phase.body}</p>
@@ -72,10 +93,14 @@ const pad = (value: number) => String(value).padStart(2, '0');
       ))}
     </ol>
 
-    <p class="timeline__end">
-      <span aria-hidden="true">↻</span>
-      Puis tout recommence, dans un nouveau village.
-    </p>
+    {apercu ? (
+      <p class="timeline__suite"><a class="button" href={suiteHref}>Voir les {total} étapes</a></p>
+    ) : (
+      <p class="timeline__end">
+        <span aria-hidden="true">↻</span>
+        Puis tout recommence, dans un nouveau village.
+      </p>
+    )}
   </div>
 </section>
 
@@ -172,6 +197,54 @@ const pad = (value: number) => String(value).padStart(2, '0');
 </script>
 
 <style>
+  .timeline__suite {
+    position: relative;
+    z-index: 1;
+    margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+    text-align: center;
+  }
+
+  .timeline__chapitres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+
+  .timeline__chapitres a {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: rgb(255 255 255 / 0.06);
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: background-color 180ms ease;
+  }
+
+  .timeline__chapitres a:hover {
+    background: rgb(255 255 255 / 0.15);
+  }
+
+  .timeline__chapitres small {
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .timeline__card .timeline__chapitre {
+    margin: 0 0 0.9rem;
+    color: var(--gold);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
   .timeline {
     --ink: #fff;
     --dim: rgb(255 255 255 / 0.82);
@@ -205,7 +278,7 @@ const pad = (value: number) => String(value).padStart(2, '0');
 
   .timeline__intro .eyebrow { color: var(--gold); }
 
-  .timeline__intro h2 {
+  .timeline__titre {
     max-width: 54rem;
     margin-bottom: 1.1rem;
     font-size: clamp(2.6rem, 7.5vw, 5.4rem);
