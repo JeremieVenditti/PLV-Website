@@ -37,7 +37,7 @@ npm run parents:recevoir -- "fichier.zip" # ou un zip téléchargé depuis l’e
 `parents:recevoir` ne traite que les nouveautés : il place les photos (WebP, anciennes gardées dans `assets/images-source/`) et écrit le reste dans `Pour les parents/Reçu <date>/Réponses.md`. Les textes se changent ensuite à la main. Rien n’est publié sans `git push`.
 
 - Les tâches et les questions se modifient dans `Pour les parents/contenu.mjs`. Ce dossier est ignoré par Git, car le dépôt est public. `Lien.json` y contient les liens complets et la clé : sans elle, ni la page ni les réponses ne sont lisibles.
-- Tout est chiffré dans le navigateur avant l’envoi. `api/espace.js` range les fichiers dans un Vercel Blob privé (variable `BLOB_READ_WRITE_TOKEN`). Sans ce rangement, la page garde tout sur l’appareil et propose le zip.
+- Tout est chiffré dans le navigateur avant l’envoi. `api/espace.js` range les fichiers dans un Vercel Blob privé (`plv-espace-parents`, relié au projet par `BLOB_STORE_ID`, sans mot de passe). Sans ce rangement, la page garde tout sur l’appareil et propose le zip.
 - Avec `npm run dev`, les essais vont dans `Pour les parents/essai/`.
 
 ## Commentaires sur les pages

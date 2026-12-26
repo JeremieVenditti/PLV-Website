@@ -22,6 +22,6 @@ const rangement = {
   },
   ecrire: (nom, corps) => put(debut + nom, corps, { access: 'private', allowOverwrite: true, addRandomSuffix: false, contentType: 'application/octet-stream' }),
 };
-const faire = (demande) => repondre(demande, process.env.BLOB_READ_WRITE_TOKEN && rangement, empreinte);
+const faire = (demande) => repondre(demande, (process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN) && rangement, empreinte);
 export const GET = faire;
 export const PUT = faire;
